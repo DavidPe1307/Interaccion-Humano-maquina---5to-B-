@@ -6,11 +6,11 @@ Este repositorio documenta el trabajo colaborativo realizado para la prueba prá
 
 ## Roles de los integrantes
 
-| Integrante | Usuario de GitHub | Rol | Artefacto en el que participó |
+| Integrante | Usuario de GitHub | Rol | Artefacto(s) en los que participó |
 |---|---|---|---|
-| Palacios Vaca Martin Sebastian | @killer13233 | Diseño conceptual, prototipado y validación | Metáforas de interfaz, Prototipo, Protocolo de validación |
-| Pacha Lucintuña Sheyla Eliana  | @Zzzheyla |  |   Análisis del proceso y definición de métricas | Flujo AS-IS, Indicadores de eficiencia |
-| Pérez Alvarez David Alexander  | @DavidPe1307 |   Investigación de usuarios y evaluación de alternativas | Usuarios y necesidades, Comparación de mecanismos |
+| Pacha Lucintuña Sheyla Eliana | @Zzzheyla | Analista de Procesos | Flujo AS-IS, Indicadores de eficiencia |
+| Pérez Alvarez David Alexander | @DavidPe1307 | Arquitecto de Información | Usuarios y necesidades, Comparación de mecanismos |
+| Palacios Vaca Martin Sebastian | @killer13233 | Diseñador HCI | Metáforas de interfaz, Prototipo, Protocolo de validación |
 
 ## Estructura del repositorio
 
