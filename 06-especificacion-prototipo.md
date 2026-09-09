@@ -53,3 +53,14 @@ Modal de verificación ("¿Seguro que deseas cancelar tu cita del [fecha] con [f
 - Ningún estado se comunica solo por color: siempre hay texto o ícono de apoyo (ej. el semáforo incluye la palabra "Confirmada", "Pendiente", etc.).
 - Los botones tienen un tamaño mínimo táctil adecuado para uso en dispositivos móviles, pensando en pacientes que agendarán desde su celular.
 - Los mensajes de error se redactan en lenguaje natural y orientado a la acción (ej. "Este horario ya no está disponible, elige otro" en lugar de un código de error técnico).
+
+## 6.5 Corrección: confirmación explícita en reagendamiento
+
+Se identificó que el enunciado exige confirmación tanto al **cancelar** como al **reemplazar** un horario, y el prototipo inicial solo contemplaba el modal de confirmación para la cancelación (pantalla 8). Se corrige lo siguiente:
+
+- Se agrega un **modal de confirmación explícito también en el flujo de Reagendamiento** (pantalla 7), que se despliega justo antes de reemplazar el horario original por el nuevo seleccionado: "¿Confirmas mover tu cita del [fecha/hora original] al [fecha/hora nueva] con [fisioterapeuta]?", con botones "Sí, reagendar" y "No, mantener horario actual".
+- Este modal sigue el mismo patrón visual y de interacción que el modal de cancelación, manteniendo la consistencia definida en la Actividad 5.
+
+## 6.6 Nota de verificación sobre accesibilidad por teclado
+
+La afirmación de que el prototipo "permite operación mediante teclado" se valida directamente en el **modo Presentar de Figma**, navegando cada pantalla únicamente con la tecla Tab (para avanzar entre elementos) y Enter/Espacio (para activar botones), verificando que el orden de tabulación siga una secuencia lógica (de arriba hacia abajo, de izquierda a derecha) y que el elemento con foco sea visualmente identificable. Se deja constancia de que Figma no siempre replica con exactitud el comportamiento de tabulación de un navegador real, por lo que esta verificación se considera una aproximación de diseño y no una prueba de accesibilidad definitiva; una implementación real del sistema requeriría pruebas adicionales con lectores de pantalla y herramientas de auditoría (ej. Lighthouse, axe).

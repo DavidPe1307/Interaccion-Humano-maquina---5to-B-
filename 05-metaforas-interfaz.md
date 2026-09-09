@@ -69,3 +69,22 @@ Resuelve la desorientación durante procesos multi-paso como el registro de una 
 - **Agenda semanal:** usuarios acostumbrados exclusivamente a la agenda física en papel pueden requerir una breve orientación inicial (tutorial de un solo uso) para adoptar el equivalente digital, especialmente pacientes de mayor edad, que son un segmento relevante en un centro de fisioterapia.
 - **Semáforo de estado:** en algunas culturas o contextos el rojo no siempre se asocia únicamente a "cancelado", y el daltonismo afecta a una porción no despreciable de la población; por ello se refuerza siempre con texto explícito y no solo color.
 - **Ruta de pasos:** usuarios con poca familiaridad con apps estructuradas por pasos pueden sentir que el proceso es más largo de lo que realmente es si no se indica claramente cuántos pasos faltan y cuánto tiempo toma cada uno en promedio.
+
+## 5.8 Perspectivas lingüística y computacional por metáfora
+
+Cada metáfora se analiza desde dos perspectivas complementarias, tal como exige la prueba:
+
+- **Perspectiva lingüística:** cómo se nombra y comunica la metáfora al usuario mediante etiquetas, mensajes y terminología cotidiana, buscando un lenguaje que el paciente reconozca sin necesidad de explicación técnica.
+- **Perspectiva computacional:** cómo se traduce esa metáfora en estructuras internas del sistema (estados, reglas, validaciones y persistencia), de modo que el comportamiento visible al usuario esté respaldado por una lógica consistente en el backend.
+
+**Agenda física semanal:**
+- Lingüística: se presenta como "Tu horario en GABO'S", replicando el vocabulario que el personal ya usa a diario para referirse a la agenda.
+- Computacional: cada casilla del calendario corresponde a un registro de disponibilidad (`horario_id`, `fisioterapeuta_id`, `fecha`, `estado`) que se actualiza en tiempo real en el backend apenas se reserva o libera un horario.
+
+**Semáforo de estado:**
+- Lingüística: usa palabras cotidianas y no técnicas ("Confirmada", "Pendiente", "Cancelada") acompañando siempre al color, evitando jerga de sistema como "status: active".
+- Computacional: cada cita mantiene un campo `estado` con un conjunto cerrado de valores posibles (`disponible`, `pendiente`, `confirmada`, `cancelada`, `reagendada`, `finalizada`) y una transición de estados controlada por reglas de negocio en el servidor, no editable directamente por el cliente.
+
+**Ruta de pasos / breadcrumbs:**
+- Lingüística: enuncia el progreso en lenguaje de instrucción directa ("Paso 2 de 4: Elige tu fisioterapeuta"), en segunda persona, para mantener cercanía con el paciente.
+- Computacional: el flujo de registro se modela como una máquina de estados finita donde cada paso valida sus propios datos antes de habilitar el avance al siguiente, y permite retroceder sin perder los datos ya capturados en memoria de sesión.
