@@ -33,30 +33,52 @@ Cada participante ejecuta, en este orden, las siguientes cinco tareas sobre el p
 
 ## 7.5 Tabla de registro de resultados
 
-| Participante | Tarea | Éxito | Tiempo | Acciones | Intervención | Errores |
-|---|---|---|---|---|---|---|
-| P1 | Encontrar horario disponible | Sí | 0:35 | 4 | No | Ninguno |
-| P1 | Registrar cita nueva | Sí | 1:10 | 7 | No | Ninguno |
-| P1 | Cambiar fecha/fisioterapeuta | Parcial | 1:45 | 9 | Sí | No encontró de inmediato el botón "Reagendar" |
-| P1 | Cancelar cita | Sí | 0:40 | 3 | No | Ninguno |
-| P1 | Agendar de nuevo tras cancelación | Sí | 0:50 | 5 | No | Ninguno |
-| P2 | Encontrar horario disponible | Parcial | 1:20 | 8 | Sí | Confundió casillas ocupadas con libres al inicio |
-| P2 | Registrar cita nueva | Sí | 2:05 | 10 | No | Dejó un campo vacío, corrigió tras la validación |
-| P2 | Cambiar fecha/fisioterapeuta | No | 2:30 | 12 | Sí | No identificó el detalle de la cita para reagendar |
-| P2 | Cancelar cita | Sí | 1:00 | 4 | No | Ninguno |
-| P2 | Agendar de nuevo tras cancelación | Sí | 1:15 | 6 | No | Ninguno |
-| P3 | Encontrar horario disponible | Sí | 0:25 | 3 | No | Ninguno |
-| P3 | Registrar cita nueva | Sí | 0:55 | 6 | No | Ninguno |
-| P3 | Cambiar fecha/fisioterapeuta | Sí | 1:05 | 6 | No | Ninguno |
-| P3 | Cancelar cita | Sí | 0:30 | 3 | No | Ninguno |
-| P3 | Agendar de nuevo tras cancelación | Sí | 0:40 | 4 | No | Ninguno |
+| Participante | Tarea | Éxito | Tiempo | Acciones | Intervención | Errores / Dificultades | Severidad |
+| :---: | :--- | :---: | :---: | :---: | :---: | :--- | :---: |
+| **P1** | Encontrar horario disponible | Sí | 0:35 | 4 | No | Ninguno | **0** |
+| **P1** | Registrar cita nueva | Sí | 1:10 | 7 | No | Ninguno | **0** |
+| **P1** | Cambiar fecha/fisioterapeuta | Parcial | 1:45 | 9 | Sí | No encontró de inmediato el botón "Reagendar" | **3** |
+| **P1** | Cancelar cita | Sí | 0:40 | 3 | No | Ninguno | **0** |
+| **P1** | Agendar de nuevo tras cancelación | Sí | 0:50 | 5 | No | Ninguno | **0** |
+| **P2** | Encontrar horario disponible | Parcial | 1:20 | 8 | Sí | Confundió casillas ocupadas con libres al inicio | **3** |
+| **P2** | Registrar cita nueva | Sí | 2:05 | 10 | No | Dejó un campo vacío, corrigió tras la validación | **2** |
+| **P2** | Cambiar fecha/fisioterapeuta | No | 2:30 | 12 | Sí | No identificó el detalle de la cita para reagendar | **4** |
+| **P2** | Cancelar cita | Sí | 1:00 | 4 | No | Ninguno | **0** |
+| **P2** | Agendar de nuevo tras cancelación | Sí | 1:15 | 6 | No | Ninguno | **0** |
+| **P3** | Encontrar horario disponible | Sí | 0:25 | 3 | No | Ninguno | **0** |
+| **P3** | Registrar cita nueva | Sí | 0:55 | 6 | No | Ninguno | **0** |
+| **P3** | Cambiar fecha/fisioterapeuta | Sí | 1:05 | 6 | No | Ninguno | **0** |
+| **P3** | Cancelar cita | Sí | 0:30 | 3 | No | Ninguno | **0** |
+| **P3** | Agendar de nuevo tras cancelación | Sí | 0:40 | 4 | No | Ninguno | **0** |
 
-**Cómo se completó cada columna:**
-- **Éxito:** Sí / No / Parcial (completó la tarea pero con desvíos).
-- **Tiempo:** minutos y segundos desde que se le da la tarea hasta que la completa.
-- **Acciones:** número de clics/toques realizados para completar la tarea.
-- **Intervención:** Sí/No — si el facilitador tuvo que dar una pista o ayuda.
-- **Errores:** breve descripción de qué error cometió.
+### Criterios de Completitud de Columnas
+
+* **Éxito:** `Sí` (completó la tarea de forma autónoma), `Parcial` (completó con desvíos/pistas) o `No` (abandonó o no encontró la opción).
+* **Tiempo:** Medido en minutos y segundos desde la indicación inicial hasta la finalización de la tarea.
+* **Acciones:** Cantidad total de clics o toques realizados en la interfaz del prototipo.
+* **Intervención:** `Sí` / `No` según si el facilitador tuvo que brindar alguna pista o ayuda verbal para desbloquear al usuario.
+* **Errores / Dificultades:** Descripción cualitativa del obstáculo o falla cometida durante el flujo.
+* **Severidad (0 a 4):** Evaluación del impacto del problema según la escala estandarizada de usabilidad (0: Sin problema, 1: Cosmético, 2: Menor, 3: Grave/Importante, 4: Catastrófico).
+
+---
+
+### Evaluación y Fundamentación del Desempeño de las Metáforas de Interfaz 
+
+Los resultados de las pruebas empíricas con los usuarios $P_1$, $P_2$ y $P_3$ permiten validar el grado de usabilidad, la carga cognitiva y el nivel de alineación mental alcanzado por las tres metáforas de interfaz diseñadas en la Actividad 5:
+
+#### 1. Metáfora de Navegación (Ruta de Pasos / Breadcrumbs)
+* **Validación en la prueba:** Evaluada en las tareas *"Registrar cita nueva"* y *"Agendar de nuevo tras cancelación"*.
+* **Fundamentación:** Mostró una **alta efectividad y cero intervenciones** en todos los participantes. $P_1$, $P_2$ y $P_3$ completaron los registros con tiempos óptimos y un número reducido de acciones. La barra de progreso guiada (`Paso 1 > Paso 2 > Paso 3`) redujo la carga de memoria de trabajo, transmitiendo un mapa de ruta claro que evitó la desorientación conversacional observada en el proceso manual por WhatsApp.
+
+#### 2. Metáfora Organizacional / Familiar (Agenda Semanal Matricial)
+* **Validación en la prueba:** Evaluada en la tarea *"Encontrar horario disponible"*.
+* **Fundamentación:** Tuvo un desempeño mixto. Mientras $P_1$ y $P_3$ ubicaron los cupos de inmediato ($0:35$ s y $0:25$ s), $P_2$ requirió ayuda facilitada (Severidad 3) al confundir la codificación de las casillas libres frente a las ocupadas. Esto demuestra que, aunque la estructura matricial traslada correctamente el modelo mental de la agenda en papel de GABO'S, el *affordance* gráfico (contraste de color y sombras entre bloques habilitados/deshabilitados) requiere un refuerzo visual para usuarios con menor competencia digital.
+
+#### 3. Metáfora de Estado (Semáforo de Tráfico y Detalle de Cita)
+* **Validación en la prueba:** Evaluada en las tareas *"Cambiar fecha/fisioterapeuta"* (reagendamiento) y *"Cancelar cita"*.
+* **Fundamentación:** Representó el punto de mayor fricción del sistema. La tarea de reagendamiento registró los niveles de severidad más altos (**Severidad 3 en $P_1$ y Severidad 4 en $P_2$**). Aunque la metáfora del semáforo comunicó con claridad si la cita estaba "Confirmada" o "Pendiente" (reforzando N1 – Visibilidad), las opciones interactivas asociadas al estado (botón "Reagendar" dentro de la ficha de detalle) carecieron de suficiente jerarquía y visibilidad. Por el contrario, la acción de cancelar funcionó correctamente gracias a la presencia del modal de confirmación (*Constraint* para prevención de errores - N5).
+
+---
 
 **Hallazgo principal:** la tarea de "Cambiar fecha/fisioterapeuta" (reagendamiento) fue la más problemática para P1 y P2, quienes no ubicaron con facilidad el botón "Reagendar" dentro del detalle de la cita. Esto sugiere reforzar la visibilidad de esa acción en una siguiente iteración del prototipo.
 
