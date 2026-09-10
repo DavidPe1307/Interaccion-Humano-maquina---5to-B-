@@ -4,13 +4,13 @@ Repositorio orientado a la materia de HCI de la carrera de Software de la Facult
 ## Descripción del proyecto
 Este repositorio documenta el trabajo colaborativo realizado para la prueba práctica "Diseño HCI de un mecanismo para la gestión de citas", basada en el caso **GABO'S Readaptación y Movimiento**, un centro de fisioterapia que gestiona sus citas de forma manual mediante WhatsApp y agenda física. El proyecto abarca el análisis del proceso actual (AS-IS), la identificación de usuarios y necesidades, la comparación de mecanismos de agendamiento, la definición de indicadores de eficiencia, la construcción de metáforas de interfaz, el desarrollo de un prototipo navegable y la propuesta de un protocolo de validación con usuarios, aplicando los principios de usabilidad, accesibilidad y modelos mentales propios de la Interacción Humano-Computador.
 
-## Roles de los integrantes
+## Roles de los integrantes en la actividad
 
 | Integrante | Usuario de GitHub | Rol | Artefacto(s) en los que participó |
 |---|---|---|---|
-| Pacha Lucintuña Sheyla Eliana | @Zzzheyla | Analista de Procesos | Flujo AS-IS, Usuarios y necesidades |
-| Pérez Alvarez David Alexander | @DavidPe1307 | Arquitecto de Información | Comparación de mecanismos, Indicadores de eficiencia |
-| Palacios Vaca Martin Sebastian | @killer13233 | Diseñador HCI | Metáforas de interfaz, Prototipo, Protocolo de validación, Recomendación final |
+| Pacha Lucintuña Sheyla Eliana | @Zzzheyla | Tester | Flujo AS-IS, Usuarios y necesidades |
+| Pérez Alvarez David Alexander | @DavidPe1307 | Desarrollador Back | Comparación de mecanismos, Indicadores de eficiencia |
+| Palacios Vaca Martin Sebastian | @killer13233 | QA - Desarrollador Front | Metáforas de interfaz, Prototipo, Protocolo de validación, Recomendación final |
 
 ## Estructura del repositorio
 
