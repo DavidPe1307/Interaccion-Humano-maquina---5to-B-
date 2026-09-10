@@ -8,9 +8,9 @@ Este repositorio documenta el trabajo colaborativo realizado para la prueba prá
 
 | Integrante | Usuario de GitHub | Rol | Artefacto(s) en los que participó |
 |---|---|---|---|
-| Pacha Lucintuña Sheyla Eliana | @Zzzheyla | Analista de Procesos | Flujo AS-IS, Indicadores de eficiencia |
-| Pérez Alvarez David Alexander | @DavidPe1307 | Arquitecto de Información | Usuarios y necesidades, Comparación de mecanismos |
-| Palacios Vaca Martin Sebastian | @killer13233 | Diseñador HCI | Metáforas de interfaz, Prototipo, Protocolo de validación |
+| Pacha Lucintuña Sheyla Eliana | @Zzzheyla | Analista de Procesos | Flujo AS-IS, Usuarios y necesidades |
+| Pérez Alvarez David Alexander | @DavidPe1307 | Arquitecto de Información | Comparación de mecanismos, Indicadores de eficiencia |
+| Palacios Vaca Martin Sebastian | @killer13233 | Diseñador HCI | Metáforas de interfaz, Prototipo, Protocolo de validación, Recomendación final |
 
 ## Estructura del repositorio
 
@@ -28,15 +28,14 @@ Este repositorio documenta el trabajo colaborativo realizado para la prueba prá
 
 | Integrante | Usuario GitHub | Artefacto Asignado | Issue Cerrado | Commits Significativos | Pull Request |
 |---|---|---|---|---|---|
-| Sheyla Pacha | @Zzzheyla | Flujo AS-IS, Indicadores | [Issue #1](enlace) | [Commit 1](enlace) · [Commit 2](enlace) | [PR #1](enlace) |
-| David Pérez | @DavidPe1307 | Usuarios, Mecanismos | [Issue #2](enlace) | [Commit 1](enlace) · [Commit 2](enlace) | [PR #2](enlace) |
-| Martin Palacios | @killer13233 | Metáforas, Prototipo, Validación | [Issue #3](enlace) | [Commit 1](enlace) · [Commit 2](enlace) | [PR #3](enlace) |
+| Sheyla Pacha | @Zzzheyla | Flujo AS-IS, Usuarios y necesidades (Actividades 1-2) | [Issue #3](https://github.com/DavidPe1307/Interaccion-Humano-maquina---5to-B-/issues/3) | [Ver commits en PR #7](https://github.com/DavidPe1307/Interaccion-Humano-maquina---5to-B-/pull/7/commits) | [PR #7](https://github.com/DavidPe1307/Interaccion-Humano-maquina---5to-B-/pull/7) — revisado y mergeado por David Pérez |
+| David Pérez | @DavidPe1307 | Comparación de mecanismos, Indicadores de eficiencia (Actividades 3-4) | [Issue #4](https://github.com/DavidPe1307/Interaccion-Humano-maquina---5to-B-/issues/4) | [Commit 1](https://github.com/DavidPe1307/Interaccion-Humano-maquina---5to-B-/commit/a6c78c4) · [Commit 2](https://github.com/DavidPe1307/Interaccion-Humano-maquina---5to-B-/commit/7dd0e70) · [Commit 3](https://github.com/DavidPe1307/Interaccion-Humano-maquina---5to-B-/commit/f0f1114) | [PR #9](https://github.com/DavidPe1307/Interaccion-Humano-maquina---5to-B-/pull/9) — revisado por Sheyla Pacha y Martín Palacios, mergeado por Martín Palacios |
+| Martín Palacios | @killer13233 | Metáforas de interfaz, Prototipo, Protocolo de validación y Recomendación final (Actividades 5-8) | [Issue #5](https://github.com/DavidPe1307/Interaccion-Humano-maquina---5to-B-/issues/5) | [Commit 1](https://github.com/DavidPe1307/Interaccion-Humano-maquina---5to-B-/commit/80502f2) · [Commit 2](https://github.com/DavidPe1307/Interaccion-Humano-maquina---5to-B-/commit/888a744) · [Commit 3](https://github.com/DavidPe1307/Interaccion-Humano-maquina---5to-B-/commit/b682edb) · [Commit 4](https://github.com/DavidPe1307/Interaccion-Humano-maquina---5to-B-/commit/ee2301f) | [PR #10](https://github.com/DavidPe1307/Interaccion-Humano-maquina---5to-B-/pull/10) — corregido tras observaciones de Sheyla Pacha, mergeado por Martín Palacios |
 
 ## Reflexión grupal
 
-*(Aquí va la reflexión de 100-150 palabras — la trabajamos en el siguiente paso)*
+Para abordar el rediseño de GABO'S, dividimos los artefactos según las competencias del equipo: análisis del proceso manual AS-IS y usuarios (Sheyla), arquitectura de la información con comparación de mecanismos e indicadores (David), y diseño de interacción con metáforas, prototipado y validación (Martín). La colaboración se coordinó mediante ramas en GitHub e Issues individuales para evitar superposiciones. Las diferencias sobre si usar autoagendamiento puro o un modelo híbrido se resolvieron analizando la carga cognitiva del personal y los criterios de accesibilidad, acordando una solución que mantuviera la confirmación clara sin saturar la recepción. Para asegurar coherencia con los principios de IHC, realizamos revisiones cruzadas en cada Pull Request, verificando que las metáforas elegidas reforzaran la visibilidad del estado de los cinco fisioterapeutas y redujeran los errores de transcripción identificados en el diagnóstico inicial.
 
 ## Prototipo
-Enlace navegable (Figma/Penpot): *(pendiente)*
-
+Enlace navegable (Figma): https://www.figma.com/make/fXMgq03DLRRRlQcm3GB49S/Gesti%C3%B3n-de-citas-fisioterapia?t=NTS7aReLz8424VBt-1
 
