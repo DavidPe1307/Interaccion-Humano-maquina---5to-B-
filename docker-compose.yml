@@ -1,0 +1,42 @@
+name: usability-dashboard
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: usability-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-usability}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-usability}
+      POSTGRES_DB: ${POSTGRES_DB:-usability}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-usability} -d ${POSTGRES_DB:-usability}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # --- Sprint 2 (esqueleto de la app) ---------------------------------------
+  # Descomentar cuando existan backend/ y frontend/ con su Dockerfile.
+  #
+  # backend:
+  #   build: ./backend
+  #   env_file: .env
+  #   depends_on:
+  #     db:
+  #       condition: service_healthy
+  #   ports:
+  #     - "${BACKEND_PORT:-3000}:3000"
+  #
+  # frontend:
+  #   build: ./frontend
+  #   depends_on:
+  #     - backend
+  #   ports:
+  #     - "${FRONTEND_PORT:-5173}:5173"
+
+volumes:
+  pgdata:
