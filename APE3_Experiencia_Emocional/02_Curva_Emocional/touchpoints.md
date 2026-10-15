@@ -29,3 +29,13 @@ Promedio del recorrido: **-0,3**. La experiencia empieza bien, cae en los touchp
 
 1. **Touchpoint 4: dato inválido (-3).** Es el punto más bajo de la curva. Si el sistema no explica el error, el usuario duda de si puede confiar en él.
 2. **Touchpoint 6: guardar (0).** El usuario envía su trabajo y necesita confirmación. De esa respuesta depende que confíe en que sus datos quedaron registrados. Es neutro porque la emoción todavía no se define: puede subir o bajar según lo que el sistema le muestre.
+
+## Relación con las siguientes fases
+
+| Touchpoint con emoción negativa | Problema para la matriz (#40) | Principio HCI |
+|---|---|---|
+| 4 (-3) | El dato inválido no recibe retroalimentación | Retroalimentación · Heurística 9 |
+| 5 (-2) | El botón Guardar aparece apagado sin explicación | Visibilidad del estado · Heurísticas 1 y 5 |
+| 3 (-1) | La escala de satisfacción no tiene etiquetas en los extremos | Reconocer antes que recordar · Heurística 6 |
+
+Estos mismos valores alimentan la curva emocional (#39).
