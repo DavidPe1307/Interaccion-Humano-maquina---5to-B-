@@ -16,3 +16,16 @@
 | 5 | Corrige y completa las observaciones | Botón «Guardar evaluación» deshabilitado | Incertidumbre | -2 | Botón apagado sin texto que explique qué falta (recorrido, paso 5) | No |
 | 6 | Pulsa «Guardar evaluación» | Respuesta del sistema al guardar | Expectativa (neutra) | 0 | La confianza depende de la confirmación que reciba (recorrido, paso 6) | **Sí** |
 | 7 | Ve su evaluación en el listado de Hallazgos | Tabla de Hallazgos del Dashboard | Alivio y logro | +2 | La tabla muestra el registro con severidad, resultado y tiempo (recorrido, paso 7) | No |
+
+## Curva en cifras
+
+| Touchpoint | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| Valor | +1 | +1 | -1 | -3 | -2 | 0 | +2 |
+
+Promedio del recorrido: **-0,3**. La experiencia empieza bien, cae en los touchpoints 3 a 5 (formulario, error y botón apagado) y se recupera al ver el registro en el listado.
+
+## Momentos de verdad
+
+1. **Touchpoint 4: dato inválido (-3).** Es el punto más bajo de la curva. Si el sistema no explica el error, el usuario duda de si puede confiar en él.
+2. **Touchpoint 6: guardar (0).** El usuario envía su trabajo y necesita confirmación. De esa respuesta depende que confíe en que sus datos quedaron registrados. Es neutro porque la emoción todavía no se define: puede subir o bajar según lo que el sistema le muestre.
