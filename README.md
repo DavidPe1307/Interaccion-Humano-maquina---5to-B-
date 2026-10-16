@@ -157,10 +157,6 @@ Decisiones principales:
 | 5. Avance al pago | −1 → +1 | −2 → 0 | −1 → +1 | −1.3 → +0.7 |
 | **Promedio general** | | | | **−1.3 → +0.9** |
 
-![Curva emocional: antes vs. esperado](evidencias/curva-emocional/curva_emocional_esperada.png)
-
-**Métricas complementarias previstas:** tiempo para completar la tarea, número de errores, tasa de éxito y satisfacción (1–5).
-
 ---
 
 ## 📌 Conclusiones
@@ -172,9 +168,6 @@ Decisiones principales:
 4. **Aprendizaje:** el diseño ético y la reducción de presión artificial mejoran la confianza y la experiencia emocional del usuario.
 
 ---
-
-
-
 ## 📚 Referencias
 
 - Nielsen, J. (1994). *10 Usability Heuristics for User Interface Design*.
