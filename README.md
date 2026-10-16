@@ -167,9 +167,3 @@ Decisiones principales:
 3. **Limitaciones:** muestra de solo 3 usuarios; resultados indicativos, no estadísticos. La valoración emocional es subjetiva.
 4. **Aprendizaje:** el diseño ético y la reducción de presión artificial mejoran la confianza y la experiencia emocional del usuario.
 
----
-## 📚 Referencias
-
-- Nielsen, J. (1994). *10 Usability Heuristics for User Interface Design*.
-- Norman, D. (2004). *Emotional Design*.
-- Brignull, H. *Deceptive Patterns* — [deceptive.design](https://www.deceptive.design).
