@@ -39,7 +39,7 @@ Taller de **Interacción Humano–Computador** en el que se evalúa, con usuario
 - Pérez Alvarez David Alexander
 
 ### 🔗 Enlaces
-- **Figma (antes y después):** [Antes_Despues_TallerG2.1]([https://www.figma.com/design/TMkIheo9og3matLZZSO79s/Antes_Despues_TallerG2.1?node-id=0-1&t=mFUsHinajleesNB3-1](https://www.figma.com/design/TMkIheo9og3matLZZSO79s/Antes_Despues_TallerG2.1?node-id=0-1&t=mFUsHinajleesNB3-1 )
+- *Figma (antes y después):** [Antes_Despues_TallerG2.1](https://www.figma.com/design/TMkIheo9og3matLZZSO79s/Antes_Despues_TallerG2.1?node-id=0-1&t=mFUsHinajleesNB3-1)
 - **Repositorio:** [Interaccion-Humano-maquina---5to-B-](https://github.com/DavidPe1307/Interaccion-Humano-maquina---5to-B-/tree/2-Parcial)
 
 ---
