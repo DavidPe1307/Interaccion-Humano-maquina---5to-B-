@@ -3,133 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dashboard de pruebas de usabilidad con asistente IA. Registra evaluaciones, hallazgos y gestiona sprints SCRUM.">
 <title>Usability Test Dashboard 2.0</title>
-<style>
-:root{--side:#1B1E27;--ia:#5B4BD5;--iabg:#F1EFFF;--bg:#F6F7F9;--sf:#fff;--ink:#22262E;--mute:#667085;--ok:#1E7B4F;--err:#C0392B;--line:#D9DDE3}
-*{box-sizing:border-box}
-body{margin:0;display:grid;grid-template-columns:230px 1fr;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/24px Inter,system-ui,sans-serif}
-aside{background:var(--side);color:#fff;padding:20px 12px}
-aside h1{font-size:1rem;line-height:22px;margin:0 8px 4px}aside small{display:block;margin:0 8px 16px;color:#B8BECC;font-size:.875rem}
-nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;margin-bottom:4px;border-radius:8px;color:#E8EAEE;text-decoration:none}
-nav a:hover{background:#2A2E3A}nav a[aria-current=page]{background:var(--ia);color:#fff;font-weight:600}
-main{padding:24px 32px 56px;max-width:1040px;outline:0}
-.crumb{color:var(--mute);font-size:.875rem;margin:0}
-h2{font-size:1.5rem;line-height:32px;margin:0}h3{font-size:1.125rem;line-height:24px;margin:16px 0 0}
-.sub{color:var(--mute);margin:0 0 16px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:20px}
-.card{background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:16px}.card span{color:var(--mute);font-size:.875rem}.card b{display:block;font-size:2rem;line-height:40px}
-table{width:100%;border-collapse:collapse;background:var(--sf);border:1px solid var(--line);font-size:.875rem}
-th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}th{background:#ECEEF2}
-.badge{display:inline-block;padding:0 8px;border-radius:6px;border:1px solid;font-size:.75rem;font-weight:600}
-.b-ok{background:#E6F4EC;color:var(--ok);border-color:var(--ok)}.b-bad{background:#FDE8E6;color:var(--err);border-color:var(--err)}.b-mid{background:#FFF0C2;color:#8A5A00;border-color:#C98A00}
-.vacio{border:2px dashed var(--line);border-radius:8px;padding:24px;text-align:center;color:var(--mute);background:var(--sf)}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
-.fld{margin-top:12px}label,legend{display:block;font-weight:600;margin-bottom:4px;padding:0}
-input,select,textarea{width:100%;font:inherit;padding:10px 12px;min-height:44px;border:1px solid #8A93A5;border-radius:8px;background:var(--sf);color:var(--ink)}
-[aria-invalid]{border:2px solid var(--err)}
-.help{color:var(--mute);font-size:.875rem}.err{color:var(--err);font-size:.875rem;font-weight:600;min-height:20px}
-fieldset{border:0;padding:0;margin:12px 0 0}.rates{display:flex;gap:8px}
-.rates label{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;margin:0;border:1px solid #8A93A5;border-radius:8px;background:var(--sf);cursor:pointer;font-weight:400}
-.rates input{position:absolute;opacity:0;width:1px;min-height:0}
-.rates input:checked+span{font-weight:700}.rates label:has(input:checked){background:var(--iabg);border-color:var(--ia);color:var(--ia)}
-.rates label:has(input:focus-visible){outline:3px solid var(--ia);outline-offset:2px}
-.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:20px}
-.btn,button.p{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:8px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid var(--ia)}
-button.p{background:var(--ia);color:#fff}button.p:disabled{background:#CDD1DA;border-color:#CDD1DA;color:#5B6373;cursor:not-allowed}
-.btn{background:var(--sf);color:var(--ia)}
-:focus-visible{outline:3px solid var(--ia);outline-offset:2px}
-.ok{color:var(--ok);font-weight:600;min-height:24px;margin:0 0 12px}
-.pronto{background:var(--iabg);border:2px dashed var(--ia);border-radius:8px;padding:24px;max-width:560px}
-@media(max-width:800px){body{grid-template-columns:1fr}.cols{grid-template-columns:1fr}main{padding:16px}}
-</style>
+<link rel="stylesheet" href="/styles.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js" defer></script>
 </head>
 <body>
-<aside><h1>UX Dashboard</h1><small>v2.0 · Sprint 2</small><nav id="nav" aria-label="Módulos"></nav></aside>
+<aside>
+  <h1>UX Dashboard</h1>
+  <small>v2.0 · Sprint 5</small>
+  <nav id="nav" aria-label="Módulos"></nav>
+</aside>
 <main id="main" tabindex="-1"></main>
-<script>
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const MODS = [['dashboard', 'Dashboard'], ['registrar', 'Registrar prueba'], ['observaciones', 'Observaciones'], ['backlog', 'Product Backlog'], ['tablero', 'Tablero SCRUM']];
-const PRONTO = { observaciones: ['Sprint 5', 'Notas de sesión y Asistente IA.'], backlog: ['Sprint 4', 'Historias priorizadas por cociente BV ÷ SP.'], tablero: ['Sprint 4', 'Tareas por estado y responsable.'] };
-let evals = [], flash = '';
-
-const badge = r => `<span class="badge b-${{ 'Éxito': 'ok', 'Fracaso': 'bad', 'Parcial': 'mid' }[r]}">${{ 'Éxito': '✓', 'Fracaso': '✕', 'Parcial': '◐' }[r]} ${r}</span>`;
-
-async function dash() {
-  evals = await (await fetch('/api/evaluaciones')).json();
-  const n = evals.length, f = flash; flash = '';
-  const ok = n ? Math.round(100 * evals.filter(e => e.resultado === 'Éxito').length / n) + '%' : '—';
-  const sat = n ? (evals.reduce((a, e) => a + e.satisfaccion, 0) / n).toFixed(1) : '—';
-  const tabla = n ? `<table><thead><tr><th>ID</th><th>Prueba</th><th>Resultado</th><th>Fecha</th><th>Tiempo (s)</th><th>Satisf.</th></tr></thead><tbody>` +
-    [...evals].reverse().map(e => `<tr><td>${e.id}</td><td>${esc(e.nombre)}<br><span class="help">${esc(e.participante)}</span></td><td>${badge(e.resultado)}</td><td>${e.fecha}</td><td>${e.tiempo}</td><td>${e.satisfaccion}/5</td></tr>`).join('') + '</tbody></table>'
-    : '<div class="vacio">Aún no hay evaluaciones. Crea la primera.<br><br><a class="btn" href="#registrar">Registrar prueba</a></div>';
-  return `<h2>Dashboard de resultados</h2><p class="sub">Resumen de las evaluaciones registradas.</p><p class="ok" role="status">${f}</p>
-  <div class="cards"><div class="card"><span>Pruebas realizadas</span><b>${n}</b></div><div class="card"><span>Tasa de éxito</span><b>${ok}</b></div><div class="card"><span>Satisfacción promedio (1-5)</span><b>${sat}</b></div></div>
-  <h3>Evaluaciones registradas</h3>${tabla}`;
-}
-
-const inp = (id, label, type, ph, help, extra = '') => `<div class="fld"><label for="${id}">${label}</label><input id="${id}" name="${id}" type="${type}" placeholder="${ph}" ${extra} aria-describedby="${id}-h ${id}-e"><div class="help" id="${id}-h">${help}</div><div class="err" id="${id}-e"></div></div>`;
-function registrar() {
-  return `<h2>Registrar evaluación</h2><p class="sub">Completa los campos obligatorios (*) para activar Guardar.</p>
-  <form id="f" novalidate><div class="cols"><div><h3>Identificación</h3>
-  ${inp('nombre', 'Nombre de la prueba *', 'text', 'Ej. Prueba de registro de cuenta v2', 'Nombre descriptivo: módulo + versión.')}
-  ${inp('participante', 'Código del participante *', 'text', 'Ej. P-08 (diseñador, 29 años)', 'Código anónimo. No registres nombre ni datos personales.')}
-  <div class="fld"><label for="tarea">Tarea asignada *</label><textarea id="tarea" name="tarea" rows="3" aria-describedby="tarea-h tarea-e"></textarea><div class="help" id="tarea-h">Describe la tarea en tiempo pasado e incluye el objetivo.</div><div class="err" id="tarea-e"></div></div></div>
-  <div><h3>Métricas de desempeño</h3>
-  ${inp('tiempo', 'Tiempo (segundos) *', 'number', 'Ej. 245', 'Duración total (máx. 7200 = 2 h).', 'min="1" max="7200"')}
-  ${inp('errores', 'Errores observados', 'number', 'Ej. 3', 'Clics incorrectos, retrocesos y acciones no deseadas.', 'min="0"')}
-  <div class="fld"><label for="resultado">Resultado de la tarea *</label><select id="resultado" name="resultado" aria-describedby="resultado-e"><option value="">— Selecciona un resultado —</option><option>Éxito</option><option>Parcial</option><option>Fracaso</option></select><div class="err" id="resultado-e"></div></div>
-  <fieldset id="satisfaccion" aria-describedby="satisfaccion-e"><legend>Satisfacción del participante *</legend><div class="rates">${[1, 2, 3, 4, 5].map(i => `<label><input type="radio" name="satisfaccion" value="${i}"><span>${i}</span></label>`).join('')}</div><div class="help">1 = muy insatisfecho · 5 = muy satisfecho</div><div class="err" id="satisfaccion-e"></div></fieldset></div></div>
-  <div class="fld"><label for="notas">Notas de la sesión</label><textarea id="notas" name="notas" rows="3"></textarea><div class="help">Citas literales entre comillas. No incluyas datos identificables.</div></div>
-  <div class="row"><button class="p" id="save" disabled>Guardar evaluación</button><a class="btn" href="#dashboard">Cancelar</a><span class="help" id="hint" role="status">Completa los campos marcados con * para activar el guardado.</span></div></form>`;
-}
-
-function revisar() {
-  const v = id => $('#' + id).value.trim(), e = {}, s = Number(v('tiempo')), er = v('errores');
-  if (!v('nombre')) e.nombre = 'El nombre de la prueba es obligatorio.';
-  if (!v('participante')) e.participante = 'El código del participante es obligatorio.';
-  if (!v('tarea')) e.tarea = 'Describe la tarea asignada.';
-  if (!v('tiempo') || !Number.isInteger(s) || s < 1 || s > 7200) e.tiempo = 'Escribe los segundos (de 1 a 7200).';
-  if (er !== '' && (!Number.isInteger(Number(er)) || Number(er) < 0)) e.errores = 'Escribe un número entero (0 o más).';
-  if (!v('resultado')) e.resultado = 'Selecciona un resultado.';
-  if (!document.querySelector('input[name=satisfaccion]:checked')) e.satisfaccion = 'Elige una satisfacción de 1 a 5.';
-  return e;
-}
-function enlazar() {
-  const f = $('#f'), tocado = {};
-  const mostrar = errs => ['nombre', 'participante', 'tarea', 'tiempo', 'errores', 'resultado', 'satisfaccion'].forEach(k => {
-    const m = errs[k] && tocado[k];
-    $('#' + k + '-e').textContent = m ? '✕ ' + errs[k] : '';
-    $('#' + k).toggleAttribute('aria-invalid', !!m);
-  });
-  f.addEventListener('input', () => { $('#save').disabled = Object.keys(revisar()).length > 0; mostrar(revisar()); });
-  f.addEventListener('focusout', ev => { if (ev.target.name) { tocado[ev.target.name] = true; mostrar(revisar()); } });
-  f.onsubmit = async ev => {
-    ev.preventDefault();
-    const errs = revisar();
-    if (Object.keys(errs).length) { Object.keys(errs).forEach(k => tocado[k] = true); mostrar(errs); return; }
-    $('#save').disabled = true; $('#hint').textContent = 'Guardando…';
-    const cuerpo = Object.fromEntries(new FormData(f)); cuerpo.tiempo = Number(cuerpo.tiempo); cuerpo.satisfaccion = Number(cuerpo.satisfaccion);
-    const r = await fetch('/api/evaluaciones', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) });
-    if (r.ok) { flash = 'Evaluación guardada correctamente.'; location.hash = '#dashboard'; return; }
-    const j = await r.json(); Object.keys(j.errores || {}).forEach(k => tocado[k] = true);
-    mostrar(j.errores || {}); $('#hint').textContent = 'Revisa los campos marcados.';
-  };
-}
-
-async function ruta() {
-  const k = (location.hash || '#dashboard').slice(1), cur = MODS.some(m => m[0] === k) ? k : 'dashboard', t = MODS.find(m => m[0] === cur)[1];
-  $('#nav').innerHTML = MODS.map(([id, n]) => `<a href="#${id}"${id === cur ? ' aria-current="page"' : ''}>${n}</a>`).join('');
-  let cuerpo;
-  if (cur === 'dashboard') cuerpo = await dash();
-  else if (cur === 'registrar') cuerpo = registrar();
-  else cuerpo = `<h2>${t}</h2><p class="sub">${PRONTO[cur][1]}</p><div class="pronto"><strong>Próximamente</strong><p>Este módulo se construye en el ${PRONTO[cur][0]} según el plan del proyecto.</p></div>`;
-  $('#main').innerHTML = `<p class="crumb">${cur === 'dashboard' ? 'Dashboard' : 'Dashboard › ' + t}</p>` + cuerpo;
-  document.title = t + ' · Usability Test Dashboard 2.0';
-  if (cur === 'registrar') enlazar();
-  $('#main').focus();
-}
-window.addEventListener('hashchange', ruta); ruta();
-</script>
+<script src="/scrum.js"></script>
+<script src="/asistente.js"></script>
+<script src="/app.js"></script>
 </body>
 </html>
