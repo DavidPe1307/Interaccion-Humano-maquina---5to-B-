@@ -2,57 +2,227 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Usability Test Dashboard 2.0</title>
 <style>
-:root{--side:#1B1E27;--ia:#5B4BD5;--iabg:#F1EFFF;--bg:#F6F7F9;--sf:#fff;--ink:#22262E;--mute:#5B6373;--ok:#1E7B4F;--err:#B3261E;--line:#D9DDE3;--warn:#8A5A00}
+/* ============================================================
+   TOKENS DE COLOR (WCAG AA: texto ≥ 4.5:1, componentes ≥ 3:1)
+   Claro y oscuro automáticos con prefers-color-scheme.
+   El color nunca es el único canal: siempre hay icono + texto.
+   ============================================================ */
+:root{
+  --bg:#F4F5FA;--sf:#FFFFFF;--sf2:#ECEEF6;--ink:#1B1F2A;--mute:#475069;--line:#C9CFDD;--ctl:#6B7490;
+  --pri:#4338CA;--pri-h:#3730A3;--on-pri:#FFFFFF;--pri-soft:#EDEEFF;
+  --ok:#0E6B3E;--ok-bg:#E3F5EA;--err:#B42318;--err-bg:#FDE9E7;--warn:#7A4300;--warn-bg:#FFF1CC;--neu:#3B4458;--neu-bg:#E8EBF2;
+  --side:#161A2B;--side-ink:#E6E9F5;--side-mute:#AEB6D0;--side-hov:#242A44;
+  --c1:#6B7490;--c2:#4338CA;
+  --r:12px;--tap:48px;--nav-h:64px;--sh:0 1px 2px rgba(20,24,40,.08),0 2px 8px rgba(20,24,40,.06);
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#0F111A;--sf:#181B27;--sf2:#202434;--ink:#ECEEF6;--mute:#AEB6CC;--line:#323852;--ctl:#8791B0;
+  --pri:#A5B4FC;--pri-h:#C7D2FE;--on-pri:#10122A;--pri-soft:#262B52;
+  --ok:#6EE7A8;--ok-bg:#12301F;--err:#FDA29B;--err-bg:#3A1714;--warn:#FCD679;--warn-bg:#35280A;--neu:#D3D8E6;--neu-bg:#2A2F44;
+  --side:#0B0D15;--side-hov:#1A1F33;--c1:#6F7A9E;--c2:#A5B4FC;--sh:none;
+}}
+:root[data-theme=dark]{
+  --bg:#0F111A;--sf:#181B27;--sf2:#202434;--ink:#ECEEF6;--mute:#AEB6CC;--line:#323852;--ctl:#8791B0;
+  --pri:#A5B4FC;--pri-h:#C7D2FE;--on-pri:#10122A;--pri-soft:#262B52;
+  --ok:#6EE7A8;--ok-bg:#12301F;--err:#FDA29B;--err-bg:#3A1714;--warn:#FCD679;--warn-bg:#35280A;--neu:#D3D8E6;--neu-bg:#2A2F44;
+  --side:#0B0D15;--side-hov:#1A1F33;--c1:#6F7A9E;--c2:#A5B4FC;--sh:none;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
 *{box-sizing:border-box}
-body{margin:0;display:grid;grid-template-columns:230px 1fr;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/24px Inter,system-ui,sans-serif}
-.skip{position:absolute;left:-999px;top:0;background:#fff;padding:8px 12px;z-index:9}.skip:focus{left:8px;top:8px}
-aside{background:var(--side);color:#fff;padding:20px 12px}aside h1{font-size:1rem;line-height:22px;margin:0 8px 4px}aside small{display:block;margin:0 8px 16px;color:#B8BECC;font-size:.875rem}
-nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;margin-bottom:4px;border-radius:8px;color:#E8EAEE;text-decoration:none}nav a:hover{background:#2A2E3A}nav a[aria-current=page]{background:var(--ia);color:#fff;font-weight:600}
-main{padding:24px 32px 56px;max-width:1100px;outline:0;min-width:0}
-.crumb{color:var(--mute);font-size:.875rem;margin:0}h2{font-size:1.5rem;line-height:32px;margin:0}h3{font-size:1.125rem;line-height:24px;margin:20px 0 6px}.sub{color:var(--mute);margin:0 0 16px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0 20px}.card{background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:14px}.card span{color:var(--mute);font-size:.875rem}.card b{display:block;font-size:1.75rem;line-height:38px}
-.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;background:var(--sf);border:1px solid var(--line);font-size:.875rem}th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:#ECEEF2}
-.badge{display:inline-block;padding:0 8px;border-radius:6px;border:1px solid;font-size:.75rem;font-weight:600;white-space:nowrap}
-.b-ok{background:#E6F4EC;color:var(--ok);border-color:var(--ok)}.b-bad{background:#FDE8E6;color:var(--err);border-color:var(--err)}.b-mid{background:#FFF0C2;color:var(--warn);border-color:#C98A00}.b-gr{background:#ECEEF2;color:#3B4252;border-color:#8A93A5}.b-ia{background:var(--iabg);color:var(--ia);border-color:var(--ia)}
-.vacio{border:2px dashed var(--line);border-radius:8px;padding:24px;text-align:center;color:var(--mute);background:var(--sf)}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}.fld{margin-top:12px}label,legend{display:block;font-weight:600;margin-bottom:4px;padding:0}
-input,select,textarea{width:100%;font:inherit;padding:8px 12px;min-height:44px;border:1px solid #6F7889;border-radius:8px;background:var(--sf);color:var(--ink)}
-[aria-invalid]{border:2px solid var(--err)}.help{color:var(--mute);font-size:.875rem}.err{color:var(--err);font-size:.875rem;font-weight:600;min-height:20px}
-fieldset{border:0;padding:0;margin:12px 0 0}.rates{display:flex;gap:8px}.rates label{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;margin:0;border:1px solid #6F7889;border-radius:8px;background:var(--sf);cursor:pointer;font-weight:400}
-.rates input{position:absolute;opacity:0;width:1px;min-height:0}.rates label:has(input:checked){background:var(--iabg);border-color:var(--ia);color:var(--ia);font-weight:700}.rates label:has(input:focus-visible){outline:3px solid var(--ia);outline-offset:2px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 clamp(1rem,.96rem + .2vw,1.0625rem)/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button,a,label,summary,select{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--pri);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:0;background:var(--sf);color:var(--ink);padding:12px 16px;z-index:99;border-radius:8px}.skip:focus{left:8px;top:8px}
+
+/* ============ LAYOUT (responsive: escritorio / tablet / móvil) ============ */
+.app{display:grid;grid-template-columns:minmax(220px,260px) minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--side);color:var(--side-ink);padding:20px 14px;display:flex;flex-direction:column;gap:6px}
+.brand{margin:0 8px 2px;font-size:1.0625rem;line-height:1.3;font-weight:700}
+.side small{display:block;margin:0 8px 14px;color:var(--side-mute);font-size:.875rem}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;min-height:var(--tap);margin:0 4px 10px;border-radius:var(--r);background:var(--pri);color:var(--on-pri);font-weight:700;text-decoration:none}
+.cta:hover{background:var(--pri-h)}
+.grp{margin:12px 12px 4px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--side-mute);font-weight:700}
+.side nav a{display:flex;align-items:center;gap:12px;min-height:var(--tap);padding:0 14px;margin-bottom:2px;border-radius:10px;color:var(--side-ink);text-decoration:none}
+.side nav a:hover{background:var(--side-hov)}
+.side nav a[aria-current=page]{background:var(--pri);color:var(--on-pri);font-weight:700}
+.side :focus-visible{outline-color:#fff}
+.ico{width:1.25em;text-align:center;flex:none}
+.top{display:none}
+.theme{display:flex;align-items:center;gap:10px;width:100%;min-height:var(--tap);padding:0 14px;border-radius:10px;border:1px solid var(--side-mute);background:transparent;color:var(--side-ink);font-weight:600;cursor:pointer}.theme:hover{background:var(--side-hov)}
+.side .theme{margin-top:auto}
+.top .theme{width:auto;min-width:var(--tap);margin-left:auto;padding:0 12px;justify-content:center}
+main{padding:clamp(16px,3vw,36px) clamp(16px,4vw,44px) 72px;max-width:1180px;width:100%;outline:0;min-width:0}
+.head{display:flex;gap:12px 16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.crumb{color:var(--mute);font-size:.875rem;margin:0 0 2px}
+h2{font-size:clamp(1.375rem,1.2rem + .8vw,1.75rem);line-height:1.25;margin:0}
+h3{font-size:1.125rem;line-height:1.35;margin:26px 0 8px}
+.sub{color:var(--mute);margin:6px 0 18px;max-width:70ch}
+
+/* Navegación inferior en móvil: zona del pulgar (Fitts) */
+.bnav{display:none}
+@media(max-width:899px){
+  .app{grid-template-columns:1fr}
+  .side{display:none}
+  .top{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;background:var(--side);color:var(--side-ink);padding:12px 16px}
+  .top b{font-size:1rem}.top small{color:var(--side-mute)}
+  main{padding-bottom:calc(var(--nav-h) + 96px + env(safe-area-inset-bottom))}
+  .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;height:calc(var(--nav-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--sf);border-top:1px solid var(--line)}
+  .bnav a,.bnav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:var(--nav-h);border:0;background:none;color:var(--mute);text-decoration:none;font-size:.75rem;font-weight:600;cursor:pointer}
+  .bnav .ico{font-size:1.25rem;line-height:1}
+  .bnav [aria-current=page],.bnav [aria-expanded=true]{color:var(--pri)}
+  .bnav [aria-current=page] .ico{background:var(--pri-soft);border-radius:14px;width:3.2em;padding:2px 0}
+  .sheet{position:fixed;left:8px;right:8px;bottom:calc(var(--nav-h) + 8px + env(safe-area-inset-bottom));z-index:31;background:var(--sf);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 8px 28px rgba(0,0,0,.28);padding:6px}
+  .sheet a{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}
+  .sheet a[aria-current=page]{background:var(--pri-soft);color:var(--pri)}
+}
+.sheet[hidden]{display:none}
+@media(min-width:900px){.sheet{display:none!important}}
+@media(min-width:900px) and (max-width:1100px){.app{grid-template-columns:220px minmax(0,1fr)}}
+
+/* ============ COMPONENTES ============ */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0 22px}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh)}
+.card span{color:var(--mute);font-size:.875rem}.cards .card b{display:block;font-size:1.875rem;line-height:1.3}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--sf);border:1px solid var(--line);font-size:.9375rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--sf2);font-weight:700}
+caption{caption-side:top}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;border:1px solid;font-size:.8125rem;font-weight:700;white-space:nowrap;line-height:1.4}
+.b-ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.b-bad{background:var(--err-bg);color:var(--err);border-color:var(--err)}
+.b-mid{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+.b-gr{background:var(--neu-bg);color:var(--neu);border-color:var(--ctl)}
+.b-ia{background:var(--pri-soft);color:var(--pri);border-color:var(--pri)}
+.vacio{border:2px dashed var(--line);border-radius:var(--r);padding:28px 20px;text-align:center;color:var(--mute);background:var(--sf)}
+.help{color:var(--mute);font-size:.875rem}
+
+/* Formularios: objetivos ≥ 48px (Fitts), etiquetas visibles, ayuda y error junto al campo */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+.fld{margin-top:14px}
+label,legend{display:block;font-weight:600;margin-bottom:6px;padding:0}
+input:not([type=radio]),select,textarea{width:100%;padding:10px 14px;min-height:var(--tap);border:1px solid var(--ctl);border-radius:10px;background:var(--sf);color:var(--ink)}
+textarea{line-height:1.5}
+input::placeholder,textarea::placeholder{color:var(--mute);opacity:.85}
+[aria-invalid]{border:2px solid var(--err)!important}
+.err{color:var(--err);font-size:.875rem;font-weight:600;min-height:1.3em}
+fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}
+
+/* Opciones segmentadas grandes (reemplazan listas: menos decisiones, objetivo grande) */
+.rates,.seg{display:flex;gap:8px;flex-wrap:wrap}
+.rates label,.seg label{flex:1;min-width:56px;display:flex;align-items:center;justify-content:center;min-height:var(--tap);margin:0;border:1px solid var(--ctl);border-radius:10px;background:var(--sf);cursor:pointer;font-weight:500;padding:0 12px;text-align:center}
+.rates input,.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.rates label:hover,.seg label:hover{background:var(--pri-soft)}
+.rates label:has(input:checked),.seg label:has(input:checked){background:var(--pri);border-color:var(--pri);color:var(--on-pri);font-weight:700}
+.rates label:has(input:focus-visible),.seg label:has(input:focus-visible){outline:3px solid var(--pri);outline-offset:3px}
+.ends{display:flex;justify-content:space-between;gap:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{min-height:var(--tap);padding:0 14px;border-radius:999px;border:1px solid var(--ctl);background:var(--sf);cursor:pointer;font-weight:600}
+.chip:hover,.chip[aria-pressed=true]{background:var(--pri-soft);border-color:var(--pri);color:var(--pri)}
+
+/* Botones */
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
-.btn,button.p,button.s{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid var(--ia)}
-button.p{background:var(--ia);color:#fff}button.p:disabled{background:#CDD1DA;border-color:#CDD1DA;color:#4B5363;cursor:not-allowed}.btn,button.s{background:var(--sf);color:var(--ia)}button.s.d{color:var(--err);border-color:var(--err)}button.mini{min-height:36px;padding:0 10px}
-:focus-visible{outline:3px solid var(--ia);outline-offset:2px}
-.ok{color:var(--ok);font-weight:600;min-height:24px;margin:0 0 8px}
-.spin{display:inline-block;width:18px;height:18px;border:3px solid #CDD1DA;border-top-color:var(--ia);border-radius:50%;animation:g .8s linear infinite;vertical-align:-4px;margin-right:8px}@keyframes g{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.spin{animation:none}}
-.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.chart{background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:12px}.chart h3{margin:0 0 4px;font-size:1rem}
-.leg{display:flex;gap:14px;font-size:.875rem;color:var(--mute);margin:4px 0}.leg i{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px}
-.filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px}.filters div{min-width:180px}
-.hu{background:var(--sf);border:1px solid var(--line);border-left:6px solid var(--ia);border-radius:8px;padding:14px;margin-top:14px}.hu.Alta{border-left-color:var(--err)}.hu.Media{border-left-color:#C98A00}.hu.Baja{border-left-color:var(--ok)}
-.hu textarea{min-height:44px}.hu .g{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
-.kan{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}.kan section{background:#ECEEF2;border-radius:8px;padding:10px}.kan h3{margin:0 0 8px}.k{background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px}
-details{background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
-.ev{max-width:620px}.q{padding:10px 0;border-bottom:1px solid var(--line)}.q .rates{max-width:360px}
-@media(max-width:800px){body{grid-template-columns:1fr}aside{padding:12px}nav{display:flex;flex-wrap:wrap;gap:4px}nav a{margin:0}.cols,.kan,.hu .g{grid-template-columns:1fr}main{padding:16px}}
+.btn,button.p,button.s{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--tap);padding:0 20px;border-radius:10px;font-weight:700;text-decoration:none;cursor:pointer;border:2px solid var(--pri);transition:background .15s}
+button.p,.btn.p{background:var(--pri);color:var(--on-pri)}button.p:hover,.btn.p:hover{background:var(--pri-h);border-color:var(--pri-h)}
+button.p:disabled{background:var(--sf2);border-color:var(--line);color:var(--mute);cursor:not-allowed}
+.btn,button.s{background:var(--sf);color:var(--pri)}.btn:hover,button.s:hover{background:var(--pri-soft)}
+button.s.d{color:var(--err);border-color:var(--err);margin-left:auto}button.s.d:hover{background:var(--err-bg)}
+button.mini{min-height:44px;padding:0 14px;font-size:.9375rem}
+.actions{position:sticky;bottom:0;z-index:10;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:22px -8px 0;padding:12px 8px;background:linear-gradient(to top,var(--bg) 75%,transparent)}
+@media(max-width:899px){.actions{bottom:calc(var(--nav-h) + env(safe-area-inset-bottom))}.actions .p{flex:1}.actions .help{display:none}}
+
+/* Mensajes de estado (toast): visibilidad del estado + deshacer */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:12px;max-width:min(92vw,520px);padding:8px 8px 8px 18px;border-radius:12px;background:var(--ink);color:var(--bg);box-shadow:0 8px 28px rgba(0,0,0,.3);transition:opacity .2s,transform .2s}
+.toast:not(.show){opacity:0;pointer-events:none;transform:translate(-50%,8px)}
+.toast button{background:transparent;color:var(--bg);border-color:var(--bg)}.toast button:hover{background:rgba(127,127,127,.3)}
+@media(max-width:899px){.toast{bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom))}}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--pri);border-radius:50%;animation:g .8s linear infinite;vertical-align:-4px;margin-right:8px}@keyframes g{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Gráficos */
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.chart{background:var(--sf);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--sh)}
+.chart h3{margin:0 0 4px;font-size:1rem}.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--ink);font-family:inherit}.chart .ax{stroke:var(--ctl)}
+.s-ini{fill:var(--c1)}.s-fin{fill:var(--c2)}
+.leg{display:flex;gap:16px;font-size:.875rem;color:var(--mute);margin:4px 0}.leg i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;border-radius:3px}
+.sw-ini{background:var(--c1)}.sw-fin{background:var(--c2)}
+.filters{display:flex;gap:12px;flex-wrap:wrap}.filters>div{flex:1 1 200px;max-width:320px}
+
+/* Historias, tablero, detalles */
+.hu{background:var(--sf);border:1px solid var(--line);border-left:6px solid var(--pri);border-radius:var(--r);padding:16px;margin-top:16px;box-shadow:var(--sh)}
+.hu.Alta{border-left-color:var(--err)}.hu.Media{border-left-color:var(--warn)}.hu.Baja{border-left-color:var(--ok)}
+.hu .g{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.hu .row.top-r{margin:0 0 10px}
+.kan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.kan section{background:var(--sf2);border-radius:var(--r);padding:12px}.kan h3{margin:0 0 10px;font-size:1rem}
+.k{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+details{background:var(--sf);border:1px solid var(--line);border-radius:var(--r);padding:4px 16px;margin:12px 0}
+summary{cursor:pointer;font-weight:700;min-height:var(--tap);display:flex;align-items:center}
+details[open]>summary{margin-bottom:6px}
+.ev{max-width:680px}
+.q{padding:12px 0;border-bottom:1px solid var(--line)}.q .rates{max-width:420px}
+.prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin-top:10px}
+.prog progress{width:100%;height:10px;accent-color:var(--pri)}
+
+/* Tablas → tarjetas en pantallas pequeñas */
+@media(max-width:760px){
+  .cols,.hu .g{grid-template-columns:1fr}
+  .kan{grid-template-columns:1fr}
+  table.rt,table.rt tbody,table.rt tr,table.rt td{display:block;width:100%}
+  table.rt{border:0;background:transparent}table.rt caption{display:block;width:100%}table.rt thead{position:absolute;left:-9999px}
+  table.rt tr{background:var(--sf);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;padding:6px 14px}
+  table.rt td{border:0;border-bottom:1px solid var(--line);padding:8px 0;display:flex;justify-content:space-between;gap:16px;text-align:right}
+  table.rt td:last-child{border-bottom:0}
+  table.rt td[data-label]::before{content:attr(data-label);font-weight:700;color:var(--mute);text-align:left;flex:none}
+  table.rt td.full{display:block;text-align:left}
+  .hu .row .d{margin-left:0}
+}
+@media (forced-colors:active){.badge,.card,.hu{border:1px solid CanvasText}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
-<aside><h1>UX Dashboard</h1><small>v2.0 · Entrega final</small><nav id="nav" aria-label="Módulos"></nav></aside>
-<main id="main" tabindex="-1"></main>
+<div class="app">
+  <aside class="side">
+    <h1 class="brand">UX Dashboard</h1><small>v2.0 · Entrega final</small>
+    <a class="cta" href="#registrar" accessKey="n" title="Alt+Mayús+N">＋ Nueva prueba</a>
+    <nav id="nav" aria-label="Módulos"></nav>
+    <button type="button" class="theme" data-act="tema"></button>
+  </aside>
+  <div>
+    <header class="top"><b>UX Dashboard</b><small>v2.0</small><button type="button" class="theme" data-act="tema"></button></header>
+    <main id="main" tabindex="-1"></main>
+  </div>
+</div>
+<nav class="bnav" id="bnav" aria-label="Navegación principal"></nav>
+<div class="sheet" id="sheet" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const MODS = [['dashboard', 'Dashboard'], ['registrar', 'Registrar prueba'], ['hallazgos', 'Hallazgos y trazabilidad'], ['ia', 'Asistente IA'], ['backlog', 'Product Backlog'], ['tablero', 'Tablero SCRUM'], ['sus', 'SUS y comparación']];
+
+/* Ley de Hick: 7 módulos agrupados en 3 categorías (menos opciones a la vista a la vez);
+   en móvil solo 4 destinos + "Más". */
+const MODS = [['dashboard', 'Dashboard', '▦', 'Medir'], ['registrar', 'Registrar prueba', '＋', 'Medir'], ['sus', 'SUS y comparación', '★', 'Medir'],
+  ['hallazgos', 'Hallazgos y trazabilidad', '⚑', 'Mejorar'], ['ia', 'Asistente IA', '✦', 'Mejorar'],
+  ['backlog', 'Product Backlog', '☰', 'Gestionar'], ['tablero', 'Tablero SCRUM', '▥', 'Gestionar']];
+const PRIN = ['dashboard', 'registrar', 'hallazgos', 'ia'], SHORT = { dashboard: 'Inicio', registrar: 'Registrar', hallazgos: 'Hallazgos', ia: 'IA' };
 const SEV = ['0 · No es problema', '1 · Cosmético', '2 · Menor', '3 · Mayor', '4 · Catastrófico'], SEVC = ['gr', 'gr', 'mid', 'bad', 'bad'], SEVI = ['○', '▫', '▲', '◆', '✖'];
 const RES = { 'Éxito': ['ok', '✓'], 'Fracaso': ['bad', '✕'], 'Parcial': ['mid', '◐'] };
 const SUSQ = ['Creo que me gustaría usar este sistema con frecuencia.', 'Encontré el sistema innecesariamente complejo.', 'Pensé que el sistema era fácil de usar.', 'Creo que necesitaría el apoyo de un técnico para usar este sistema.', 'Encontré que las funciones del sistema estaban bien integradas.', 'Pensé que había demasiada inconsistencia en este sistema.', 'Imagino que la mayoría de las personas aprendería a usar este sistema rápidamente.', 'Encontré el sistema muy complicado de usar.', 'Me sentí muy seguro/a usando el sistema.', 'Necesité aprender muchas cosas antes de poder usar el sistema.'];
-let S = { evaluaciones: [], hallazgos: [], backlog: [], sus: [], heuristicas: {} }, F = { fase: '', tarea: '' }, flash = '', IA = null;
+let S = { evaluaciones: [], hallazgos: [], backlog: [], sus: [], heuristicas: {} }, F = { fase: '', tarea: '' }, flash = '', IA = null, UNDO = null;
+const OPENS = new Set();
 
 const sevBadge = n => `<span class="badge b-${SEVC[n]}">${SEVI[n]} ${SEV[n]}</span>`;
 const prioBadge = p => `<span class="badge b-${{ Alta: 'bad', Media: 'mid', Baja: 'ok' }[p]}">${{ Alta: '▲', Media: '◆', Baja: '▽' }[p]} ${p}</span>`;
@@ -63,32 +233,46 @@ const susProm = f => { const l = S.sus.filter(s => s.fase === f); return l.lengt
 const api = async (u, o) => { const r = await fetch(u, o); if (!r.ok && r.status >= 500) throw new Error('Error del servidor'); return r; };
 const put = (u, m, b) => api(u, { method: m, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) });
 async function cargar() { const r = await api('/api/datos'); S = await r.json(); }
-const estado = t => { const e = $('#estado'); if (e) e.textContent = t; };
+
+/* Nielsen #1 (visibilidad del estado) y #3 (control del usuario: Deshacer) */
+
+/* Tema claro/oscuro: respeta el sistema y permite cambiarlo manualmente (se guarda) */
+const temaActual = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+function pintarTema() { const d = temaActual() === 'dark'; $$('.theme').forEach(b => { b.innerHTML = d ? '<span aria-hidden="true">☀</span><span>Modo claro</span>' : '<span aria-hidden="true">☾</span><span>Modo oscuro</span>'; b.setAttribute('aria-label', d ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'); }); }
+function cambiarTema() { const n = temaActual() === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = n; try { localStorage.setItem('tema', n); } catch {} pintarTema(); toast(n === 'dark' ? '☾ Modo oscuro activado' : '☀ Modo claro activado'); }
+pintarTema();
+let tT;
+function toast(msg, undo) {
+  const t = $('#toast'); t.innerHTML = `<span>${esc(msg)}</span>${undo ? '<button class="s mini" data-act="undo">Deshacer</button>' : ''}`;
+  t.classList.add('show'); clearTimeout(tT); tT = setTimeout(() => t.classList.remove('show'), undo ? 9000 : 4000);
+}
+const estado = t => toast(t);
 
 function bars(labels, series, max, unit, desc) {
-  const W = 420, H = 190, pl = 12, pb = 30, gw = (W - pl) / labels.length, bw = Math.min(44, (gw - 14) / series.length);
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(desc)}" style="width:100%;max-width:520px;color:#22262E">`;
-  labels.forEach((l, i) => { series.forEach((se, j) => { const v = se.v[i]; if (v == null) return; const h = Math.max(2, (H - pb - 22) * v / max), x = pl + i * gw + (gw - bw * series.length) / 2 + j * bw, y = H - pb - h;
-    s += `<rect x="${x}" y="${y}" width="${bw - 4}" height="${h}" fill="${se.c}"/><text x="${x + (bw - 4) / 2}" y="${y - 4}" text-anchor="middle" font-size="11" fill="currentColor">${v}${unit}</text>`; });
-    s += `<text x="${pl + i * gw + gw / 2}" y="${H - 10}" text-anchor="middle" font-size="12" fill="currentColor">${esc(l)}</text>`; });
-  return s + `<line x1="${pl}" y1="${H - pb}" x2="${W}" y2="${H - pb}" stroke="#6F7889"/></svg>`;
+  const W = 420, H = 200, pl = 12, pb = 30, gw = (W - pl) / labels.length, bw = Math.min(44, (gw - 14) / series.length);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(desc)}">`;
+  [0.5, 1].forEach(g => { const y = H - pb - (H - pb - 24) * g; s += `<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-dasharray="3 4"/>`; });
+  labels.forEach((l, i) => { series.forEach((se, j) => { const v = se.v[i]; if (v == null) return; const h = Math.max(2, (H - pb - 24) * v / max), x = pl + i * gw + (gw - bw * series.length) / 2 + j * bw, y = H - pb - h;
+    s += `<rect class="${se.c}" x="${x}" y="${y}" width="${bw - 4}" height="${h}" rx="3"/><text x="${x + (bw - 4) / 2}" y="${y - 5}" text-anchor="middle" font-size="12" font-weight="600">${v}${unit}</text>`; });
+    s += `<text x="${pl + i * gw + gw / 2}" y="${H - 9}" text-anchor="middle" font-size="13">${esc(l)}</text>`; });
+  return s + `<line class="ax" x1="${pl}" y1="${H - pb}" x2="${W}" y2="${H - pb}"/></svg>`;
 }
-const COL = { inicial: '#6F7889', final: '#5B4BD5' };
-function graficos(ev, k, tit, unit, max, nombre) {
+const COL = { inicial: 's-ini', final: 's-fin' };
+function graficos(ev, k, tit, unit, max) {
   const tareas = [...new Set(ev.map(e => e.codigoTarea))].sort(), fases = F.fase ? [F.fase] : ['inicial', 'final'];
   const series = fases.map(f => ({ c: COL[f], n: f, v: tareas.map(t => { const m = met(ev.filter(e => e.codigoTarea === t && e.fase === f)); return m ? m[k] : null; }) }));
   const desc = `${tit}: ` + tareas.map((t, i) => t + ' ' + series.map(s => s.n + ' ' + (s.v[i] ?? 'sin datos') + unit).join(', ')).join('; ');
-  return `<div class="chart"><h3>${tit}</h3><div class="leg">${series.map(s => `<span><i style="background:${s.c}"></i>${s.n === 'inicial' ? 'Inicial' : 'Final'}</span>`).join('')}</div>${tareas.length ? bars(tareas, series, max, unit, desc) : '<p class="help">Sin datos.</p>'}</div>`;
+  return `<div class="chart"><h3>${tit}</h3><div class="leg">${series.map(s => `<span><i class="${s.n === 'inicial' ? 'sw-ini' : 'sw-fin'}"></i>${s.n === 'inicial' ? 'Inicial' : 'Final'}</span>`).join('')}</div>${tareas.length ? bars(tareas, series, max, unit, desc) : '<p class="help">Sin datos.</p>'}</div>`;
 }
 
 async function dash() {
-  const ev = S.evaluaciones.filter(e => (!F.fase || e.fase === F.fase) && (!F.tarea || e.codigoTarea === F.tarea)), m = met(ev), f = flash; flash = '';
+  const ev = S.evaluaciones.filter(e => (!F.fase || e.fase === F.fase) && (!F.tarea || e.codigoTarea === F.tarea)), m = met(ev);
   const tareas = [...new Set(S.evaluaciones.map(e => e.codigoTarea))].sort();
   const sel = (id, l, ops) => `<div><label for="${id}">${l}</label><select id="${id}" data-f="${id}">${ops.map(([v, t]) => `<option value="${v}"${F[id.slice(2)] === v ? ' selected' : ''}>${t}</option>`).join('')}</select></div>`;
-  const tabla = ev.length ? `<div class="scroll"><table><thead><tr><th>ID</th><th>Prueba</th><th>Fase</th><th>Tarea</th><th>Resultado</th><th>Tiempo (s)</th><th>Errores</th><th>Satisf.</th></tr></thead><tbody>` +
-    [...ev].reverse().map(e => `<tr><td>${e.id}</td><td>${esc(e.nombre)}<br><span class="help">${esc(e.participante)} · ${esc(e.fecha)}</span>${e.notas ? `<br><span class="help">${esc(e.notas)}</span>` : ''}</td><td><span class="badge b-${e.fase === 'inicial' ? 'gr' : 'ia'}">${e.fase === 'inicial' ? 'Inicial' : 'Final'}</span>${e.origen === 'diagnostico' ? '<br><span class="help">Línea base</span>' : ''}</td><td>${esc(e.codigoTarea)}</td><td><span class="badge b-${RES[e.resultado][0]}">${RES[e.resultado][1]} ${e.resultado}</span></td><td>${e.tiempo}</td><td>${e.errores}</td><td>${e.satisfaccion}/5</td></tr>`).join('') + '</tbody></table></div>'
-    : '<div class="vacio">No hay evaluaciones con estos filtros.<br><br><a class="btn" href="#registrar">Registrar prueba</a></div>';
-  return `<h2>Dashboard de resultados</h2><p class="sub">Métricas de las pruebas registradas. Usa los filtros para comparar fases o tareas.</p><p class="ok" role="status">${f}</p>
+  const tabla = ev.length ? `<div class="scroll"><table class="rt"><thead><tr><th>ID</th><th>Prueba</th><th>Fase</th><th>Tarea</th><th>Resultado</th><th>Tiempo (s)</th><th>Errores</th><th>Satisf.</th></tr></thead><tbody>` +
+    [...ev].reverse().map(e => `<tr><td data-label="ID">${e.id}</td><td class="full">${esc(e.nombre)}<br><span class="help">${esc(e.participante)} · ${esc(e.fecha)}</span>${e.notas ? `<br><span class="help">${esc(e.notas)}</span>` : ''}</td><td data-label="Fase"><span><span class="badge b-${e.fase === 'inicial' ? 'gr' : 'ia'}">${e.fase === 'inicial' ? 'Inicial' : 'Final'}</span>${e.origen === 'diagnostico' ? ' <span class="help">Línea base</span>' : ''}</span></td><td data-label="Tarea">${esc(e.codigoTarea)}</td><td data-label="Resultado"><span class="badge b-${RES[e.resultado][0]}">${RES[e.resultado][1]} ${e.resultado}</span></td><td data-label="Tiempo (s)">${e.tiempo}</td><td data-label="Errores">${e.errores}</td><td data-label="Satisfacción">${e.satisfaccion}/5</td></tr>`).join('') + '</tbody></table></div>'
+    : '<div class="vacio">No hay evaluaciones con estos filtros.<br><br><a class="btn p" href="#registrar">Registrar prueba</a></div>';
+  return `<div class="head"><div><h2>Dashboard de resultados</h2><p class="sub">Métricas de las pruebas registradas. Usa los filtros para comparar fases o tareas.</p></div><a class="btn p" href="#registrar">＋ Nueva prueba</a></div>
   <div class="filters">${sel('f-fase', 'Fase', [['', 'Todas'], ['inicial', 'Inicial (línea base)'], ['final', 'Final (revalidación)']])}${sel('f-tarea', 'Tarea', [['', 'Todas'], ...tareas.map(t => [t, t])])}</div>
   <div class="cards"><div class="card"><span>Pruebas</span><b>${m ? m.n : 0}</b></div><div class="card"><span>Tasa de éxito</span><b>${m ? m.exito + '%' : '—'}</b></div><div class="card"><span>Tiempo prom. (s)</span><b>${m ? m.tiempo : '—'}</b></div><div class="card"><span>Errores prom.</span><b>${m ? m.errores : '—'}</b></div><div class="card"><span>Satisfacción (1-5)</span><b>${m ? m.sat : '—'}</b></div></div>
   <div class="charts">${graficos(ev, 'exito', 'Éxito por tarea (%)', '%', 100)}${graficos(ev, 'tiempo', 'Tiempo promedio por tarea (s)', ' s', Math.max(60, ...ev.map(e => e.tiempo)))}</div>
@@ -97,21 +281,24 @@ async function dash() {
 
 const inp = (id, label, type, ph, help, extra = '') => `<div class="fld"><label for="${id}">${label}</label><input id="${id}" name="${id}" type="${type}" placeholder="${ph}" ${extra} aria-describedby="${id}-h ${id}-e"><div class="help" id="${id}-h">${help}</div><div class="err" id="${id}-e"></div></div>`;
 const CAMPOS = ['nombre', 'participante', 'codigoTarea', 'tarea', 'tiempo', 'errores', 'resultado', 'satisfaccion'];
+const TAREAS = [['T1', 'Generar backlog'], ['T2', 'Editar historia'], ['T3', 'Exportar']];
 function registrar() {
-  return `<h2>Registrar evaluación</h2><p class="sub">Completa los campos obligatorios (*) para activar Guardar.</p>
-  <form id="f" novalidate><div class="cols"><div><h3>Identificación</h3>
-  ${inp('nombre', 'Nombre de la prueba *', 'text', 'Ej. Revalidación del asistente IA', 'Nombre descriptivo: módulo + versión.')}
-  ${inp('participante', 'Código del participante *', 'text', 'Ej. P-08', 'Código anónimo. No registres nombre ni datos personales.')}
-  <div class="fld"><label for="fase">Fase</label><select id="fase" name="fase"><option value="final">Final (revalidación)</option><option value="inicial">Inicial (línea base)</option></select></div>
-  ${inp('codigoTarea', 'Código de la tarea *', 'text', 'Ej. T1', 'T1 = generar backlog · T2 = editar historia · T3 = exportar.', 'list="tl"')}<datalist id="tl"><option value="T1"><option value="T2"><option value="T3"></datalist>
+  /* Hick/Nielsen #6 (reconocer antes que recordar): chips de tareas y valores por defecto; lo opcional queda plegado. */
+  return `<div class="head"><div><h2>Registrar evaluación</h2><p class="sub">Completa los campos con * para activar Guardar. Lo opcional está al final.</p></div></div>
+  <form id="f" novalidate><div class="cols"><div><h3>1 · Identificación</h3>
+  ${inp('nombre', 'Nombre de la prueba *', 'text', 'Ej. Revalidación del asistente IA', 'Nombre descriptivo: módulo + versión.', 'autocomplete="off"')}
+  ${inp('participante', 'Código del participante *', 'text', 'Ej. P-08', 'Código anónimo. No registres nombre ni datos personales.', 'autocomplete="off"')}
+  <fieldset><legend>Fase</legend><div class="seg"><label><input type="radio" name="fase" value="final" checked><span>Final (revalidación)</span></label><label><input type="radio" name="fase" value="inicial"><span>Inicial (línea base)</span></label></div></fieldset>
+  ${inp('codigoTarea', 'Código de la tarea *', 'text', 'Ej. T1', 'Elige una tarea frecuente o escribe otro código.', 'list="tl" autocomplete="off"')}
+  <div class="chips" role="group" aria-label="Tareas frecuentes">${TAREAS.map(([c, n]) => `<button type="button" class="chip" data-act="chip" data-v="${c}">${c} · ${n}</button>`).join('')}</div><datalist id="tl">${TAREAS.map(([c]) => `<option value="${c}">`).join('')}</datalist>
   <div class="fld"><label for="tarea">Tarea asignada *</label><textarea id="tarea" name="tarea" rows="3" aria-describedby="tarea-h tarea-e"></textarea><div class="help" id="tarea-h">Describe la tarea en tiempo pasado e incluye el objetivo.</div><div class="err" id="tarea-e"></div></div></div>
-  <div><h3>Métricas de desempeño</h3>
-  ${inp('tiempo', 'Tiempo (segundos) *', 'number', 'Ej. 245', 'Duración total (máx. 7200 = 2 h).', 'min="1" max="7200"')}
-  ${inp('errores', 'Errores observados', 'number', 'Ej. 3', 'Clics incorrectos, retrocesos y acciones no deseadas.', 'min="0"')}
-  <div class="fld"><label for="resultado">Resultado de la tarea *</label><select id="resultado" name="resultado" aria-describedby="resultado-e"><option value="">— Selecciona un resultado —</option><option>Éxito</option><option>Parcial</option><option>Fracaso</option></select><div class="err" id="resultado-e"></div></div>
-  <fieldset id="satisfaccion" aria-describedby="satisfaccion-e"><legend>Satisfacción del participante *</legend><div class="rates">${[1, 2, 3, 4, 5].map(i => `<label><input type="radio" name="satisfaccion" value="${i}"><span>${i}</span></label>`).join('')}</div><div class="help">1 = muy insatisfecho · 5 = muy satisfecho</div><div class="err" id="satisfaccion-e"></div></fieldset></div></div>
-  <div class="fld"><label for="notas">Notas de la sesión</label><textarea id="notas" name="notas" rows="3"></textarea><div class="help">Citas literales entre comillas. No incluyas datos identificables.</div></div>
-  <div class="row"><button class="p" id="save" disabled>Guardar evaluación</button><a class="btn" href="#dashboard">Cancelar</a><span class="help" id="hint" role="status">Completa los campos marcados con * para activar el guardado.</span></div></form>`;
+  <div><h3>2 · Métricas de desempeño</h3>
+  ${inp('tiempo', 'Tiempo (segundos) *', 'number', 'Ej. 245', 'Duración total (máx. 7200 = 2 h).', 'min="1" max="7200" inputmode="numeric"')}
+  ${inp('errores', 'Errores observados', 'number', 'Ej. 3', 'Clics incorrectos, retrocesos y acciones no deseadas.', 'min="0" value="0" inputmode="numeric"')}
+  <fieldset id="resultado-g"><legend>Resultado de la tarea *</legend><div class="seg" role="radiogroup" aria-describedby="resultado-e">${[['Éxito', '✓'], ['Parcial', '◐'], ['Fracaso', '✕']].map(([r, i]) => `<label><input type="radio" name="resultado" value="${r}"><span>${i} ${r}</span></label>`).join('')}</div><div class="err" id="resultado-e"></div></fieldset>
+  <fieldset id="satisfaccion" aria-describedby="satisfaccion-e"><legend>Satisfacción del participante *</legend><div class="rates">${[1, 2, 3, 4, 5].map(i => `<label><input type="radio" name="satisfaccion" value="${i}"><span>${i}</span></label>`).join('')}</div><div class="ends help"><span>1 = muy insatisfecho</span><span>5 = muy satisfecho</span></div><div class="err" id="satisfaccion-e"></div></fieldset></div></div>
+  <details><summary>Notas de la sesión (opcional)</summary><div class="fld" style="margin-top:0"><label for="notas">Notas</label><textarea id="notas" name="notas" rows="3"></textarea><div class="help">Citas literales entre comillas. No incluyas datos identificables.</div></div></details>
+  <div class="actions"><button class="p" id="save" disabled>Guardar evaluación</button><a class="btn" href="#dashboard">Cancelar</a><span class="help" id="hint" role="status">Completa los campos marcados con * para activar el guardado.</span></div></form>`;
 }
 function revisar() {
   const v = id => $('#' + id).value.trim(), e = {}, s = Number(v('tiempo')), er = v('errores');
@@ -121,14 +308,15 @@ function revisar() {
   if (!v('tarea')) e.tarea = 'Describe la tarea asignada.';
   if (!v('tiempo') || !Number.isInteger(s) || s < 1 || s > 7200) e.tiempo = 'Escribe los segundos (de 1 a 7200).';
   if (er !== '' && (!Number.isInteger(Number(er)) || Number(er) < 0)) e.errores = 'Escribe un número entero (0 o más).';
-  if (!v('resultado')) e.resultado = 'Selecciona un resultado.';
+  if (!document.querySelector('input[name=resultado]:checked')) e.resultado = 'Selecciona un resultado.';
   if (!document.querySelector('input[name=satisfaccion]:checked')) e.satisfaccion = 'Elige una satisfacción de 1 a 5.';
   return e;
 }
 function enlazarRegistro() {
   const f = $('#f'), tocado = {};
-  const mostrar = errs => CAMPOS.forEach(k => { const m = errs[k] && tocado[k]; $('#' + k + '-e').textContent = m ? '✕ ' + errs[k] : ''; $('#' + k).toggleAttribute('aria-invalid', !!m); });
+  const mostrar = errs => CAMPOS.forEach(k => { const m = errs[k] && tocado[k]; $('#' + k + '-e').textContent = m ? '✕ ' + errs[k] : ''; const c = $('#' + k); if (c && c.tagName !== 'FIELDSET') c.toggleAttribute('aria-invalid', !!m); });
   f.addEventListener('input', () => { $('#save').disabled = Object.keys(revisar()).length > 0; mostrar(revisar()); });
+  f.addEventListener('change', ev => { if (ev.target.name) { tocado[ev.target.name] = true; mostrar(revisar()); } });
   f.addEventListener('focusout', ev => { if (ev.target.name) { tocado[ev.target.name] = true; mostrar(revisar()); } });
   f.onsubmit = async ev => {
     ev.preventDefault(); const errs = revisar();
@@ -137,25 +325,23 @@ function enlazarRegistro() {
     const c = Object.fromEntries(new FormData(f)); c.tiempo = Number(c.tiempo); c.satisfaccion = Number(c.satisfaccion);
     try { const r = await put('/api/evaluaciones', 'POST', c);
       if (r.ok) { flash = 'Evaluación guardada correctamente.'; location.hash = '#dashboard'; return; }
-      const j = await r.json(); Object.keys(j.errores || {}).forEach(k => tocado[k] = true); mostrar(j.errores || {}); $('#hint').textContent = 'Revisa los campos marcados.';
-    } catch { $('#hint').textContent = 'No se pudo conectar con el servidor. Inténtalo de nuevo.'; }
+      const j = await r.json(); Object.keys(j.errores || {}).forEach(k => tocado[k] = true); mostrar(j.errores || {}); $('#hint').textContent = 'Revisa los campos marcados.'; toast('✕ Revisa los campos marcados.');
+    } catch { $('#hint').textContent = 'No se pudo conectar con el servidor. Inténtalo de nuevo.'; toast('✕ No se pudo conectar con el servidor.'); }
     $('#save').disabled = false;
   };
 }
 
 function hallazgos() {
-  const f = flash; flash = '';
   const leyenda = SEV.map((t, i) => `<span class="badge b-${SEVC[i]}">${SEVI[i]} ${t}</span>`).join(' ');
-  const filas = S.hallazgos.map(h => `<tr><td><b>${h.id}</b><br>${h.tarea ? `<span class="help">${esc(h.tarea)}</span>` : ''}</td><td>${esc(h.titulo)}<br><span class="help">${heurTxt(h.heuristica)}${h.recomendacion ? ' · Recom.: ' + esc(h.recomendacion) : ''}</span></td><td>${sevBadge(h.severidad)}</td>
-    <td><label class="help" for="m-${h.id}">Mejora implementada</label><input id="m-${h.id}" data-h="${h.id}" data-k="mejora" value="${esc(h.mejora)}" placeholder="Ej. Botón con contraste 7:1"></td>
-    <td><label class="help" for="v-${h.id}">Validación</label><input id="v-${h.id}" data-h="${h.id}" data-k="validacion" value="${esc(h.validacion)}" placeholder="Ej. T1 pasó de 67 % a 100 %"></td>
-    <td><label class="help" for="s-${h.id}">Estado</label><select id="s-${h.id}" data-h="${h.id}" data-k="estado">${['Pendiente', 'En progreso', 'Implementado', 'Validado'].map(x => `<option${h.estado === x ? ' selected' : ''}>${x}</option>`).join('')}</select></td></tr>`).join('');
+  const filas = S.hallazgos.map(h => `<tr><td data-label="ID"><span><b>${h.id}</b>${h.tarea ? `<br><span class="help">${esc(h.tarea)}</span>` : ''}</span></td><td class="full">${esc(h.titulo)}<br><span class="help">${heurTxt(h.heuristica)}${h.recomendacion ? ' · Recom.: ' + esc(h.recomendacion) : ''}</span></td><td data-label="Severidad">${sevBadge(h.severidad)}</td>
+    <td class="full"><label class="help" for="m-${h.id}">Mejora implementada</label><input id="m-${h.id}" data-h="${h.id}" data-k="mejora" value="${esc(h.mejora)}" placeholder="Ej. Botón con contraste 7:1"></td>
+    <td class="full"><label class="help" for="v-${h.id}">Validación</label><input id="v-${h.id}" data-h="${h.id}" data-k="validacion" value="${esc(h.validacion)}" placeholder="Ej. T1 pasó de 67 % a 100 %"></td>
+    <td class="full"><label class="help" for="s-${h.id}">Estado</label><select id="s-${h.id}" data-h="${h.id}" data-k="estado">${['Pendiente', 'En progreso', 'Implementado', 'Validado'].map(x => `<option${h.estado === x ? ' selected' : ''}>${x}</option>`).join('')}</select></td></tr>`).join('');
   const val = S.hallazgos.filter(h => h.estado === 'Validado').length;
-  return `<h2>Hallazgos y matriz de trazabilidad</h2><p class="sub">Cada hallazgo se vincula con la mejora implementada y su validación. ${val} de ${S.hallazgos.length} validados.</p><p class="ok" role="status" id="estado">${f}</p>
-  <p class="help" id="escala"><b>Escala de severidad (Nielsen):</b> ${leyenda}</p>
-  <div class="scroll"><table><caption class="help" style="text-align:left;padding:6px 0">Matriz hallazgo → mejora → validación (los cambios se guardan al salir del campo)</caption><thead><tr><th>ID</th><th>Hallazgo</th><th>Severidad</th><th>Mejora</th><th>Validación</th><th>Estado</th></tr></thead><tbody>${filas}</tbody></table></div>
-  <div class="row"><button class="s" data-act="exp-tz">Descargar matriz (.md)</button></div>
-  <details><summary>Agregar hallazgo</summary><form id="fh" novalidate>
+  return `<div class="head"><div><h2>Hallazgos y matriz de trazabilidad</h2><p class="sub">Cada hallazgo se vincula con la mejora implementada y su validación. <b>${val} de ${S.hallazgos.length} validados.</b></p></div><button class="s" data-act="exp-tz">⤓ Descargar matriz (.md)</button></div>
+  <details><summary>Escala de severidad (Nielsen)</summary><p class="row" style="margin-top:0">${leyenda}</p></details>
+  <div class="scroll"><table class="rt"><caption class="help" style="text-align:left;padding:6px 0">Matriz hallazgo → mejora → validación (los cambios se guardan al salir del campo)</caption><thead><tr><th>ID</th><th>Hallazgo</th><th>Severidad</th><th>Mejora</th><th>Validación</th><th>Estado</th></tr></thead><tbody>${filas}</tbody></table></div>
+  <details><summary>＋ Agregar hallazgo</summary><form id="fh" novalidate>
   <div class="fld"><label for="h-titulo">Descripción del hallazgo *</label><textarea id="h-titulo" rows="2"></textarea></div>
   <div class="cols"><div class="fld"><label for="h-heur">Heurística *</label><select id="h-heur">${Object.entries(S.heuristicas).map(([k, v]) => `<option value="${k}">${k} · ${v}</option>`).join('')}</select></div>
   <div class="fld"><label for="h-sev">Severidad (0-4) *</label><select id="h-sev">${SEV.map((t, i) => `<option value="${i}"${i === 2 ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
@@ -169,54 +355,68 @@ const mdTraza = () => `# Matriz de trazabilidad\n\n| Hallazgo | Severidad | Mejo
 function bajar(nombre, tipo, data) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: tipo })); a.download = nombre; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
 
 function tarjetaHU(h, i) {
-  return `<article class="hu ${h.prioridad}" aria-label="${esc(h.id + ' ' + h.titulo)}"><div class="row" style="margin:0 0 8px"><b>${h.id}</b>${prioBadge(h.prioridad)}<span class="badge b-gr">${h.sp} SP</span>${h.hallazgo ? `<span class="badge b-gr">Hallazgo ${esc(h.hallazgo)}</span>` : ''}<span class="help">Campos editables: se guardan al salir de cada uno.</span></div>
+  /* Hick: título/prioridad/SP visibles; tareas y criterios en un bloque plegable (divulgación progresiva). */
+  return `<article class="hu ${h.prioridad}" aria-label="${esc(h.id + ' ' + h.titulo)}"><div class="row top-r"><b>${h.id}</b>${prioBadge(h.prioridad)}<span class="badge b-gr">${h.sp} SP</span>${h.hallazgo ? `<span class="badge b-gr">Hallazgo ${esc(h.hallazgo)}</span>` : ''}</div>
   <div class="g"><div><label for="t-${i}">Título</label><input id="t-${i}" data-i="${i}" data-k="titulo" value="${esc(h.titulo)}"></div>
   <div><label for="p-${i}">Prioridad</label><select id="p-${i}" data-i="${i}" data-k="prioridad">${['Alta', 'Media', 'Baja'].map(x => `<option${h.prioridad === x ? ' selected' : ''}>${x}</option>`).join('')}</select></div>
-  <div><label for="sp-${i}">Story Points</label><input id="sp-${i}" type="number" min="1" max="21" data-i="${i}" data-k="sp" value="${h.sp}"></div></div>
+  <div><label for="sp-${i}">Story Points</label><input id="sp-${i}" type="number" min="1" max="21" inputmode="numeric" data-i="${i}" data-k="sp" value="${h.sp}"></div></div>
   <div class="fld"><label for="h-${i}">Historia de usuario</label><textarea id="h-${i}" rows="2" data-i="${i}" data-k="historia">${esc(h.historia)}</textarea></div>
+  <details data-hu="${i}"${OPENS.has(i) ? ' open' : ''}><summary>Tareas técnicas (${h.tareas.length}) y criterios de aceptación (${h.criterios.length})</summary>
   <div class="cols"><div class="fld"><label for="ta-${i}">Tareas técnicas (una por línea)</label><textarea id="ta-${i}" rows="4" data-i="${i}" data-k="tareas">${esc(h.tareas.join('\n'))}</textarea></div>
   <div class="fld"><label for="c-${i}">Criterios de aceptación (uno por línea)</label><textarea id="c-${i}" rows="4" data-i="${i}" data-k="criterios">${esc(h.criterios.join('\n'))}</textarea></div></div>
-  <div class="row"><button class="s mini" data-act="add-c" data-i="${i}">+ Agregar criterio</button><button class="s mini d" data-act="del-hu" data-i="${i}" aria-label="Descartar ${esc(h.id)}">Descartar historia</button></div></article>`;
+  <div class="row"><button class="s mini" data-act="add-c" data-i="${i}">＋ Agregar criterio</button></div></details>
+  <div class="row"><span class="help">Los cambios se guardan al salir de cada campo.</span><button class="s mini d" data-act="del-hu" data-i="${i}" aria-label="Descartar ${esc(h.id)}">Descartar historia</button></div></article>`;
 }
 function ia() {
   const cls = IA ? `<p><b>Resumen:</b> ${esc(IA.resumen)}</p><p class="help">Por severidad: ${Object.entries(IA.clasificacion.severidad).map(([k, v]) => `${SEV[k]}: ${v}`).join(' · ') || '—'}<br>Por heurística: ${Object.entries(IA.clasificacion.heuristica).map(([k, v]) => `${esc(k)}: ${v}`).join(' · ') || '—'}</p>` : '';
-  return `<h2>Asistente IA</h2><p class="sub">Convierte los datos reales de evaluación y tus observaciones en un borrador editable de Sprint Backlog. La IA propone; el equipo decide.</p>
+  return `<div class="head"><div><h2>Asistente IA</h2><p class="sub">Convierte los datos reales de evaluación y tus observaciones en un borrador editable de Sprint Backlog. La IA propone; el equipo decide.</p></div></div>
   <div class="ev"><label for="obs">Observaciones nuevas (opcional)</label><textarea id="obs" rows="4" aria-describedby="obs-h"></textarea>
   <div class="help" id="obs-h"><b>Escribe una observación por línea.</b> Ejemplo:<br>El filtro no se encuentra<br>La página tarda mucho en cargar<br>No entendí qué hace el botón de estado</div></div>
-  <div class="row"><button class="p" data-act="gen" id="gen">Generar Sprint Backlog con IA</button><span id="estado" class="help" role="status"></span></div>
-  ${IA ? `<div class="card" style="margin-top:14px"><span class="badge b-ia">${IA.fuente === 'gemini' ? '✦ Generado con Google Gemini' : '⚙ Generado con reglas (sin IA externa)'}</span>${IA.aviso ? `<p class="help">${esc(IA.aviso)}</p>` : ''}${cls}</div>` : ''}
-  ${S.backlog.length ? `<div class="row"><button class="s" data-act="exp-md">Descargar Markdown (.md) para GitHub</button><button class="s" data-act="exp-pdf">Descargar PDF</button></div>` : ''}
+  <div class="row"><button class="p" data-act="gen" id="gen">✦ Generar Sprint Backlog con IA</button><span id="estado" class="help" role="status"></span></div>
+  ${IA ? `<div class="card" style="margin-top:16px"><span class="badge b-ia">${IA.fuente === 'gemini' ? '✦ Generado con Google Gemini' : '⚙ Generado con reglas (sin IA externa)'}</span>${IA.aviso ? `<p class="help">${esc(IA.aviso)}</p>` : ''}${cls}</div>` : ''}
+  ${S.backlog.length ? `<div class="row"><button class="s" data-act="exp-md">⤓ Markdown (.md) para GitHub</button><button class="s" data-act="exp-pdf">⤓ PDF</button></div>` : ''}
   ${S.backlog.length ? S.backlog.map(tarjetaHU).join('') : '<div class="vacio" style="margin-top:16px">Aún no hay historias. Pulsa «Generar Sprint Backlog con IA».</div>'}`;
 }
 function backlog() {
   const o = { Alta: 0, Media: 1, Baja: 2 }, l = [...S.backlog].sort((a, b) => o[a.prioridad] - o[b.prioridad] || b.sp - a.sp), tot = l.reduce((a, h) => a + h.sp, 0);
-  return `<h2>Product Backlog</h2><p class="sub">Historias priorizadas por prioridad y Story Points. Total: ${l.length} historias · ${tot} SP.</p>` + (l.length ? `<div class="scroll"><table><thead><tr><th>ID</th><th>Historia</th><th>Prioridad</th><th>SP</th><th>Hallazgo</th><th>Estado</th></tr></thead><tbody>${l.map(h => `<tr><td>${h.id}</td><td><b>${esc(h.titulo)}</b><br><span class="help">${esc(h.historia)}</span></td><td>${prioBadge(h.prioridad)}</td><td>${h.sp}</td><td>${esc(h.hallazgo)}</td><td>${h.estado}</td></tr>`).join('')}</tbody></table></div>` : '<div class="vacio">El backlog está vacío.<br><br><a class="btn" href="#ia">Generar con el Asistente IA</a></div>');
+  return `<div class="head"><div><h2>Product Backlog</h2><p class="sub">Historias priorizadas por prioridad y Story Points. Total: ${l.length} historias · ${tot} SP.</p></div></div>` + (l.length ? `<div class="scroll"><table class="rt"><thead><tr><th>ID</th><th>Historia</th><th>Prioridad</th><th>SP</th><th>Hallazgo</th><th>Estado</th></tr></thead><tbody>${l.map(h => `<tr><td data-label="ID">${h.id}</td><td class="full"><b>${esc(h.titulo)}</b><br><span class="help">${esc(h.historia)}</span></td><td data-label="Prioridad">${prioBadge(h.prioridad)}</td><td data-label="SP">${h.sp}</td><td data-label="Hallazgo">${esc(h.hallazgo)}</td><td data-label="Estado">${h.estado}</td></tr>`).join('')}</tbody></table></div>` : '<div class="vacio">El backlog está vacío.<br><br><a class="btn p" href="#ia">Generar con el Asistente IA</a></div>');
 }
 function tablero() {
   const cols = ['Por hacer', 'En curso', 'Hecho'], eq = ['', 'Martín Palacios', 'David Pérez', 'Sheyla Pacha'];
-  if (!S.backlog.length) return `<h2>Tablero SCRUM</h2><div class="vacio">No hay historias.<br><br><a class="btn" href="#ia">Generar con el Asistente IA</a></div>`;
-  return `<h2>Tablero SCRUM</h2><p class="sub">Mueve cada historia entre columnas y asigna un responsable.</p><p class="ok" role="status" id="estado"></p><div class="kan">${cols.map((c, ci) => { const l = S.backlog.map((h, i) => [h, i]).filter(([h]) => h.estado === c);
-    return `<section aria-label="${c}"><h3>${c} (${l.length} · ${l.reduce((a, [h]) => a + h.sp, 0)} SP)</h3>${l.map(([h, i]) => `<div class="k"><b>${h.id}</b> ${prioBadge(h.prioridad)} <span class="badge b-gr">${h.sp} SP</span><p style="margin:6px 0">${esc(h.titulo)}</p>
+  if (!S.backlog.length) return `<h2>Tablero SCRUM</h2><div class="vacio" style="margin-top:16px">No hay historias.<br><br><a class="btn p" href="#ia">Generar con el Asistente IA</a></div>`;
+  return `<div class="head"><div><h2>Tablero SCRUM</h2><p class="sub">Mueve cada historia entre columnas y asigna un responsable.</p></div></div><div class="kan">${cols.map((c, ci) => { const l = S.backlog.map((h, i) => [h, i]).filter(([h]) => h.estado === c);
+    return `<section aria-label="${c}"><h3>${c} (${l.length} · ${l.reduce((a, [h]) => a + h.sp, 0)} SP)</h3>${l.map(([h, i]) => `<div class="k"><b>${h.id}</b> ${prioBadge(h.prioridad)} <span class="badge b-gr">${h.sp} SP</span><p style="margin:8px 0">${esc(h.titulo)}</p>
     <label class="help" for="r-${i}">Responsable</label><select id="r-${i}" data-i="${i}" data-k="responsable">${eq.map(x => `<option value="${x}"${h.responsable === x ? ' selected' : ''}>${x || 'Sin asignar'}</option>`).join('')}</select>
-    <div class="row" style="margin-top:8px">${ci > 0 ? `<button class="s mini" data-act="mv" data-i="${i}" data-to="${cols[ci - 1]}" aria-label="Mover ${h.id} a ${cols[ci - 1]}">← ${cols[ci - 1]}</button>` : ''}${ci < 2 ? `<button class="s mini" data-act="mv" data-i="${i}" data-to="${cols[ci + 1]}" aria-label="Mover ${h.id} a ${cols[ci + 1]}">${cols[ci + 1]} →</button>` : ''}</div></div>`).join('') || '<p class="help">Vacía</p>'}</section>`; }).join('')}</div>`;
+    <div class="row" style="margin-top:10px">${ci > 0 ? `<button class="s mini" data-act="mv" data-i="${i}" data-to="${cols[ci - 1]}" aria-label="Mover ${h.id} a ${cols[ci - 1]}">← ${cols[ci - 1]}</button>` : ''}${ci < 2 ? `<button class="p mini" data-act="mv" data-i="${i}" data-to="${cols[ci + 1]}" aria-label="Mover ${h.id} a ${cols[ci + 1]}">${cols[ci + 1]} →</button>` : ''}</div></div>`).join('') || '<p class="help">Vacía</p>'}</section>`; }).join('')}</div>`;
 }
 function sus() {
-  const a = susProm('inicial'), b = susProm('final'), mi = met(S.evaluaciones.filter(e => e.fase === 'inicial')), mf = met(S.evaluaciones.filter(e => e.fase === 'final')), f = flash; flash = '';
+  const a = susProm('inicial'), b = susProm('final'), mi = met(S.evaluaciones.filter(e => e.fase === 'inicial')), mf = met(S.evaluaciones.filter(e => e.fase === 'final'));
   const fila = (n, x, y, menor, u = '') => { const d = x != null && y != null ? +(y - x).toFixed(1) : null, bien = d == null ? '' : d === 0 ? 'Sin cambio' : ((d < 0) === menor ? '✓ Mejora' : '✕ Empeora');
-    return `<tr><td>${n}</td><td>${x ?? '—'}${x != null ? u : ''}</td><td>${y ?? '—'}${y != null ? u : ''}</td><td>${d == null ? 'Faltan datos' : (d > 0 ? '+' : '') + d + u + ' · ' + bien}</td></tr>`; };
-  return `<h2>SUS y comparación inicial vs. final</h2><p class="sub">Aplica el cuestionario SUS a cada participante, antes (inicial) y después (final) de las mejoras. Un puntaje de 68 o más supera el promedio.</p><p class="ok" role="status">${f}</p>
-  <h3>Comparación de resultados</h3><div class="scroll"><table><caption class="help" style="text-align:left;padding:6px 0">Registros: inicial ${mi ? mi.n : 0} · final ${mf ? mf.n : 0}</caption><thead><tr><th>Métrica</th><th>Inicial</th><th>Final</th><th>Cambio</th></tr></thead><tbody>
+    return `<tr><td data-label="Métrica">${n}</td><td data-label="Inicial">${x ?? '—'}${x != null ? u : ''}</td><td data-label="Final">${y ?? '—'}${y != null ? u : ''}</td><td data-label="Cambio">${d == null ? 'Faltan datos' : (d > 0 ? '+' : '') + d + u + ' · ' + bien}</td></tr>`; };
+  return `<div class="head"><div><h2>SUS y comparación inicial vs. final</h2><p class="sub">Aplica el cuestionario SUS a cada participante, antes (inicial) y después (final) de las mejoras. Un puntaje de 68 o más supera el promedio.</p></div></div>
+  <h3>Comparación de resultados</h3><div class="scroll"><table class="rt"><caption class="help" style="text-align:left;padding:6px 0">Registros: inicial ${mi ? mi.n : 0} · final ${mf ? mf.n : 0}</caption><thead><tr><th>Métrica</th><th>Inicial</th><th>Final</th><th>Cambio</th></tr></thead><tbody>
   ${fila('Tasa de éxito', mi?.exito, mf?.exito, false, ' %')}${fila('Tiempo promedio', mi?.tiempo, mf?.tiempo, true, ' s')}${fila('Errores promedio', mi?.errores, mf?.errores, true)}${fila('Satisfacción (1-5)', mi?.sat, mf?.sat, false)}${fila('SUS promedio (0-100)', a, b, false)}</tbody></table></div>
   <form id="fs" novalidate class="ev"><h3>Registrar cuestionario SUS</h3>
-  <div class="cols"><div class="fld"><label for="s-fase">Fase</label><select id="s-fase"><option value="final">Final</option><option value="inicial">Inicial</option></select></div><div class="fld"><label for="s-par">Código del participante *</label><input id="s-par" placeholder="Ej. P-01"></div></div>
-  ${SUSQ.map((q, i) => `<fieldset class="q"><legend>${i + 1}. ${q}</legend><div class="rates">${[1, 2, 3, 4, 5].map(v => `<label><input type="radio" name="q${i}" value="${v}"><span>${v}</span></label>`).join('')}</div><div class="help">1 = totalmente en desacuerdo · 5 = totalmente de acuerdo</div></fieldset>`).join('')}
-  <div class="row"><button class="p" type="button" data-act="add-sus">Guardar SUS</button><span class="err" id="s-err" role="alert"></span></div></form>
-  <h3>Cuestionarios registrados</h3>${S.sus.length ? `<table><thead><tr><th>ID</th><th>Fase</th><th>Participante</th><th>Puntaje SUS</th></tr></thead><tbody>${S.sus.map(s => `<tr><td>${s.id}</td><td>${s.fase}</td><td>${esc(s.participante)}</td><td>${s.puntaje}</td></tr>`).join('')}</tbody></table>` : '<div class="vacio">Aún no hay cuestionarios SUS.</div>'}`;
+  <div class="cols"><fieldset><legend>Fase</legend><div class="seg"><label><input type="radio" name="s-fase" value="final" checked><span>Final</span></label><label><input type="radio" name="s-fase" value="inicial"><span>Inicial</span></label></div></fieldset><div class="fld"><label for="s-par">Código del participante *</label><input id="s-par" placeholder="Ej. P-01" autocomplete="off"></div></div>
+  <div class="prog"><progress id="sp" max="10" value="0" aria-label="Preguntas respondidas"></progress><span class="help" id="sp-t" role="status">0 de 10 preguntas respondidas</span></div>
+  ${SUSQ.map((q, i) => `<fieldset class="q"><legend>${i + 1}. ${q}</legend><div class="rates">${[1, 2, 3, 4, 5].map(v => `<label><input type="radio" name="q${i}" value="${v}"><span>${v}</span></label>`).join('')}</div><div class="ends help"><span>1 = en desacuerdo</span><span>5 = de acuerdo</span></div></fieldset>`).join('')}
+  <div class="actions"><button class="p" type="button" data-act="add-sus">Guardar SUS</button><span class="err" id="s-err" role="alert"></span></div></form>
+  <h3>Cuestionarios registrados</h3>${S.sus.length ? `<div class="scroll"><table class="rt"><thead><tr><th>ID</th><th>Fase</th><th>Participante</th><th>Puntaje SUS</th></tr></thead><tbody>${S.sus.map(s => `<tr><td data-label="ID">${s.id}</td><td data-label="Fase">${s.fase}</td><td data-label="Participante">${esc(s.participante)}</td><td data-label="Puntaje SUS">${s.puntaje}</td></tr>`).join('')}</tbody></table></div>` : '<div class="vacio">Aún no hay cuestionarios SUS.</div>'}`;
+}
+
+function pintarNav(cur) {
+  const grupos = [...new Set(MODS.map(m => m[3]))];
+  $('#nav').innerHTML = grupos.map(g => `<div class="grp">${g}</div>` + MODS.filter(m => m[3] === g).map(([id, n, ic]) => `<a href="#${id}"${id === cur ? ' aria-current="page"' : ''}><span class="ico" aria-hidden="true">${ic}</span>${n}</a>`).join('')).join('');
+  const mas = MODS.filter(m => !PRIN.includes(m[0])), enMas = mas.some(m => m[0] === cur);
+  $('#bnav').innerHTML = PRIN.map(id => { const m = MODS.find(x => x[0] === id); return `<a href="#${id}"${id === cur ? ' aria-current="page"' : ''}><span class="ico" aria-hidden="true">${m[2]}</span>${SHORT[id]}</a>`; }).join('') +
+    `<button type="button" id="mas" aria-expanded="false" aria-controls="sheet"${enMas ? ' style="color:var(--pri)"' : ''}><span class="ico" aria-hidden="true">⋯</span>Más</button>`;
+  $('#sheet').hidden = true;
+  $('#sheet').innerHTML = mas.map(([id, n, ic]) => `<a href="#${id}"${id === cur ? ' aria-current="page"' : ''}><span class="ico" aria-hidden="true">${ic}</span>${n}</a>`).join('');
 }
 
 async function ruta(refocus) {
   const k = (location.hash || '#dashboard').slice(1), cur = MODS.some(m => m[0] === k) ? k : 'dashboard', t = MODS.find(m => m[0] === cur)[1];
-  $('#nav').innerHTML = MODS.map(([id, n]) => `<a href="#${id}"${id === cur ? ' aria-current="page"' : ''}>${n}</a>`).join('');
+  pintarNav(cur);
   if (typeof refocus !== 'string') $('#main').innerHTML = '<p role="status"><span class="spin"></span>Cargando…</p>';
   try { await cargar(); }
   catch { $('#main').innerHTML = '<div class="vacio" role="alert"><b>No se pudieron cargar los datos.</b><br>Revisa que el servidor esté en ejecución.<br><br><button class="p" data-act="retry">Reintentar</button></div>'; return; }
@@ -224,44 +424,53 @@ async function ruta(refocus) {
   $('#main').innerHTML = `<p class="crumb">${cur === 'dashboard' ? 'Dashboard' : 'Dashboard › ' + t}</p>` + await v();
   document.title = t + ' · Usability Test Dashboard 2.0';
   if (cur === 'registrar') enlazarRegistro();
-  if (typeof refocus === 'string' && $('#' + refocus)) $('#' + refocus).focus(); else $('#main').focus();
+  if (typeof refocus === 'string' && $('#' + refocus)) $('#' + refocus).focus(); else { $('#main').focus({ preventScroll: true }); window.scrollTo(0, 0); }
+  if (flash) { toast(flash); flash = ''; }
 }
 const guardarBL = async () => { try { await put('/api/backlog', 'PUT', S.backlog); estado('✓ Cambios guardados'); } catch { estado('✕ No se pudo guardar'); } };
 const lineas = v => v.split('\n').map(s => s.trim()).filter(Boolean);
 
+document.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.hu != null) d.open ? OPENS.add(+d.dataset.hu) : OPENS.delete(+d.dataset.hu); }, true);
 document.addEventListener('change', async ev => {
   const t = ev.target;
+  if (t.name && /^q\d+$/.test(t.name)) { const n = new Set($$('#fs input[type=radio]:checked').map(r => r.name).filter(x => /^q\d+$/.test(x))).size; $('#sp').value = n; $('#sp-t').textContent = `${n} de 10 preguntas respondidas`; return; }
   if (t.dataset.f) { F[t.dataset.f.slice(2)] = t.value; return ruta(t.id); }
   if (t.dataset.h) { try { await put('/api/hallazgos/' + t.dataset.h, 'PATCH', { [t.dataset.k]: t.value }); estado('✓ Trazabilidad guardada'); } catch { estado('✕ No se pudo guardar'); } return; }
   if (t.dataset.i != null) { const h = S.backlog[+t.dataset.i], k = t.dataset.k;
     h[k] = k === 'tareas' || k === 'criterios' ? lineas(t.value) : k === 'sp' ? Math.max(1, +t.value || 1) : t.value; await guardarBL(); if (k === 'estado' || k === 'responsable') ruta(t.id); }
 });
 document.addEventListener('click', async ev => {
+  if (ev.target.closest('#mas')) { const b = $('#mas'), s = $('#sheet'); s.hidden = !s.hidden; b.setAttribute('aria-expanded', String(!s.hidden)); return; }
+  if (!ev.target.closest('#sheet') && !$('#sheet').hidden) $('#sheet').hidden = true, $('#mas')?.setAttribute('aria-expanded', 'false');
   const b = ev.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act, i = +b.dataset.i;
+  if (a === 'tema') return cambiarTema();
   if (a === 'retry') return ruta();
+  if (a === 'chip') { const c = $('#codigoTarea'); c.value = b.dataset.v; c.dispatchEvent(new Event('input', { bubbles: true })); c.dispatchEvent(new Event('focusout', { bubbles: true })); $('#tarea').focus(); return; }
   if (a === 'gen') {
     if (S.backlog.some(h => h.estado !== 'Por hacer') && !confirm('Ya hay historias en curso o hechas. Generar de nuevo reemplaza el backlog. ¿Continuar?')) return;
-    b.disabled = true; estado(''); $('#estado').innerHTML = '<span class="spin"></span>Analizando datos y generando historias…';
+    b.disabled = true; $('#estado').innerHTML = '<span class="spin"></span>Analizando datos y generando historias…';
     try { const r = await put('/api/ia/analizar', 'POST', { observaciones: $('#obs').value }); IA = await r.json(); await ruta(); estado(`✓ ${IA.backlog.length} historias generadas`); }
     catch { b.disabled = false; $('#estado').textContent = '✕ No se pudo generar. Revisa la conexión e inténtalo de nuevo.'; }
   }
-  if (a === 'add-c') { S.backlog[i].criterios.push('Nuevo criterio: descríbelo aquí.'); await guardarBL(); ruta(); }
-  if (a === 'del-hu' && confirm('¿Descartar ' + S.backlog[i].id + '? Esta acción no se puede deshacer.')) { S.backlog.splice(i, 1); await guardarBL(); ruta(); }
+  if (a === 'add-c') { S.backlog[i].criterios.push('Nuevo criterio: descríbelo aquí.'); OPENS.add(i); await guardarBL(); ruta(); }
+  if (a === 'del-hu') { const [h] = S.backlog.splice(i, 1); UNDO = { h, i }; OPENS.clear(); await guardarBL(); await ruta(); toast(`${h.id} descartada.`, true); }
+  if (a === 'undo' && UNDO) { S.backlog.splice(UNDO.i, 0, UNDO.h); UNDO = null; await guardarBL(); await ruta(); toast('✓ Historia restaurada.'); }
   if (a === 'mv') { S.backlog[i].estado = b.dataset.to; await guardarBL(); ruta(); }
   if (a === 'exp-md') bajar('sprint-backlog.md', 'text/markdown', mdBacklog());
   if (a === 'exp-tz') bajar('matriz-trazabilidad.md', 'text/markdown', mdTraza());
   if (a === 'exp-pdf') { estado('Generando PDF…'); try { const r = await put('/api/pdf', 'POST', { md: mdBacklog() }); bajar('sprint-backlog.pdf', 'application/pdf', await r.blob()); estado('✓ PDF descargado'); } catch { estado('✕ No se pudo generar el PDF'); } }
   if (a === 'add-h') {
     const c = { titulo: $('#h-titulo').value, heuristica: $('#h-heur').value, severidad: +$('#h-sev').value, tarea: $('#h-tarea').value, pantalla: $('#h-pant').value, recomendacion: $('#h-rec').value };
-    const r = await put('/api/hallazgos', 'POST', c); if (r.ok) { flash = 'Hallazgo agregado.'; ruta(); } else $('#h-err').textContent = '✕ ' + Object.values((await r.json()).errores).join(' ');
+    const r = await put('/api/hallazgos', 'POST', c); if (r.ok) { flash = '✓ Hallazgo agregado.'; ruta(); } else $('#h-err').textContent = '✕ ' + Object.values((await r.json()).errores).join(' ');
   }
   if (a === 'add-sus') {
     const rs = [...Array(10).keys()].map(q => document.querySelector(`input[name=q${q}]:checked`)?.value).map(Number);
     if (!$('#s-par').value.trim() || rs.some(v => !v)) return $('#s-err').textContent = '✕ Escribe el código del participante y responde las 10 preguntas.';
-    const r = await put('/api/sus', 'POST', { fase: $('#s-fase').value, participante: $('#s-par').value, respuestas: rs });
-    if (r.ok) { flash = 'SUS guardado.'; ruta(); } else $('#s-err').textContent = '✕ ' + (await r.json()).error;
+    const r = await put('/api/sus', 'POST', { fase: document.querySelector('input[name=s-fase]:checked').value, participante: $('#s-par').value, respuestas: rs });
+    if (r.ok) { flash = '✓ SUS guardado.'; ruta(); } else $('#s-err').textContent = '✕ ' + (await r.json()).error;
   }
 });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').hidden) { $('#sheet').hidden = true; $('#mas').setAttribute('aria-expanded', 'false'); $('#mas').focus(); } });
 window.addEventListener('hashchange', () => ruta()); ruta();
 </script>
 </body>
