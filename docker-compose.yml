@@ -3,5 +3,8 @@ services:
     build: .
     ports:
       - "3000:3000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}      # opcional: sin clave, la IA usa el análisis por reglas
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.5-flash}
     volumes:
-      - ./data:/app/data   # las evaluaciones se guardan aquí y no se pierden al reiniciar
+      - ./data:/app/data   # los datos se guardan aquí y no se pierden al reiniciar
