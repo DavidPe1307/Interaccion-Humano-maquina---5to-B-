@@ -1,0 +1,13 @@
+{
+  "name": "usability-dashboard",
+  "version": "2.0.0",
+  "description": "Usability Test Dashboard 2.0 — pruebas de usabilidad con asistente de IA",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "diagnostico": "node scripts/diagnostico-gemini.js"
+  },
+  "engines": { "node": ">=18" }
+}
