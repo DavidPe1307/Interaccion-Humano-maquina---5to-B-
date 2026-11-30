@@ -1,5 +1,6 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const { seed } = require('./seed');
+const MJ = require('./mejorar');
 const PORT = process.env.PORT || 3000, DIR = path.join(__dirname, 'data'), DB = path.join(DIR, 'db.json');
 const HN = { H1: 'Visibilidad del estado', H2: 'Lenguaje del usuario', H3: 'Control y libertad', H4: 'Consistencia', H5: 'Prevención de errores', H6: 'Reconocer antes que recordar', H7: 'Flexibilidad y eficiencia', H8: 'Diseño minimalista y contraste', H9: 'Recuperarse de errores', H10: 'Ayuda y documentación', SC: 'Sin clasificar' };
 
@@ -162,6 +163,17 @@ http.createServer(async (req, res) => {
       if (!txt(b, 'participante') || !Array.isArray(r) || r.length !== 10 || r.some(v => !Number.isInteger(v) || v < 1 || v > 5)) return json(400, { error: 'Completa las 10 preguntas y el código del participante.' });
       const d = leer(), s = { id: sig(d.sus, 'S'), fase: b.fase === 'inicial' ? 'inicial' : 'final', participante: txt(b, 'participante'), respuestas: r, puntaje: susPuntaje(r) };
       d.sus.push(s); guardar(d); return json(201, s);
+    }
+    if (url === '/api/mejorar/analizar' && m === 'POST') {   // Interfaz mejorada: auditoría + mejoras por reglas (sin IA, sin internet)
+      const b = await cuerpo(req), n = MJ.normalizar(b.html); if (n.error) return json(400, { error: n.error });
+      const analisis = MJ.auditar(n.html), r = MJ.mejorarPorReglas(n.html), despues = MJ.auditar(r.html);
+      return json(200, { analisis, reglas: { html: r.html, cambios: r.cambios, puntaje: despues.puntaje, pendientes: despues.hallazgos } });
+    }
+    if (url === '/api/mejorar/ia' && m === 'POST') {          // Interfaz mejorada: rediseño con Gemini (reintenta; si falla, queda la versión por reglas)
+      const b = await cuerpo(req), n = MJ.normalizar(b.html); if (n.error) return json(400, { error: n.error });
+      const r = await MJ.geminiRediseno(n.html, MJ.auditar(n.html).hallazgos, String(b.contexto || ''));
+      if (!r.ok) return json(200, { ok: false, aviso: r.aviso, motivo: r.motivo });
+      return json(200, { ok: true, html: r.html, modelo: r.modelo, intentos: r.intentos, puntaje: MJ.auditar(r.html).puntaje });
     }
     if (url === '/api/pdf' && m === 'POST') {
       const b = await cuerpo(req); return enviar(200, 'application/pdf', pdf(String(b.md || '').slice(0, 2e5)), { 'Content-Disposition': 'attachment; filename="sprint-backlog.pdf"' });
