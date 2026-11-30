@@ -1,26 +1,4 @@
-# Dependencias y builds
-node_modules/
-dist/
-build/
-coverage/
-.next/
-*.tsbuildinfo
-
-# Entorno y secretos
+node_modules
 .env
-.env.*
-!.env.example
-
-# Logs y sistema
-*.log
-npm-debug.log*
-.DS_Store
-Thumbs.db
-
-# Editores
-.vscode/*
-!.vscode/extensions.json
-.idea/
-
-# Datos locales de la app
 data/*.json
+!data/.gitkeep

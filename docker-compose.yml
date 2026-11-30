@@ -3,5 +3,13 @@ services:
     build: .
     ports:
       - "3000:3000"
+    environment:
+      # Docker Compose lee automáticamente el archivo ".env" de esta carpeta.
+      # Sin clave, la app funciona igual con el análisis por reglas (sin IA).
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-}
+      - GEMINI_TIMEOUT_MS=${GEMINI_TIMEOUT_MS:-}
+      - GEMINI_THINKING=${GEMINI_THINKING:-}
+      - GEMINI_AUTO_MODELOS=${GEMINI_AUTO_MODELOS:-}
     volumes:
-      - ./data:/app/data   # las evaluaciones se guardan aquí y no se pierden al reiniciar
+      - ./data:/app/data   # los datos se guardan aquí y no se pierden al reiniciar

@@ -1,71 +1,87 @@
 # Usability Test Dashboard 2.0
 
-**Asistente IA para Pruebas de Usabilidad** · Proyecto integrador de Interacción Humano-Computador · Universidad Técnica de Ambato.
+Dashboard para registrar pruebas de usabilidad, clasificar hallazgos (heurísticas de Nielsen), gestionar el proyecto con SCRUM y **generar historias de usuario con IA gratuita** (Gemini) o con un respaldo por reglas.
 
-Plataforma para registrar pruebas de usabilidad, consolidar los problemas por severidad y usar IA para convertir observaciones en borradores de historias de usuario con criterios de aceptación, exportables a Markdown y PDF. La IA complementa el juicio del investigador; no lo reemplaza.
+## 1. Ejecutar
 
-## Equipo
+**Con Docker**
+1. (Opcional) `cp .env.example .env` y pon tu clave de Gemini.
+2. `docker compose up --build`
+3. Abre http://localhost:3000
 
-| Rol | Integrante |
-|---|---|
-| Product Owner | Martin Palacios |
-| Scrum Master | David Pérez |
-| Dev Team | David Pérez, Martin Palacios, Sheyla Pacha |
+**Sin Docker** (Node 18 o superior)
+1. (Opcional) `cp .env.example .env` y pon tu clave de Gemini.
+2. `node server.js` (o `npm start`)
+3. Abre http://localhost:3000
 
-Docente: Ing. Jose Caiza, Mg.
+Los datos quedan en `data/*.json`. El backlog se precarga con 12 historias la primera vez.
 
-## Stack
+### Cargar los sprints 1 a 4 del Excel
+Con el servidor corriendo: `node scripts/cargar-excel.js`. Crea los 4 sprints y sus 42 tareas con la API (se puede repetir sin duplicar). El zip ya trae `data/sprints.json` y `data/tareas.json` listos; los estados son los del Excel, así que actualízalos en el Tablero.
 
-TypeScript en ambas capas · **Backend:** NestJS · **Frontend:** React · **Base de datos:** PostgreSQL · **Entorno:** Docker Compose · **IA:** Google Gemini (con respaldo por reglas).
+## 2. IA gratuita (Gemini) — sin tarjeta y sin PC potente
+La IA corre en la nube de Google; tu computador solo envía texto.
+1. Entra a https://aistudio.google.com/app/api-keys con tu cuenta de Google y crea una clave (gratis).
+2. Pégala en `.env`: `GEMINI_API_KEY=tu_clave`.
+3. Corre `node scripts/diagnostico-gemini.js`: lista los modelos de tu clave y mide cuánto tarda cada uno (no imprime la clave). Pon en `GEMINI_MODEL` los que den OK, el más rápido primero, separados por coma.
+4. Reinicia el servidor. En **Observaciones** verás "Modo: Gemini (gratuito)".
 
-## Levantar el entorno
+Variables de `.env` (todas opcionales salvo la clave):
 
-Requisitos: Git y Docker.
-
-```bash
-git clone <url-del-repo>
-cd <carpeta>
-git checkout proyecto/develop
-cp .env.example .env
-docker compose up -d
-```
-
-Por ahora levanta la base de datos. El backend y el frontend se suman al `docker-compose.yml` con el esqueleto de la app (Sprint 2).
-
-## Estructura
-
-```
-backend/            API NestJS
-frontend/           App React
-docs/
-  analisis/         usuarios, tareas críticas, escenarios
-  diseno/           wireframes, user flow, guía de estilo
-  evaluacion/       matriz de usability test y heurísticas
-  sprints/          objetivo y tareas de cada sprint
-  planificacion/    Excel de planificación de sprints
-.github/            plantilla de PR y automatizaciones
-docker-compose.yml
-```
-
-## Ramas y flujo de trabajo
-
-Este repositorio también contiene las ramas de las tareas de la materia. El proyecto vive **solo** en las ramas `proyecto/*`:
-
-- `proyecto/main`: versión estable (una por cierre de sprint).
-- `proyecto/develop`: integración diaria.
-- `proyecto/feature/<n.º issue>-<descripcion>`: una rama por tarea.
-
-Detalle de convenciones, commits y Pull Requests en [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Sprints
-
-| Sprint | Fechas | Objetivo |
+| Variable | Por defecto | Qué hace |
 |---|---|---|
-| 1 | 14/09 – 23/09 | Diagnóstico, backlog y prototipos Lo-Fi |
-| 2 | 24/09 – 29/09 | Prototipo Mid-Fi, mini guía de estilo y esqueleto con Módulo 1 inicial |
-| 3 | 30/09 – 13/10 | Módulos 1 y 2 con validaciones y accesibilidad |
-| 4 | 14/10 – 27/10 | Módulo SCRUM y evidencia de mejora |
-| 5 | 28/10 – 17/11 | Módulo de IA y exportación |
-| 6 | 18/11 – 12/12 | Evaluación final, comparativa y exposición |
+| `GEMINI_API_KEY` | — | Clave gratuita. Sin ella se usan reglas. |
+| `GEMINI_MODEL` | `gemini-2.5-flash,gemini-flash-latest,gemini-flash-lite-latest` | Modelos en orden; si uno no existe, no tiene cuota o tarda demasiado, prueba el siguiente. |
+| `GEMINI_TIMEOUT_MS` | `30000` | Espera máxima por modelo. |
+| `GEMINI_THINKING` | `off` | `off` apaga el "thinking" (más rápido). `on` lo deja activo. |
+| `GEMINI_AUTO_MODELOS` | `on` | Si ningún modelo configurado existe, busca uno "flash" disponible. |
 
-Las tareas de cada sprint están en el tablero de GitHub Projects y resumidas en [docs/sprints](docs/sprints).
+Si la IA cae al respaldo por reglas, la **terminal del servidor** explica el motivo real (modelo, código HTTP, milisegundos). La clave nunca se imprime.
+
+Importante:
+- **Los límites gratuitos son bajos y cambian** (por minuto y por día). Si se agotan, la app usa el análisis por reglas y te lo avisa.
+- En el plan gratuito Google puede usar lo que envíes para mejorar sus modelos: **no escribas datos personales** de los participantes.
+- Sin clave todo funciona igual, con reglas en lugar de IA.
+
+## 3. Módulos
+| Menú | Qué hace |
+|---|---|
+| Dashboard | Tarjetas, gráficos y tabla de evaluaciones con filtros |
+| Registrar prueba | Evaluaciones con tiempo, errores, satisfacción y versión (inicial / final) |
+| Observaciones | **Asistente de IA** (observaciones → historias con criterios Dado/Cuando/Entonces, exportar .md y .pdf) y hallazgos con severidad 0-4 |
+| Product Backlog | Historias con BV, SP y cociente (BV ÷ SP), con criterios de aceptación |
+| Tablero SCRUM | Kanban · Sprints (planning y review) · Retrospectivas · Antes/Después con evidencia |
+
+## 4. API
+`GET/POST/PUT/DELETE` en `/api/evaluaciones`, `/api/hallazgos`, `/api/backlog`, `/api/sprints`, `/api/tareas`, `/api/retros`, `/api/evidencias` (con `/:id` para uno solo).
+Además: `GET /api/hallazgos/resumen`, `GET /api/sprints/:id/review`, `GET /api/comparativa`, `GET /api/equipo`, `GET /api/ia/estado`, `POST /api/analisis` (cuerpo: `{"observaciones": "una por línea"}`).
+
+## 5. Estructura
+```
+server.js            API + archivos estáticos (sin dependencias)
+ia.js                IA: Gemini, validación de respuesta y respaldo por reglas
+public/index.html    página base
+public/styles.css    guía de estilo
+public/app.js        router, Dashboard, Registrar, Observaciones
+public/scrum.js      Backlog y módulo Tablero SCRUM
+public/asistente.js  interfaz del asistente de IA
+test/ia.test.js      pruebas automáticas de la IA (sin llamadas reales)
+data/                archivos JSON (ignorados por Git)
+.env.example         plantilla de configuración
+```
+
+## 6. Pruebas
+`npm test` (o `node --test`). Simulan Gemini: éxito, error HTTP, cuota agotada, modelo inexistente, JSON inválido, falla de red, tiempo agotado y sin clave.
+
+## 7. Git
+Commits pequeños con prefijo: `feat:`, `fix:`, `docs:`, `chore:`. Pull Request hacia `develop` con `Closes #N`.
+
+## 8. Checklist de entrega final
+- [ ] `docker compose up --build` y `node server.js` funcionan desde cero
+- [ ] `.env` NO está en Git; `.env.example` sí
+- [ ] `npm test` en verde
+- [ ] Las 12 historias del backlog y los sprints reflejan el trabajo real
+- [ ] Review y retrospectiva registradas en cada sprint cerrado
+- [ ] Evaluaciones "inicial" y "final" cargadas; comparativa y evidencias con capturas
+- [ ] WAVE / Lighthouse sin errores de severidad 2 o más
+- [ ] Informe final, presentación y ensayo de la demo
