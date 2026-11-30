@@ -1,268 +1,1667 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Usability Test Dashboard 2.0</title>
-<style>
-:root{--side:#1B1E27;--ia:#5B4BD5;--iabg:#F1EFFF;--bg:#F6F7F9;--sf:#fff;--ink:#22262E;--mute:#5B6373;--ok:#1E7B4F;--err:#B3261E;--line:#D9DDE3;--warn:#8A5A00}
-*{box-sizing:border-box}
-body{margin:0;display:grid;grid-template-columns:230px 1fr;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/24px Inter,system-ui,sans-serif}
-.skip{position:absolute;left:-999px;top:0;background:#fff;padding:8px 12px;z-index:9}.skip:focus{left:8px;top:8px}
-aside{background:var(--side);color:#fff;padding:20px 12px}aside h1{font-size:1rem;line-height:22px;margin:0 8px 4px}aside small{display:block;margin:0 8px 16px;color:#B8BECC;font-size:.875rem}
-nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;margin-bottom:4px;border-radius:8px;color:#E8EAEE;text-decoration:none}nav a:hover{background:#2A2E3A}nav a[aria-current=page]{background:var(--ia);color:#fff;font-weight:600}
-main{padding:24px 32px 56px;max-width:1100px;outline:0;min-width:0}
-.crumb{color:var(--mute);font-size:.875rem;margin:0}h2{font-size:1.5rem;line-height:32px;margin:0}h3{font-size:1.125rem;line-height:24px;margin:20px 0 6px}.sub{color:var(--mute);margin:0 0 16px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0 20px}.card{background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:14px}.card span{color:var(--mute);font-size:.875rem}.card b{display:block;font-size:1.75rem;line-height:38px}
-.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;background:var(--sf);border:1px solid var(--line);font-size:.875rem}th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:#ECEEF2}
-.badge{display:inline-block;padding:0 8px;border-radius:6px;border:1px solid;font-size:.75rem;font-weight:600;white-space:nowrap}
-.b-ok{background:#E6F4EC;color:var(--ok);border-color:var(--ok)}.b-bad{background:#FDE8E6;color:var(--err);border-color:var(--err)}.b-mid{background:#FFF0C2;color:var(--warn);border-color:#C98A00}.b-gr{background:#ECEEF2;color:#3B4252;border-color:#8A93A5}.b-ia{background:var(--iabg);color:var(--ia);border-color:var(--ia)}
-.vacio{border:2px dashed var(--line);border-radius:8px;padding:24px;text-align:center;color:var(--mute);background:var(--sf)}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}.fld{margin-top:12px}label,legend{display:block;font-weight:600;margin-bottom:4px;padding:0}
-input,select,textarea{width:100%;font:inherit;padding:8px 12px;min-height:44px;border:1px solid #6F7889;border-radius:8px;background:var(--sf);color:var(--ink)}
-[aria-invalid]{border:2px solid var(--err)}.help{color:var(--mute);font-size:.875rem}.err{color:var(--err);font-size:.875rem;font-weight:600;min-height:20px}
-fieldset{border:0;padding:0;margin:12px 0 0}.rates{display:flex;gap:8px}.rates label{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;margin:0;border:1px solid #6F7889;border-radius:8px;background:var(--sf);cursor:pointer;font-weight:400}
-.rates input{position:absolute;opacity:0;width:1px;min-height:0}.rates label:has(input:checked){background:var(--iabg);border-color:var(--ia);color:var(--ia);font-weight:700}.rates label:has(input:focus-visible){outline:3px solid var(--ia);outline-offset:2px}
-.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
-.btn,button.p,button.s{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid var(--ia)}
-button.p{background:var(--ia);color:#fff}button.p:disabled{background:#CDD1DA;border-color:#CDD1DA;color:#4B5363;cursor:not-allowed}.btn,button.s{background:var(--sf);color:var(--ia)}button.s.d{color:var(--err);border-color:var(--err)}button.mini{min-height:36px;padding:0 10px}
-:focus-visible{outline:3px solid var(--ia);outline-offset:2px}
-.ok{color:var(--ok);font-weight:600;min-height:24px;margin:0 0 8px}
-.spin{display:inline-block;width:18px;height:18px;border:3px solid #CDD1DA;border-top-color:var(--ia);border-radius:50%;animation:g .8s linear infinite;vertical-align:-4px;margin-right:8px}@keyframes g{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.spin{animation:none}}
-.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.chart{background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:12px}.chart h3{margin:0 0 4px;font-size:1rem}
-.leg{display:flex;gap:14px;font-size:.875rem;color:var(--mute);margin:4px 0}.leg i{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px}
-.filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px}.filters div{min-width:180px}
-.hu{background:var(--sf);border:1px solid var(--line);border-left:6px solid var(--ia);border-radius:8px;padding:14px;margin-top:14px}.hu.Alta{border-left-color:var(--err)}.hu.Media{border-left-color:#C98A00}.hu.Baja{border-left-color:var(--ok)}
-.hu textarea{min-height:44px}.hu .g{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
-.kan{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}.kan section{background:#ECEEF2;border-radius:8px;padding:10px}.kan h3{margin:0 0 8px}.k{background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px}
-details{background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
-.ev{max-width:620px}.q{padding:10px 0;border-bottom:1px solid var(--line)}.q .rates{max-width:360px}
-@media(max-width:800px){body{grid-template-columns:1fr}aside{padding:12px}nav{display:flex;flex-wrap:wrap;gap:4px}nav a{margin:0}.cols,.kan,.hu .g{grid-template-columns:1fr}main{padding:16px}}
-</style>
+  <meta charset="UTF-8">
+  <!-- viewport: indispensable para que el diseño Mobile First se adapte al ancho real del dispositivo -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HCI Clash · Grupo 2</title>
+  <meta name="description" content="Torneo HCI Clash: 25 preguntas del Grupo 2 sobre HTML5, CSS3, JavaScript, accesibilidad y principios HCI, con informe de respuestas.">
+  <style>
+    /* =========================================================
+       1. VARIABLES DE DISEÑO (consistencia y estándares)
+       Un solo lugar para colores, radios y sombras: todos los
+       componentes se ven y se comportan igual.
+       ========================================================= */
+    :root {
+      --primario: #583a9b;          /* color principal pedido */
+      --primario-hover: #6c4bb8;
+      --primario-suave: #8f74dd;
+      --fondo: #130d24;
+      --superficie: #1f1639;
+      --superficie-2: #2a1f4d;
+      --borde: #3d2f6b;
+      --texto: #f5f1ff;             /* contraste ≈ 16:1 sobre el fondo */
+      --texto-suave: #c9bdea;       /* contraste ≈ 9:1 sobre el fondo */
+      --acento: #ffd166;            /* foco visible y detalles */
+      --ok: #2fd89a;
+      --ok-fondo: #0f3b2c;
+      --error: #ff7a8a;
+      --error-fondo: #45172a;
+      --radio: 18px;
+      --radio-sm: 12px;
+      --sombra: 0 10px 30px rgba(0, 0, 0, .35);
+      --fuente: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: Consolas, "Cascadia Code", "SFMono-Regular", Menlo, monospace;
+    }
+
+    /* =========================================================
+       2. BASE (Mobile First: estos estilos son para el celular)
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; } /* pregunta 9: tamaños predecibles */
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--fuente);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--texto);
+      background:
+        radial-gradient(circle at 15% 0%, rgba(88, 58, 155, .45), transparent 45%),
+        radial-gradient(circle at 100% 30%, rgba(143, 116, 221, .18), transparent 40%),
+        var(--fondo);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;           /* sin desplazamiento horizontal */
+    }
+
+    /* Pregunta 7: ancho fluido con límite superior */
+    .contenedor {
+      width: 100%;
+      max-width: 960px;
+      margin-inline: auto;
+      padding-inline: 16px;
+    }
+
+    h1, h2, h3 { line-height: 1.25; margin: 0 0 .5em; }
+    p { margin: 0 0 1em; }
+    code {
+      font-family: var(--mono);
+      font-size: .92em;
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .12);
+      padding: .05em .4em;
+      border-radius: 6px;
+      word-break: break-word;
+    }
+    [hidden] { display: none !important; }
+
+    /* Foco visible en todos los controles (navegación por teclado) */
+    :focus-visible {
+      outline: 3px solid var(--acento);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    /* Enlace para saltar al contenido: aparece al tabular */
+    .saltar {
+      position: absolute;
+      left: 16px;
+      top: -60px;
+      background: var(--acento);
+      color: #1a1030;
+      padding: 10px 16px;
+      border-radius: var(--radio-sm);
+      font-weight: 700;
+      z-index: 100;
+      text-decoration: none;
+    }
+    .saltar:focus { top: 12px; }
+
+    /* =========================================================
+       3. ENCABEZADO Y NAVEGACIÓN
+       Pregunta 3 y 4: la navegación usa <a href="#..."> porque
+       lleva a un destino; las acciones usan <button>.
+       ========================================================= */
+    .barra {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(19, 13, 36, .85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--borde);
+    }
+    .barra .contenedor {
+      display: flex;
+      align-items: center;          /* pregunta 8: centrado en el eje transversal */
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+    }
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: .02em;
+      font-size: 1.05rem;
+    }
+    .marca-icono {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primario);
+      box-shadow: 0 0 0 3px rgba(143, 116, 221, .35);
+    }
+    .menu { display: flex; gap: 4px; }
+    .menu a {
+      color: var(--texto-suave);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 10px 14px;           /* pregunta 20: 10px arriba/abajo, 14px a los lados */
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+    }
+    .menu a:hover { color: var(--texto); background: var(--superficie-2); }
+    .menu a[aria-current="page"] { color: var(--texto); background: var(--primario); }
+
+    /* =========================================================
+       4. TARJETAS Y BOTONES (componentes reutilizables)
+       ========================================================= */
+    .tarjeta {
+      background: linear-gradient(180deg, var(--superficie-2), var(--superficie));
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      box-shadow: var(--sombra);
+      padding: 20px;
+    }
+
+    .btn {
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 12px 22px;
+      min-height: 48px;             /* Ley de Fitts: objetivo táctil amplio */
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform .15s ease, background-color .15s ease, box-shadow .15s ease;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn-primario {
+      background: var(--primario);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(88, 58, 155, .55);
+    }
+    .btn-primario:hover { background: var(--primario-hover); }
+    .btn-primario:disabled {
+      background: #3a3156;
+      color: #a99fc6;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    .btn-secundario {
+      background: transparent;
+      color: var(--texto);
+      border-color: var(--borde);
+    }
+    .btn-secundario:hover { background: var(--superficie-2); }
+    .btn-grande { width: 100%; font-size: 1.1rem; min-height: 56px; }
+
+    .btn-icono {
+      font: inherit;
+      cursor: pointer;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--borde);
+      background: var(--superficie);
+      color: var(--texto);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+    .btn-icono:hover { background: var(--superficie-2); }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(143, 116, 221, .18);
+      color: #dcd0ff;
+      border: 1px solid rgba(143, 116, 221, .35);
+    }
+
+    /* =========================================================
+       5. PANTALLAS DEL JUEGO
+       ========================================================= */
+    main { padding-block: 24px 48px; }
+    section { scroll-margin-top: 80px; }
+
+    .pantalla { animation: aparecer .35s ease both; }
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* Pregunta 5: columna flex centrada en el eje principal (vertical) */
+    .inicio {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 70vh;
+      gap: 8px;
+    }
+    .inicio img { width: 120px; height: 120px; }
+    .inicio h1 {
+      font-size: clamp(2rem, 8vw, 3.4rem);
+      font-weight: 900;
+      background: linear-gradient(90deg, #fff, #d6c7ff 60%, var(--acento));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: .2em;
+    }
+    .inicio .subtitulo { color: var(--texto-suave); max-width: 46ch; }
+    .reglas {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 24px;
+      display: grid;
+      gap: 10px;
+      width: 100%;
+      max-width: 420px;
+      text-align: left;
+    }
+    .reglas li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio-sm);
+      padding: 10px 14px;
+    }
+    .reglas span[aria-hidden] { font-size: 1.3rem; }
+    .inicio .btn-grande { max-width: 420px; }
+
+    /* HUD: progreso y puntaje siempre visibles (Nielsen 1) */
+    .hud {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .hud-info { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+    .contador-pregunta { font-weight: 800; font-size: 1.05rem; }
+    .marcador {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin: 0;
+    }
+    .marcador.pulso { animation: pulso .45s ease; }
+    @keyframes pulso { 50% { transform: scale(1.12); background: var(--ok-fondo); } }
+    .racha { color: var(--acento); font-weight: 700; margin: 0; }
+
+    .progreso {
+      grid-column: 1 / -1;
+      height: 12px;
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progreso-barra {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primario), var(--primario-suave), var(--acento));
+      border-radius: 999px;
+      transition: width .4s ease;
+    }
+
+    .tarjeta-pregunta header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .tarjeta-pregunta h2 {
+      font-size: clamp(1.2rem, 4.5vw, 1.55rem);
+      font-weight: 750;
+      margin-bottom: 20px;
+    }
+    .tarjeta-pregunta > footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--borde);
+      color: var(--texto-suave);
+      font-size: .9rem;
+    }
+
+    /* Opciones: una columna en móvil (Mobile First) */
+    .opciones { display: grid; gap: 12px; }
+    .opciones.vf { grid-template-columns: 1fr 1fr; }
+
+    .opcion {
+      font: inherit;
+      color: var(--texto);
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+      min-height: 64px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 2px solid var(--borde);
+      background: var(--superficie);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: border-color .15s ease, transform .15s ease, background-color .15s ease;
+    }
+    .opcion:hover:not(:disabled) {
+      border-color: var(--primario-suave);
+      background: var(--superficie-2);
+      transform: translateY(-2px);
+    }
+    .opcion:disabled { cursor: default; }
+    .opcion .tecla {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primario);
+      color: #fff;
+      font-weight: 800;
+      font-size: .95rem;
+    }
+    .opcion .texto-opcion { flex: 1; overflow-wrap: anywhere; }
+    .opcion .texto-opcion.es-codigo { font-family: var(--mono); font-size: .95rem; }
+    .opcion { flex-wrap: wrap; }
+    .opcion .estado:not(:empty) { flex-basis: 100%; padding-left: 48px; }
+    .vf .opcion .estado:not(:empty) { flex-basis: auto; padding-left: 0; }
+    .opcion .estado {
+      flex: none;
+      font-size: .8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .vf .opcion {
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      min-height: 110px;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+    .vf .opcion .icono-vf { font-size: 1.8rem; line-height: 1; }
+
+    /* Estados de respuesta: color + ícono + texto (nunca solo color) */
+    .opcion.es-correcta { border-color: var(--ok); background: var(--ok-fondo); }
+    .opcion.es-correcta .estado { color: var(--ok); }
+    .opcion.es-incorrecta { border-color: var(--error); background: var(--error-fondo); }
+    .opcion.es-incorrecta .estado { color: var(--error); }
+    .opcion.atenuada { opacity: .55; }
+
+    .retro {
+      margin-top: 18px;
+      border-radius: 16px;
+      padding: 16px;
+      border: 2px solid;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 4px 12px;
+      animation: aparecer .3s ease both;
+    }
+    .retro.ok { border-color: var(--ok); background: var(--ok-fondo); }
+    .retro.mal { border-color: var(--error); background: var(--error-fondo); }
+    .retro-icono {
+      grid-row: span 3;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.3rem;
+      color: #1a1030;
+    }
+    .retro.ok .retro-icono { background: var(--ok); }
+    .retro.mal .retro-icono { background: var(--error); }
+    .retro-titulo { font-weight: 800; font-size: 1.1rem; margin: 0; }
+    .retro-correcta { margin: 0; font-weight: 600; }
+    .retro-explicacion { margin: 0; color: var(--texto-suave); }
+
+    .acciones {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .ayuda { color: var(--texto-suave); font-size: .9rem; margin: 0; text-align: center; }
+    .atajos {
+      color: var(--texto-suave);
+      font-size: .85rem;
+      text-align: center;
+      margin-top: 14px;
+    }
+    kbd {
+      font-family: var(--mono);
+      font-size: .85em;
+      background: var(--superficie-2);
+      border: 1px solid var(--borde);
+      border-bottom-width: 3px;
+      border-radius: 6px;
+      padding: 0 .4em;
+    }
+
+    /* Pantalla final */
+    .final { text-align: center; }
+    .anillo {
+      --pct: 0;
+      width: 180px;
+      height: 180px;
+      margin: 8px auto 16px;
+      border-radius: 50%;
+      background: conic-gradient(var(--acento) calc(var(--pct) * 1%), var(--superficie-2) 0);
+      display: grid;
+      place-items: center;
+    }
+    .anillo-centro {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: var(--superficie);
+      display: grid;
+      place-content: center;
+    }
+    .anillo-centro strong { font-size: 2.6rem; line-height: 1; }
+    .anillo-centro span { color: var(--texto-suave); font-size: .9rem; }
+    .final .botones { display: grid; gap: 10px; margin-top: 20px; }
+    .repaso { text-align: left; margin-top: 24px; }
+    .repaso ol { padding-left: 1.2em; display: grid; gap: 10px; }
+    .repaso li { padding-left: 4px; }
+    .repaso .correcta-txt { color: var(--ok); font-weight: 600; }
+
+    /* =========================================================
+       6. INFORME
+       ========================================================= */
+    #informe { margin-top: 8px; }
+    .informe-cabecera p { color: var(--texto-suave); }
+    .filtros {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 8px;
+    }
+    .filtro {
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--texto);
+      background: var(--superficie);
+      border: 2px solid var(--borde);
+      border-radius: 999px;
+      padding: 8px 16px;
+      min-height: 44px;
+    }
+    .filtro[aria-pressed="true"] { background: var(--primario); border-color: var(--primario-suave); }
+    .conteo { color: var(--texto-suave); font-size: .9rem; }
+
+    .lista-informe { display: grid; gap: 16px; }
+    .item-informe header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .numero {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primario);
+      font-weight: 900;
+    }
+    .item-informe h3 { font-size: 1.1rem; margin-bottom: 12px; }
+    .respuesta-ok {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: var(--ok-fondo);
+      border: 1px solid var(--ok);
+      border-radius: var(--radio-sm);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .respuesta-ok b { color: var(--ok); }
+    .distractores { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 6px; }
+    .distractores li { color: var(--texto-suave); font-size: .95rem; }
+    .distractores li span[aria-hidden] { color: var(--error); font-weight: 900; margin-right: 6px; }
+    .item-informe h4 {
+      font-size: .8rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--acento);
+      margin: 12px 0 4px;
+    }
+    .item-informe > footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--borde);
+      font-size: .9rem;
+      color: var(--texto-suave);
+    }
+
+    .decisiones { margin-top: 40px; }
+    .tabla-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    caption { text-align: left; color: var(--texto-suave); margin-bottom: 8px; }
+    th, td { text-align: left; padding: 12px; border-bottom: 1px solid var(--borde); vertical-align: top; }
+    th { color: var(--acento); font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; }
+
+    /* Pie de página general */
+    .pie {
+      border-top: 1px solid var(--borde);
+      padding-block: 24px;
+      color: var(--texto-suave);
+      font-size: .9rem;
+      text-align: center;
+    }
+
+    /* =========================================================
+       7. DIÁLOGO NATIVO Y TOAST
+       ========================================================= */
+    dialog {
+      width: min(92vw, 420px);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      background: var(--superficie);
+      color: var(--texto);
+      padding: 24px;
+      box-shadow: var(--sombra);
+    }
+    dialog::backdrop { background: rgba(8, 4, 20, .7); backdrop-filter: blur(3px); }
+    .dialogo-cabecera { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .dialogo-cabecera h2 { margin: 0; font-size: 1.25rem; }
+    .dialogo-botones { display: grid; gap: 10px; margin-top: 20px; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      top: 76px;
+      white-space: nowrap;
+      transform: translate(-50%, -160%);
+      background: var(--ok);
+      color: #0b241a;
+      font-weight: 800;
+      padding: 12px 22px;
+      border-radius: 999px;
+      box-shadow: var(--sombra);
+      transition: transform .3s ease, visibility .3s;
+      visibility: hidden;
+      z-index: 50;
+    }
+    .toast.visible { transform: translate(-50%, 0); visibility: visible; }
+
+    /* =========================================================
+       8. MEDIA QUERIES (min-width: se amplía desde móvil)
+       ========================================================= */
+    @media (min-width: 640px) {
+      .tarjeta { padding: 28px; }
+      .opciones.om { grid-template-columns: 1fr 1fr; }
+      .acciones { flex-direction: row; justify-content: flex-end; align-items: center; }
+      .acciones .btn { min-width: 200px; }
+      .final .botones { grid-template-columns: 1fr 1fr; max-width: 520px; margin-inline: auto; }
+      .dialogo-botones { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (min-width: 960px) {
+      .contenedor { padding-inline: 24px; }
+      .tarjeta { padding: 36px; }
+      .inicio img { width: 150px; height: 150px; }
+    }
+
+    /* Respeto a quien prefiere menos movimiento */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
 </head>
 <body>
-<a class="skip" href="#main">Saltar al contenido</a>
-<aside><h1>UX Dashboard</h1><small>v2.0 · Entrega final</small><nav id="nav" aria-label="Módulos"></nav></aside>
-<main id="main" tabindex="-1"></main>
-<script>
-const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const MODS = [['dashboard', 'Dashboard'], ['registrar', 'Registrar prueba'], ['hallazgos', 'Hallazgos y trazabilidad'], ['ia', 'Asistente IA'], ['backlog', 'Product Backlog'], ['tablero', 'Tablero SCRUM'], ['sus', 'SUS y comparación']];
-const SEV = ['0 · No es problema', '1 · Cosmético', '2 · Menor', '3 · Mayor', '4 · Catastrófico'], SEVC = ['gr', 'gr', 'mid', 'bad', 'bad'], SEVI = ['○', '▫', '▲', '◆', '✖'];
-const RES = { 'Éxito': ['ok', '✓'], 'Fracaso': ['bad', '✕'], 'Parcial': ['mid', '◐'] };
-const SUSQ = ['Creo que me gustaría usar este sistema con frecuencia.', 'Encontré el sistema innecesariamente complejo.', 'Pensé que el sistema era fácil de usar.', 'Creo que necesitaría el apoyo de un técnico para usar este sistema.', 'Encontré que las funciones del sistema estaban bien integradas.', 'Pensé que había demasiada inconsistencia en este sistema.', 'Imagino que la mayoría de las personas aprendería a usar este sistema rápidamente.', 'Encontré el sistema muy complicado de usar.', 'Me sentí muy seguro/a usando el sistema.', 'Necesité aprender muchas cosas antes de poder usar el sistema.'];
-let S = { evaluaciones: [], hallazgos: [], backlog: [], sus: [], heuristicas: {} }, F = { fase: '', tarea: '' }, flash = '', IA = null;
+  <!-- Pregunta 4: enlace a un fragmento de la misma página -->
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-const sevBadge = n => `<span class="badge b-${SEVC[n]}">${SEVI[n]} ${SEV[n]}</span>`;
-const prioBadge = p => `<span class="badge b-${{ Alta: 'bad', Media: 'mid', Baja: 'ok' }[p]}">${{ Alta: '▲', Media: '◆', Baja: '▽' }[p]} ${p}</span>`;
-const heurTxt = k => k + ' · ' + (S.heuristicas[k] || '');
-const met = ev => ev.length ? { n: ev.length, exito: Math.round(100 * ev.filter(e => e.resultado === 'Éxito').length / ev.length), tiempo: Math.round(ev.reduce((a, e) => a + e.tiempo, 0) / ev.length),
-  errores: +(ev.reduce((a, e) => a + e.errores, 0) / ev.length).toFixed(1), sat: +(ev.reduce((a, e) => a + e.satisfaccion, 0) / ev.length).toFixed(1) } : null;
-const susProm = f => { const l = S.sus.filter(s => s.fase === f); return l.length ? +(l.reduce((a, s) => a + s.puntaje, 0) / l.length).toFixed(1) : null; };
-const api = async (u, o) => { const r = await fetch(u, o); if (!r.ok && r.status >= 500) throw new Error('Error del servidor'); return r; };
-const put = (u, m, b) => api(u, { method: m, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) });
-async function cargar() { const r = await api('/api/datos'); S = await r.json(); }
-const estado = t => { const e = $('#estado'); if (e) e.textContent = t; };
+  <header class="barra">
+    <div class="contenedor">
+      <p class="marca" style="margin:0">
+        <span class="marca-icono" aria-hidden="true">⚔️</span>
+        <span>HCI Clash</span>
+      </p>
+      <nav aria-label="Principal">
+        <div class="menu">
+          <a href="#juego" aria-current="page">Juego</a>
+          <a href="#informe">Informe</a>
+        </div>
+      </nav>
+    </div>
+  </header>
 
-function bars(labels, series, max, unit, desc) {
-  const W = 420, H = 190, pl = 12, pb = 30, gw = (W - pl) / labels.length, bw = Math.min(44, (gw - 14) / series.length);
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(desc)}" style="width:100%;max-width:520px;color:#22262E">`;
-  labels.forEach((l, i) => { series.forEach((se, j) => { const v = se.v[i]; if (v == null) return; const h = Math.max(2, (H - pb - 22) * v / max), x = pl + i * gw + (gw - bw * series.length) / 2 + j * bw, y = H - pb - h;
-    s += `<rect x="${x}" y="${y}" width="${bw - 4}" height="${h}" fill="${se.c}"/><text x="${x + (bw - 4) / 2}" y="${y - 4}" text-anchor="middle" font-size="11" fill="currentColor">${v}${unit}</text>`; });
-    s += `<text x="${pl + i * gw + gw / 2}" y="${H - 10}" text-anchor="middle" font-size="12" fill="currentColor">${esc(l)}</text>`; });
-  return s + `<line x1="${pl}" y1="${H - pb}" x2="${W}" y2="${H - pb}" stroke="#6F7889"/></svg>`;
-}
-const COL = { inicial: '#6F7889', final: '#5B4BD5' };
-function graficos(ev, k, tit, unit, max, nombre) {
-  const tareas = [...new Set(ev.map(e => e.codigoTarea))].sort(), fases = F.fase ? [F.fase] : ['inicial', 'final'];
-  const series = fases.map(f => ({ c: COL[f], n: f, v: tareas.map(t => { const m = met(ev.filter(e => e.codigoTarea === t && e.fase === f)); return m ? m[k] : null; }) }));
-  const desc = `${tit}: ` + tareas.map((t, i) => t + ' ' + series.map(s => s.n + ' ' + (s.v[i] ?? 'sin datos') + unit).join(', ')).join('; ');
-  return `<div class="chart"><h3>${tit}</h3><div class="leg">${series.map(s => `<span><i style="background:${s.c}"></i>${s.n === 'inicial' ? 'Inicial' : 'Final'}</span>`).join('')}</div>${tareas.length ? bars(tareas, series, max, unit, desc) : '<p class="help">Sin datos.</p>'}</div>`;
-}
+  <!-- Un solo <main> en toda la página -->
+  <main id="contenido" tabindex="-1">
+    <div class="contenedor">
 
-async function dash() {
-  const ev = S.evaluaciones.filter(e => (!F.fase || e.fase === F.fase) && (!F.tarea || e.codigoTarea === F.tarea)), m = met(ev), f = flash; flash = '';
-  const tareas = [...new Set(S.evaluaciones.map(e => e.codigoTarea))].sort();
-  const sel = (id, l, ops) => `<div><label for="${id}">${l}</label><select id="${id}" data-f="${id}">${ops.map(([v, t]) => `<option value="${v}"${F[id.slice(2)] === v ? ' selected' : ''}>${t}</option>`).join('')}</select></div>`;
-  const tabla = ev.length ? `<div class="scroll"><table><thead><tr><th>ID</th><th>Prueba</th><th>Fase</th><th>Tarea</th><th>Resultado</th><th>Tiempo (s)</th><th>Errores</th><th>Satisf.</th></tr></thead><tbody>` +
-    [...ev].reverse().map(e => `<tr><td>${e.id}</td><td>${esc(e.nombre)}<br><span class="help">${esc(e.participante)} · ${esc(e.fecha)}</span>${e.notas ? `<br><span class="help">${esc(e.notas)}</span>` : ''}</td><td><span class="badge b-${e.fase === 'inicial' ? 'gr' : 'ia'}">${e.fase === 'inicial' ? 'Inicial' : 'Final'}</span>${e.origen === 'diagnostico' ? '<br><span class="help">Línea base</span>' : ''}</td><td>${esc(e.codigoTarea)}</td><td><span class="badge b-${RES[e.resultado][0]}">${RES[e.resultado][1]} ${e.resultado}</span></td><td>${e.tiempo}</td><td>${e.errores}</td><td>${e.satisfaccion}/5</td></tr>`).join('') + '</tbody></table></div>'
-    : '<div class="vacio">No hay evaluaciones con estos filtros.<br><br><a class="btn" href="#registrar">Registrar prueba</a></div>';
-  return `<h2>Dashboard de resultados</h2><p class="sub">Métricas de las pruebas registradas. Usa los filtros para comparar fases o tareas.</p><p class="ok" role="status">${f}</p>
-  <div class="filters">${sel('f-fase', 'Fase', [['', 'Todas'], ['inicial', 'Inicial (línea base)'], ['final', 'Final (revalidación)']])}${sel('f-tarea', 'Tarea', [['', 'Todas'], ...tareas.map(t => [t, t])])}</div>
-  <div class="cards"><div class="card"><span>Pruebas</span><b>${m ? m.n : 0}</b></div><div class="card"><span>Tasa de éxito</span><b>${m ? m.exito + '%' : '—'}</b></div><div class="card"><span>Tiempo prom. (s)</span><b>${m ? m.tiempo : '—'}</b></div><div class="card"><span>Errores prom.</span><b>${m ? m.errores : '—'}</b></div><div class="card"><span>Satisfacción (1-5)</span><b>${m ? m.sat : '—'}</b></div></div>
-  <div class="charts">${graficos(ev, 'exito', 'Éxito por tarea (%)', '%', 100)}${graficos(ev, 'tiempo', 'Tiempo promedio por tarea (s)', ' s', Math.max(60, ...ev.map(e => e.tiempo)))}</div>
-  <h3>Evaluaciones registradas</h3>${tabla}`;
-}
+      <!-- ===================== JUEGO ===================== -->
+      <section id="juego" aria-label="Juego">
 
-const inp = (id, label, type, ph, help, extra = '') => `<div class="fld"><label for="${id}">${label}</label><input id="${id}" name="${id}" type="${type}" placeholder="${ph}" ${extra} aria-describedby="${id}-h ${id}-e"><div class="help" id="${id}-h">${help}</div><div class="err" id="${id}-e"></div></div>`;
-const CAMPOS = ['nombre', 'participante', 'codigoTarea', 'tarea', 'tiempo', 'errores', 'resultado', 'satisfaccion'];
-function registrar() {
-  return `<h2>Registrar evaluación</h2><p class="sub">Completa los campos obligatorios (*) para activar Guardar.</p>
-  <form id="f" novalidate><div class="cols"><div><h3>Identificación</h3>
-  ${inp('nombre', 'Nombre de la prueba *', 'text', 'Ej. Revalidación del asistente IA', 'Nombre descriptivo: módulo + versión.')}
-  ${inp('participante', 'Código del participante *', 'text', 'Ej. P-08', 'Código anónimo. No registres nombre ni datos personales.')}
-  <div class="fld"><label for="fase">Fase</label><select id="fase" name="fase"><option value="final">Final (revalidación)</option><option value="inicial">Inicial (línea base)</option></select></div>
-  ${inp('codigoTarea', 'Código de la tarea *', 'text', 'Ej. T1', 'T1 = generar backlog · T2 = editar historia · T3 = exportar.', 'list="tl"')}<datalist id="tl"><option value="T1"><option value="T2"><option value="T3"></datalist>
-  <div class="fld"><label for="tarea">Tarea asignada *</label><textarea id="tarea" name="tarea" rows="3" aria-describedby="tarea-h tarea-e"></textarea><div class="help" id="tarea-h">Describe la tarea en tiempo pasado e incluye el objetivo.</div><div class="err" id="tarea-e"></div></div></div>
-  <div><h3>Métricas de desempeño</h3>
-  ${inp('tiempo', 'Tiempo (segundos) *', 'number', 'Ej. 245', 'Duración total (máx. 7200 = 2 h).', 'min="1" max="7200"')}
-  ${inp('errores', 'Errores observados', 'number', 'Ej. 3', 'Clics incorrectos, retrocesos y acciones no deseadas.', 'min="0"')}
-  <div class="fld"><label for="resultado">Resultado de la tarea *</label><select id="resultado" name="resultado" aria-describedby="resultado-e"><option value="">— Selecciona un resultado —</option><option>Éxito</option><option>Parcial</option><option>Fracaso</option></select><div class="err" id="resultado-e"></div></div>
-  <fieldset id="satisfaccion" aria-describedby="satisfaccion-e"><legend>Satisfacción del participante *</legend><div class="rates">${[1, 2, 3, 4, 5].map(i => `<label><input type="radio" name="satisfaccion" value="${i}"><span>${i}</span></label>`).join('')}</div><div class="help">1 = muy insatisfecho · 5 = muy satisfecho</div><div class="err" id="satisfaccion-e"></div></fieldset></div></div>
-  <div class="fld"><label for="notas">Notas de la sesión</label><textarea id="notas" name="notas" rows="3"></textarea><div class="help">Citas literales entre comillas. No incluyas datos identificables.</div></div>
-  <div class="row"><button class="p" id="save" disabled>Guardar evaluación</button><a class="btn" href="#dashboard">Cancelar</a><span class="help" id="hint" role="status">Completa los campos marcados con * para activar el guardado.</span></div></form>`;
-}
-function revisar() {
-  const v = id => $('#' + id).value.trim(), e = {}, s = Number(v('tiempo')), er = v('errores');
-  if (!v('nombre')) e.nombre = 'El nombre de la prueba es obligatorio.';
-  if (!v('participante')) e.participante = 'El código del participante es obligatorio.';
-  if (!/^T\d{1,2}$/i.test(v('codigoTarea'))) e.codigoTarea = 'Escribe el código de la tarea (ej. T1).';
-  if (!v('tarea')) e.tarea = 'Describe la tarea asignada.';
-  if (!v('tiempo') || !Number.isInteger(s) || s < 1 || s > 7200) e.tiempo = 'Escribe los segundos (de 1 a 7200).';
-  if (er !== '' && (!Number.isInteger(Number(er)) || Number(er) < 0)) e.errores = 'Escribe un número entero (0 o más).';
-  if (!v('resultado')) e.resultado = 'Selecciona un resultado.';
-  if (!document.querySelector('input[name=satisfaccion]:checked')) e.satisfaccion = 'Elige una satisfacción de 1 a 5.';
-  return e;
-}
-function enlazarRegistro() {
-  const f = $('#f'), tocado = {};
-  const mostrar = errs => CAMPOS.forEach(k => { const m = errs[k] && tocado[k]; $('#' + k + '-e').textContent = m ? '✕ ' + errs[k] : ''; $('#' + k).toggleAttribute('aria-invalid', !!m); });
-  f.addEventListener('input', () => { $('#save').disabled = Object.keys(revisar()).length > 0; mostrar(revisar()); });
-  f.addEventListener('focusout', ev => { if (ev.target.name) { tocado[ev.target.name] = true; mostrar(revisar()); } });
-  f.onsubmit = async ev => {
-    ev.preventDefault(); const errs = revisar();
-    if (Object.keys(errs).length) { Object.keys(errs).forEach(k => tocado[k] = true); mostrar(errs); return; }
-    $('#save').disabled = true; $('#hint').innerHTML = '<span class="spin"></span>Guardando…';
-    const c = Object.fromEntries(new FormData(f)); c.tiempo = Number(c.tiempo); c.satisfaccion = Number(c.satisfaccion);
-    try { const r = await put('/api/evaluaciones', 'POST', c);
-      if (r.ok) { flash = 'Evaluación guardada correctamente.'; location.hash = '#dashboard'; return; }
-      const j = await r.json(); Object.keys(j.errores || {}).forEach(k => tocado[k] = true); mostrar(j.errores || {}); $('#hint').textContent = 'Revisa los campos marcados.';
-    } catch { $('#hint').textContent = 'No se pudo conectar con el servidor. Inténtalo de nuevo.'; }
-    $('#save').disabled = false;
-  };
-}
+        <!-- Pantalla 1: inicio -->
+        <div id="pantalla-inicio" class="pantalla inicio">
+          <!-- Pregunta 2: imagen decorativa con alt vacío -->
+          <img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe29a'/%3E%3Cstop offset='1' stop-color='%23f0a92e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='60' cy='60' r='56' fill='%23583a9b'/%3E%3Ccircle cx='60' cy='60' r='56' fill='none' stroke='%238f74dd' stroke-width='4'/%3E%3Cpath d='M38 30h44v14c0 14-9 26-22 26S38 58 38 44z' fill='url(%23g)'/%3E%3Cpath d='M38 36H26c0 12 6 20 14 20M82 36h12c0 12-6 20-14 20' fill='none' stroke='%23ffd166' stroke-width='5' stroke-linecap='round'/%3E%3Crect x='54' y='68' width='12' height='14' fill='%23f0a92e'/%3E%3Crect x='42' y='82' width='36' height='10' rx='4' fill='%23ffd166'/%3E%3Cpath d='M60 38l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z' fill='%23fff8e1'/%3E%3C/svg%3E">
+          <p class="chip">Torneo · Interacción Humano–Computador</p>
+          <h1>HCI Clash · Grupo 2</h1>
+          <p class="subtitulo">Demuestra lo que sabes de HTML5, CSS3, JavaScript, accesibilidad y principios HCI. Cada respuesta incluye su explicación.</p>
+          <ul class="reglas">
+            <li><span aria-hidden="true">🎯</span> 25 preguntas, una por pantalla</li>
+            <li><span aria-hidden="true">⚖️</span> Verdadero o falso y opción múltiple</li>
+            <li><span aria-hidden="true">💡</span> Explicación inmediata después de cada respuesta</li>
+            <li><span aria-hidden="true">⌨️</span> Se puede jugar solo con el teclado</li>
+          </ul>
+          <button id="btn-comenzar" class="btn btn-primario btn-grande" type="button">Comenzar ▶</button>
+        </div>
 
-function hallazgos() {
-  const f = flash; flash = '';
-  const leyenda = SEV.map((t, i) => `<span class="badge b-${SEVC[i]}">${SEVI[i]} ${t}</span>`).join(' ');
-  const filas = S.hallazgos.map(h => `<tr><td><b>${h.id}</b><br>${h.tarea ? `<span class="help">${esc(h.tarea)}</span>` : ''}</td><td>${esc(h.titulo)}<br><span class="help">${heurTxt(h.heuristica)}${h.recomendacion ? ' · Recom.: ' + esc(h.recomendacion) : ''}</span></td><td>${sevBadge(h.severidad)}</td>
-    <td><label class="help" for="m-${h.id}">Mejora implementada</label><input id="m-${h.id}" data-h="${h.id}" data-k="mejora" value="${esc(h.mejora)}" placeholder="Ej. Botón con contraste 7:1"></td>
-    <td><label class="help" for="v-${h.id}">Validación</label><input id="v-${h.id}" data-h="${h.id}" data-k="validacion" value="${esc(h.validacion)}" placeholder="Ej. T1 pasó de 67 % a 100 %"></td>
-    <td><label class="help" for="s-${h.id}">Estado</label><select id="s-${h.id}" data-h="${h.id}" data-k="estado">${['Pendiente', 'En progreso', 'Implementado', 'Validado'].map(x => `<option${h.estado === x ? ' selected' : ''}>${x}</option>`).join('')}</select></td></tr>`).join('');
-  const val = S.hallazgos.filter(h => h.estado === 'Validado').length;
-  return `<h2>Hallazgos y matriz de trazabilidad</h2><p class="sub">Cada hallazgo se vincula con la mejora implementada y su validación. ${val} de ${S.hallazgos.length} validados.</p><p class="ok" role="status" id="estado">${f}</p>
-  <p class="help" id="escala"><b>Escala de severidad (Nielsen):</b> ${leyenda}</p>
-  <div class="scroll"><table><caption class="help" style="text-align:left;padding:6px 0">Matriz hallazgo → mejora → validación (los cambios se guardan al salir del campo)</caption><thead><tr><th>ID</th><th>Hallazgo</th><th>Severidad</th><th>Mejora</th><th>Validación</th><th>Estado</th></tr></thead><tbody>${filas}</tbody></table></div>
-  <div class="row"><button class="s" data-act="exp-tz">Descargar matriz (.md)</button></div>
-  <details><summary>Agregar hallazgo</summary><form id="fh" novalidate>
-  <div class="fld"><label for="h-titulo">Descripción del hallazgo *</label><textarea id="h-titulo" rows="2"></textarea></div>
-  <div class="cols"><div class="fld"><label for="h-heur">Heurística *</label><select id="h-heur">${Object.entries(S.heuristicas).map(([k, v]) => `<option value="${k}">${k} · ${v}</option>`).join('')}</select></div>
-  <div class="fld"><label for="h-sev">Severidad (0-4) *</label><select id="h-sev">${SEV.map((t, i) => `<option value="${i}"${i === 2 ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
-  <div class="fld"><label for="h-tarea">Tarea relacionada</label><input id="h-tarea" placeholder="Ej. T1"></div><div class="fld"><label for="h-pant">Pantalla</label><input id="h-pant" placeholder="Ej. Asistente IA"></div></div>
-  <div class="fld"><label for="h-rec">Recomendación</label><input id="h-rec"></div><div class="row"><button class="p" data-act="add-h" type="button">Agregar hallazgo</button><span class="err" id="h-err" role="alert"></span></div></form></details>`;
-}
+        <!-- Pantalla 2: pregunta -->
+        <div id="pantalla-pregunta" class="pantalla" hidden>
+          <div class="hud">
+            <div class="hud-info">
+              <p class="contador-pregunta" style="margin:0">Pregunta <span id="num-actual">1</span>/<span id="num-total">25</span></p>
+              <!-- Pregunta 14: el puntaje se anuncia sin mover el foco -->
+              <p id="marcador" class="marcador" aria-live="polite"><span aria-hidden="true">⭐</span> <span id="puntaje-texto">Puntaje: 0</span></p>
+              <p id="racha" class="racha" hidden></p>
+            </div>
+            <!-- Pregunta 25: botón con ícono y nombre accesible -->
+            <button id="btn-salir" class="btn-icono" type="button" aria-label="Salir de la partida" title="Salir de la partida">✕</button>
+            <div class="progreso" role="progressbar" aria-label="Progreso del torneo" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0">
+              <div id="progreso-barra" class="progreso-barra"></div>
+            </div>
+          </div>
 
-const mdBacklog = () => `# Sprint Backlog - Usability Test Dashboard 2.0\n\nBorrador generado con IA (${IA?.fuente === 'gemini' ? 'Google Gemini' : 'análisis por reglas'}) y revisado por el equipo. Fecha: ${new Date().toISOString().slice(0, 10)}\n\n` +
-  S.backlog.map(h => `## ${h.id} - ${h.titulo}\n\n**Prioridad:** ${h.prioridad} · **Story Points:** ${h.sp} · **Hallazgo:** ${h.hallazgo || '-'} · **Estado:** ${h.estado}${h.responsable ? ' · **Responsable:** ' + h.responsable : ''}\n\n${h.historia}\n\n**Tareas técnicas:**\n${h.tareas.map(t => '- ' + t).join('\n')}\n\n**Criterios de aceptación:**\n${h.criterios.map(c => '- [ ] ' + c).join('\n')}\n`).join('\n');
-const mdTraza = () => `# Matriz de trazabilidad\n\n| Hallazgo | Severidad | Mejora implementada | Validación | Estado |\n|---|---|---|---|---|\n` + S.hallazgos.map(h => `| ${h.id} ${h.titulo.replace(/\|/g, '/')} | ${h.severidad} | ${h.mejora || '-'} | ${h.validacion || '-'} | ${h.estado} |`).join('\n') + '\n';
-function bajar(nombre, tipo, data) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: tipo })); a.download = nombre; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
+          <!-- Pregunta 1: un <article> con su propio <footer> -->
+          <article id="tarjeta-pregunta" class="tarjeta tarjeta-pregunta" aria-labelledby="enunciado">
+            <header>
+              <span id="chip-tipo" class="chip">Verdadero o falso</span>
+            </header>
+            <h2 id="enunciado" tabindex="-1"></h2>
+            <div id="opciones" class="opciones" role="group" aria-labelledby="enunciado"></div>
 
-function tarjetaHU(h, i) {
-  return `<article class="hu ${h.prioridad}" aria-label="${esc(h.id + ' ' + h.titulo)}"><div class="row" style="margin:0 0 8px"><b>${h.id}</b>${prioBadge(h.prioridad)}<span class="badge b-gr">${h.sp} SP</span>${h.hallazgo ? `<span class="badge b-gr">Hallazgo ${esc(h.hallazgo)}</span>` : ''}<span class="help">Campos editables: se guardan al salir de cada uno.</span></div>
-  <div class="g"><div><label for="t-${i}">Título</label><input id="t-${i}" data-i="${i}" data-k="titulo" value="${esc(h.titulo)}"></div>
-  <div><label for="p-${i}">Prioridad</label><select id="p-${i}" data-i="${i}" data-k="prioridad">${['Alta', 'Media', 'Baja'].map(x => `<option${h.prioridad === x ? ' selected' : ''}>${x}</option>`).join('')}</select></div>
-  <div><label for="sp-${i}">Story Points</label><input id="sp-${i}" type="number" min="1" max="21" data-i="${i}" data-k="sp" value="${h.sp}"></div></div>
-  <div class="fld"><label for="h-${i}">Historia de usuario</label><textarea id="h-${i}" rows="2" data-i="${i}" data-k="historia">${esc(h.historia)}</textarea></div>
-  <div class="cols"><div class="fld"><label for="ta-${i}">Tareas técnicas (una por línea)</label><textarea id="ta-${i}" rows="4" data-i="${i}" data-k="tareas">${esc(h.tareas.join('\n'))}</textarea></div>
-  <div class="fld"><label for="c-${i}">Criterios de aceptación (uno por línea)</label><textarea id="c-${i}" rows="4" data-i="${i}" data-k="criterios">${esc(h.criterios.join('\n'))}</textarea></div></div>
-  <div class="row"><button class="s mini" data-act="add-c" data-i="${i}">+ Agregar criterio</button><button class="s mini d" data-act="del-hu" data-i="${i}" aria-label="Descartar ${esc(h.id)}">Descartar historia</button></div></article>`;
-}
-function ia() {
-  const cls = IA ? `<p><b>Resumen:</b> ${esc(IA.resumen)}</p><p class="help">Por severidad: ${Object.entries(IA.clasificacion.severidad).map(([k, v]) => `${SEV[k]}: ${v}`).join(' · ') || '—'}<br>Por heurística: ${Object.entries(IA.clasificacion.heuristica).map(([k, v]) => `${esc(k)}: ${v}`).join(' · ') || '—'}</p>` : '';
-  return `<h2>Asistente IA</h2><p class="sub">Convierte los datos reales de evaluación y tus observaciones en un borrador editable de Sprint Backlog. La IA propone; el equipo decide.</p>
-  <div class="ev"><label for="obs">Observaciones nuevas (opcional)</label><textarea id="obs" rows="4" aria-describedby="obs-h"></textarea>
-  <div class="help" id="obs-h"><b>Escribe una observación por línea.</b> Ejemplo:<br>El filtro no se encuentra<br>La página tarda mucho en cargar<br>No entendí qué hace el botón de estado</div></div>
-  <div class="row"><button class="p" data-act="gen" id="gen">Generar Sprint Backlog con IA</button><span id="estado" class="help" role="status"></span></div>
-  ${IA ? `<div class="card" style="margin-top:14px"><span class="badge b-ia">${IA.fuente === 'gemini' ? '✦ Generado con Google Gemini' : '⚙ Generado con reglas (sin IA externa)'}</span>${IA.aviso ? `<p class="help">${esc(IA.aviso)}</p>` : ''}${cls}</div>` : ''}
-  ${S.backlog.length ? `<div class="row"><button class="s" data-act="exp-md">Descargar Markdown (.md) para GitHub</button><button class="s" data-act="exp-pdf">Descargar PDF</button></div>` : ''}
-  ${S.backlog.length ? S.backlog.map(tarjetaHU).join('') : '<div class="vacio" style="margin-top:16px">Aún no hay historias. Pulsa «Generar Sprint Backlog con IA».</div>'}`;
-}
-function backlog() {
-  const o = { Alta: 0, Media: 1, Baja: 2 }, l = [...S.backlog].sort((a, b) => o[a.prioridad] - o[b.prioridad] || b.sp - a.sp), tot = l.reduce((a, h) => a + h.sp, 0);
-  return `<h2>Product Backlog</h2><p class="sub">Historias priorizadas por prioridad y Story Points. Total: ${l.length} historias · ${tot} SP.</p>` + (l.length ? `<div class="scroll"><table><thead><tr><th>ID</th><th>Historia</th><th>Prioridad</th><th>SP</th><th>Hallazgo</th><th>Estado</th></tr></thead><tbody>${l.map(h => `<tr><td>${h.id}</td><td><b>${esc(h.titulo)}</b><br><span class="help">${esc(h.historia)}</span></td><td>${prioBadge(h.prioridad)}</td><td>${h.sp}</td><td>${esc(h.hallazgo)}</td><td>${h.estado}</td></tr>`).join('')}</tbody></table></div>` : '<div class="vacio">El backlog está vacío.<br><br><a class="btn" href="#ia">Generar con el Asistente IA</a></div>');
-}
-function tablero() {
-  const cols = ['Por hacer', 'En curso', 'Hecho'], eq = ['', 'Martín Palacios', 'David Pérez', 'Sheyla Pacha'];
-  if (!S.backlog.length) return `<h2>Tablero SCRUM</h2><div class="vacio">No hay historias.<br><br><a class="btn" href="#ia">Generar con el Asistente IA</a></div>`;
-  return `<h2>Tablero SCRUM</h2><p class="sub">Mueve cada historia entre columnas y asigna un responsable.</p><p class="ok" role="status" id="estado"></p><div class="kan">${cols.map((c, ci) => { const l = S.backlog.map((h, i) => [h, i]).filter(([h]) => h.estado === c);
-    return `<section aria-label="${c}"><h3>${c} (${l.length} · ${l.reduce((a, [h]) => a + h.sp, 0)} SP)</h3>${l.map(([h, i]) => `<div class="k"><b>${h.id}</b> ${prioBadge(h.prioridad)} <span class="badge b-gr">${h.sp} SP</span><p style="margin:6px 0">${esc(h.titulo)}</p>
-    <label class="help" for="r-${i}">Responsable</label><select id="r-${i}" data-i="${i}" data-k="responsable">${eq.map(x => `<option value="${x}"${h.responsable === x ? ' selected' : ''}>${x || 'Sin asignar'}</option>`).join('')}</select>
-    <div class="row" style="margin-top:8px">${ci > 0 ? `<button class="s mini" data-act="mv" data-i="${i}" data-to="${cols[ci - 1]}" aria-label="Mover ${h.id} a ${cols[ci - 1]}">← ${cols[ci - 1]}</button>` : ''}${ci < 2 ? `<button class="s mini" data-act="mv" data-i="${i}" data-to="${cols[ci + 1]}" aria-label="Mover ${h.id} a ${cols[ci + 1]}">${cols[ci + 1]} →</button>` : ''}</div></div>`).join('') || '<p class="help">Vacía</p>'}</section>`; }).join('')}</div>`;
-}
-function sus() {
-  const a = susProm('inicial'), b = susProm('final'), mi = met(S.evaluaciones.filter(e => e.fase === 'inicial')), mf = met(S.evaluaciones.filter(e => e.fase === 'final')), f = flash; flash = '';
-  const fila = (n, x, y, menor, u = '') => { const d = x != null && y != null ? +(y - x).toFixed(1) : null, bien = d == null ? '' : d === 0 ? 'Sin cambio' : ((d < 0) === menor ? '✓ Mejora' : '✕ Empeora');
-    return `<tr><td>${n}</td><td>${x ?? '—'}${x != null ? u : ''}</td><td>${y ?? '—'}${y != null ? u : ''}</td><td>${d == null ? 'Faltan datos' : (d > 0 ? '+' : '') + d + u + ' · ' + bien}</td></tr>`; };
-  return `<h2>SUS y comparación inicial vs. final</h2><p class="sub">Aplica el cuestionario SUS a cada participante, antes (inicial) y después (final) de las mejoras. Un puntaje de 68 o más supera el promedio.</p><p class="ok" role="status">${f}</p>
-  <h3>Comparación de resultados</h3><div class="scroll"><table><caption class="help" style="text-align:left;padding:6px 0">Registros: inicial ${mi ? mi.n : 0} · final ${mf ? mf.n : 0}</caption><thead><tr><th>Métrica</th><th>Inicial</th><th>Final</th><th>Cambio</th></tr></thead><tbody>
-  ${fila('Tasa de éxito', mi?.exito, mf?.exito, false, ' %')}${fila('Tiempo promedio', mi?.tiempo, mf?.tiempo, true, ' s')}${fila('Errores promedio', mi?.errores, mf?.errores, true)}${fila('Satisfacción (1-5)', mi?.sat, mf?.sat, false)}${fila('SUS promedio (0-100)', a, b, false)}</tbody></table></div>
-  <form id="fs" novalidate class="ev"><h3>Registrar cuestionario SUS</h3>
-  <div class="cols"><div class="fld"><label for="s-fase">Fase</label><select id="s-fase"><option value="final">Final</option><option value="inicial">Inicial</option></select></div><div class="fld"><label for="s-par">Código del participante *</label><input id="s-par" placeholder="Ej. P-01"></div></div>
-  ${SUSQ.map((q, i) => `<fieldset class="q"><legend>${i + 1}. ${q}</legend><div class="rates">${[1, 2, 3, 4, 5].map(v => `<label><input type="radio" name="q${i}" value="${v}"><span>${v}</span></label>`).join('')}</div><div class="help">1 = totalmente en desacuerdo · 5 = totalmente de acuerdo</div></fieldset>`).join('')}
-  <div class="row"><button class="p" type="button" data-act="add-sus">Guardar SUS</button><span class="err" id="s-err" role="alert"></span></div></form>
-  <h3>Cuestionarios registrados</h3>${S.sus.length ? `<table><thead><tr><th>ID</th><th>Fase</th><th>Participante</th><th>Puntaje SUS</th></tr></thead><tbody>${S.sus.map(s => `<tr><td>${s.id}</td><td>${s.fase}</td><td>${esc(s.participante)}</td><td>${s.puntaje}</td></tr>`).join('')}</tbody></table>` : '<div class="vacio">Aún no hay cuestionarios SUS.</div>'}`;
-}
+            <!-- Retroalimentación: ícono + texto + color, anunciada con aria-live -->
+            <div id="zona-retro" aria-live="polite"></div>
 
-async function ruta(refocus) {
-  const k = (location.hash || '#dashboard').slice(1), cur = MODS.some(m => m[0] === k) ? k : 'dashboard', t = MODS.find(m => m[0] === cur)[1];
-  $('#nav').innerHTML = MODS.map(([id, n]) => `<a href="#${id}"${id === cur ? ' aria-current="page"' : ''}>${n}</a>`).join('');
-  if (typeof refocus !== 'string') $('#main').innerHTML = '<p role="status"><span class="spin"></span>Cargando…</p>';
-  try { await cargar(); }
-  catch { $('#main').innerHTML = '<div class="vacio" role="alert"><b>No se pudieron cargar los datos.</b><br>Revisa que el servidor esté en ejecución.<br><br><button class="p" data-act="retry">Reintentar</button></div>'; return; }
-  const v = { dashboard: dash, registrar, hallazgos, ia, backlog, tablero, sus }[cur];
-  $('#main').innerHTML = `<p class="crumb">${cur === 'dashboard' ? 'Dashboard' : 'Dashboard › ' + t}</p>` + await v();
-  document.title = t + ' · Usability Test Dashboard 2.0';
-  if (cur === 'registrar') enlazarRegistro();
-  if (typeof refocus === 'string' && $('#' + refocus)) $('#' + refocus).focus(); else $('#main').focus();
-}
-const guardarBL = async () => { try { await put('/api/backlog', 'PUT', S.backlog); estado('✓ Cambios guardados'); } catch { estado('✕ No se pudo guardar'); } };
-const lineas = v => v.split('\n').map(s => s.trim()).filter(Boolean);
+            <footer>Tema: <span id="tema-pregunta"></span></footer>
+          </article>
 
-document.addEventListener('change', async ev => {
-  const t = ev.target;
-  if (t.dataset.f) { F[t.dataset.f.slice(2)] = t.value; return ruta(t.id); }
-  if (t.dataset.h) { try { await put('/api/hallazgos/' + t.dataset.h, 'PATCH', { [t.dataset.k]: t.value }); estado('✓ Trazabilidad guardada'); } catch { estado('✕ No se pudo guardar'); } return; }
-  if (t.dataset.i != null) { const h = S.backlog[+t.dataset.i], k = t.dataset.k;
-    h[k] = k === 'tareas' || k === 'criterios' ? lineas(t.value) : k === 'sp' ? Math.max(1, +t.value || 1) : t.value; await guardarBL(); if (k === 'estado' || k === 'responsable') ruta(t.id); }
-});
-document.addEventListener('click', async ev => {
-  const b = ev.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act, i = +b.dataset.i;
-  if (a === 'retry') return ruta();
-  if (a === 'gen') {
-    if (S.backlog.some(h => h.estado !== 'Por hacer') && !confirm('Ya hay historias en curso o hechas. Generar de nuevo reemplaza el backlog. ¿Continuar?')) return;
-    b.disabled = true; estado(''); $('#estado').innerHTML = '<span class="spin"></span>Analizando datos y generando historias…';
-    try { const r = await put('/api/ia/analizar', 'POST', { observaciones: $('#obs').value }); IA = await r.json(); await ruta(); estado(`✓ ${IA.backlog.length} historias generadas`); }
-    catch { b.disabled = false; $('#estado').textContent = '✕ No se pudo generar. Revisa la conexión e inténtalo de nuevo.'; }
+          <div class="acciones">
+            <p id="ayuda-siguiente" class="ayuda">Elige una respuesta para continuar.</p>
+            <!-- Pregunta 15: disabled hasta responder (prevención de errores) -->
+            <button id="btn-siguiente" class="btn btn-primario" type="button" disabled aria-describedby="ayuda-siguiente">Siguiente →</button>
+          </div>
+          <p id="atajos" class="atajos"></p>
+        </div>
+
+        <!-- Pantalla 3: resultados -->
+        <div id="pantalla-final" class="pantalla" hidden>
+          <article class="tarjeta final" aria-labelledby="titulo-final">
+            <p class="chip">Resultado del torneo</p>
+            <h2 id="titulo-final" tabindex="-1">¡Partida terminada!</h2>
+            <div id="anillo" class="anillo">
+              <div class="anillo-centro">
+                <strong id="final-porcentaje">0%</strong>
+                <span id="final-puntaje">0 de 25</span>
+              </div>
+            </div>
+            <p id="final-mensaje"></p>
+            <div class="botones">
+              <button id="btn-reintentar" class="btn btn-primario" type="button">↻ Reintentar</button>
+              <a class="btn btn-secundario" href="#informe">Ver informe completo</a>
+            </div>
+            <div id="repaso" class="repaso" hidden>
+              <h3>Para repasar</h3>
+              <ol id="lista-repaso"></ol>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================== INFORME ===================== -->
+      <section id="informe" aria-labelledby="titulo-informe" hidden>
+        <div class="informe-cabecera">
+          <p class="chip">Informe</p>
+          <h2 id="titulo-informe">Respuestas correctas y justificación</h2>
+          <p>Cada pregunta incluye la respuesta correcta, por qué las otras opciones no lo son, un análisis y el lugar de esta misma interfaz donde se aplica el concepto.</p>
+        </div>
+
+        <!-- Pregunta 11: filtros visibles = reconocimiento antes que recuerdo -->
+        <div class="filtros" role="group" aria-label="Filtrar preguntas">
+          <button class="filtro" type="button" data-filtro="todas" aria-pressed="true">Todas</button>
+          <button class="filtro" type="button" data-filtro="vf" aria-pressed="false">Verdadero o falso</button>
+          <button class="filtro" type="button" data-filtro="om" aria-pressed="false">Opción múltiple</button>
+        </div>
+        <p id="conteo" class="conteo" aria-live="polite">Mostrando 25 preguntas</p>
+
+        <div id="lista-informe" class="lista-informe"></div>
+
+        <div class="decisiones tarjeta">
+          <h2>Decisiones de diseño</h2>
+          <div class="tabla-scroll">
+            <table>
+              <caption>Heurísticas y principios aplicados en esta interfaz</caption>
+              <thead>
+                <tr><th scope="col">Principio</th><th scope="col">Dónde se aplica</th></tr>
+              </thead>
+              <tbody id="tabla-decisiones"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>HCI Clash · Grupo 2 · Interacción Humano–Computador · UTA FISEI</p>
+    </div>
+  </footer>
+
+  <!-- Pregunta 17: diálogo nativo; el foco entra y vuelve al botón de origen -->
+  <dialog id="dialogo-salir" aria-labelledby="titulo-dialogo" aria-describedby="texto-dialogo">
+    <div class="dialogo-cabecera">
+      <h2 id="titulo-dialogo">¿Salir de la partida?</h2>
+      <button id="btn-cerrar-dialogo" class="btn-icono" type="button" aria-label="Cerrar y seguir jugando">✕</button>
+    </div>
+    <p id="texto-dialogo" style="margin:12px 0 0;color:var(--texto-suave)">Volverás a la pantalla de inicio y se perderá el progreso de esta partida.</p>
+    <div class="dialogo-botones">
+      <button id="btn-seguir" class="btn btn-primario" type="button" autofocus>Seguir jugando</button>
+      <button id="btn-confirmar-salir" class="btn btn-secundario" type="button">Sí, salir</button>
+    </div>
+  </dialog>
+
+  <!-- Toast: confirmación visual inmediata. Va con aria-hidden porque
+       el marcador y la retroalimentación ya se anuncian con aria-live
+       (así el lector de pantalla no repite el mismo mensaje tres veces). -->
+  <div id="toast" class="toast" aria-hidden="true"></div>
+
+  <script>
+    "use strict";
+
+    /* =========================================================
+       DATOS: las 25 preguntas del Grupo 2, en el orden oficial.
+       tipo "vf" = verdadero o falso; "om" = opción múltiple
+       (en "om", la respuesta correcta es el índice dentro de opciones).
+       ========================================================= */
+    const PREGUNTAS = [
+  {
+    "n": 1,
+    "tipo": "vf",
+    "enunciado": "Un <footer> debe estar siempre fuera de <article>.",
+    "correcta": "Falso",
+    "tema": "Semántica HTML5",
+    "explicacion": "Un <article> puede tener su propio <footer> con la autoría, la fecha o los metadatos de ese contenido.",
+    "analisis": "El <footer> no significa «final de la página», sino «pie del elemento que lo contiene». Por eso una página puede tener un pie general y, a la vez, cada <article> (una noticia, un comentario o una tarjeta de producto) su propio pie con autor, fecha o categoría. Pensar que solo puede ir al final del documento confunde la posición visual con el significado semántico. Usarlo bien ayuda a los lectores de pantalla a saber a qué contenido pertenece esa información.",
+    "enLaInterfaz": "Cada tarjeta de pregunta es un <article> con su propio <footer> que indica el tema."
+  },
+  {
+    "n": 2,
+    "tipo": "vf",
+    "enunciado": "Una imagen decorativa puede tener alt=\"\" para que el lector de pantalla la omita.",
+    "correcta": "Verdadero",
+    "tema": "Accesibilidad (texto alternativo)",
+    "explicacion": "El alt vacío indica que la imagen es puramente decorativa y que el lector de pantalla puede saltarla.",
+    "analisis": "El texto alternativo existe para transmitir información, no para describir todo lo que se ve. Si una imagen solo decora (un fondo, un adorno, un ícono repetido junto a un texto), leerla en voz alta añade ruido y hace más lenta la navegación de una persona ciega. El atributo alt vacío, a diferencia de omitir alt, le dice al lector que la ignore a propósito. La regla cambia si la imagen aporta información: ahí el alt debe describir su contenido.",
+    "enLaInterfaz": "El emblema del trofeo en la pantalla de inicio es decorativo y usa alt=\"\"."
+  },
+  {
+    "n": 3,
+    "tipo": "vf",
+    "enunciado": "Un <a href=\"#carrito\"> y un <button> son semánticamente idénticos porque ambos se pueden pulsar.",
+    "correcta": "Falso",
+    "tema": "Semántica (enlace vs. botón)",
+    "explicacion": "Un enlace <a> navega hacia un destino; un <button> ejecuta una acción. La apariencia no cambia su significado.",
+    "analisis": "Que dos elementos se puedan pulsar no los vuelve equivalentes. El enlace lleva al usuario a otro lugar (otra página o una sección), mientras que el botón hace algo en el lugar donde está (enviar, abrir, agregar). Los lectores de pantalla los anuncian distinto y el teclado también los trata distinto: un enlace se activa con Enter y un botón con Enter o Espacio. Si se mezclan, la persona espera un resultado y obtiene otro, lo que rompe la consistencia y la confianza en la interfaz.",
+    "enLaInterfaz": "La navegación entre Juego e Informe usa enlaces <a href=\"#...\">; responder, avanzar y reintentar usan <button>."
+  },
+  {
+    "n": 4,
+    "tipo": "om",
+    "enunciado": "¿Cuál enlace lleva a una sección con id=\"contacto\" en la misma página?",
+    "opciones": [
+      "<a href=\"#contacto\">Contacto<\/a>",
+      "<a href=\"contacto\">Contacto<\/a>",
+      "<a href=\".contacto\">Contacto<\/a>",
+      "<a id=\"#contacto\">Contacto<\/a>"
+    ],
+    "correcta": 0,
+    "tema": "Navegación interna",
+    "explicacion": "El fragmento #contacto en el href apunta al elemento con id=\"contacto\" de la misma página.",
+    "analisis": "El símbolo # en un href indica un fragmento: un punto dentro del documento identificado por su id. Sin el #, el navegador busca un archivo llamado «contacto»; con un punto (.contacto) se confunde la sintaxis de clases de CSS con la de enlaces; y poner #contacto en el id del enlace no crea ningún destino. Este tipo de enlace es útil para menús de una sola página y para los enlaces de «saltar al contenido», que mejoran la navegación con teclado.",
+    "enLaInterfaz": "El menú superior usa <a href=\"#juego\"> y <a href=\"#informe\">, y hay un enlace «Saltar al contenido»."
+  },
+  {
+    "n": 5,
+    "tipo": "om",
+    "enunciado": "En flex-direction: column, ¿qué regla centra los elementos verticalmente?",
+    "opciones": [
+      "justify-content: center;",
+      "align-items: center;",
+      "text-align: center;",
+      "flex-direction: center;"
+    ],
+    "correcta": 0,
+    "tema": "Flexbox (ejes)",
+    "explicacion": "Con flex-direction: column el eje principal pasa a ser vertical, y justify-content controla el eje principal.",
+    "analisis": "Flexbox no piensa en «horizontal» y «vertical», sino en eje principal y eje transversal. justify-content siempre trabaja sobre el eje principal y align-items sobre el transversal. Al cambiar a column, el eje principal gira y queda vertical, así que justify-content centra de arriba hacia abajo y align-items pasa a centrar de lado a lado. La confusión más común es memorizar «justify = horizontal», que solo es cierto cuando la dirección es row. text-align solo alinea texto y flex-direction no acepta el valor center.",
+    "enLaInterfaz": "La pantalla de inicio usa una columna flex con justify-content: center para centrar el contenido."
+  },
+  {
+    "n": 6,
+    "tipo": "om",
+    "enunciado": "¿Qué propiedad añade 16px entre tarjetas sin añadir márgenes externos?",
+    "opciones": [
+      "gap: 16px;",
+      "gaps: 16px;",
+      "margin: 16px;",
+      "padding: 16px;"
+    ],
+    "correcta": 0,
+    "tema": "Flexbox y Grid (espaciado)",
+    "explicacion": "gap separa los elementos de un contenedor flex o grid sin añadir espacio en los bordes exteriores.",
+    "analisis": "Antes de gap se separaban las tarjetas con margin, pero eso deja espacio extra en los extremos y obliga a quitarlo con reglas adicionales. gap solo actúa entre elementos, por lo que el espaciado queda uniforme y el código es más simple. gaps no existe en CSS, margin añade espacio exterior a cada tarjeta y padding añade espacio interior. Un espaciado constante también refuerza el principio de proximidad: el usuario percibe las tarjetas como un grupo ordenado.",
+    "enLaInterfaz": "Las opciones de respuesta y las tarjetas del informe se separan con gap."
+  },
+  {
+    "n": 7,
+    "tipo": "om",
+    "enunciado": "¿Cuál propiedad limita el ancho sin obligar a medir 1000px en móvil?",
+    "opciones": [
+      "width: 100%; max-width: 1000px;",
+      "width: 1000px;",
+      "min-width: 1000px;",
+      "height: 1000px;"
+    ],
+    "correcta": 0,
+    "tema": "Responsive (anchos fluidos)",
+    "explicacion": "width: 100% hace que el contenedor se adapte a la pantalla y max-width: 1000px pone el límite superior.",
+    "analisis": "Un ancho fijo de 1000px es más grande que la pantalla de cualquier celular, así que provoca desplazamiento horizontal, uno de los errores más molestos en móvil. min-width empeora el problema porque impide que el contenedor se reduzca. La combinación correcta deja que el contenedor ocupe todo el espacio disponible en pantallas pequeñas y que deje de crecer en pantallas grandes, donde líneas demasiado largas cansan la lectura. Es la base de un diseño fluido y Mobile First.",
+    "enLaInterfaz": "El contenedor principal usa width: 100% y max-width: 960px."
+  },
+  {
+    "n": 8,
+    "tipo": "om",
+    "enunciado": "Con display:flex y flex-direction:row, ¿qué propiedad alinea los hijos verticalmente al centro?",
+    "opciones": [
+      "align-items: center;",
+      "justify-content: center;",
+      "justify-items: center;",
+      "vertical-align: middle;"
+    ],
+    "correcta": 0,
+    "tema": "Flexbox (ejes)",
+    "explicacion": "En una fila el eje transversal es vertical, y align-items controla el eje transversal.",
+    "analisis": "Esta pregunta es la contraparte de la 5. Con row, el eje principal es horizontal, por lo que el centrado vertical corresponde al eje transversal y lo maneja align-items. justify-content centraría horizontalmente; justify-items pertenece a Grid y Flexbox lo ignora; vertical-align solo funciona en elementos en línea y celdas de tabla. Entender los ejes evita probar propiedades al azar hasta que algo funcione.",
+    "enLaInterfaz": "La barra superior y la fila del puntaje usan align-items: center para alinear íconos y texto."
+  },
+  {
+    "n": 9,
+    "tipo": "vf",
+    "enunciado": "Un elemento con width:200px, padding:10px y border:2px con content-box mide 224px de ancho exterior, sin márgenes.",
+    "correcta": "Verdadero",
+    "tema": "Modelo de caja",
+    "explicacion": "Con content-box el width solo mide el contenido: 200 + 10 + 10 de padding + 2 + 2 de borde = 224px.",
+    "analisis": "En content-box (el valor por defecto) el width se aplica únicamente al área de contenido, y el padding y el borde se suman por fuera en ambos lados. El cálculo es 200 + (10 × 2) + (2 × 2) = 224px. Este comportamiento sorprende cuando una caja «se sale» del diseño, por eso muchos proyectos usan box-sizing: border-box, donde el padding y el borde quedan incluidos en los 200px. Saber calcularlo ayuda a explicar desbordamientos en lugar de corregirlos a ciegas.",
+    "enLaInterfaz": "La página aplica box-sizing: border-box a todos los elementos para que los tamaños sean predecibles."
+  },
+  {
+    "n": 10,
+    "tipo": "vf",
+    "enunciado": "La Ley de Hick asegura que duplicar opciones siempre reduce el tiempo de decisión.",
+    "correcta": "Falso",
+    "tema": "Ley de Hick",
+    "explicacion": "La Ley de Hick dice lo contrario: más opciones suelen aumentar el tiempo que tarda una persona en decidir.",
+    "analisis": "La Ley de Hick relaciona el número de opciones con el tiempo de decisión: a más alternativas, más tiempo para elegir, aunque el aumento no es lineal. La afirmación invierte la ley y además usa la palabra «siempre», que en HCI casi nunca es correcta. En el diseño esto se traduce en limitar las opciones por pantalla, agruparlas y destacar la acción principal. No significa quitar funciones, sino presentarlas de forma que la decisión sea sencilla.",
+    "enLaInterfaz": "Cada pantalla muestra una sola pregunta con 2 o 4 opciones."
+  },
+  {
+    "n": 11,
+    "tipo": "vf",
+    "enunciado": "Los filtros «Todas», «Hogar», «Tecnología» visibles favorecen reconocimiento antes que recuerdo.",
+    "correcta": "Verdadero",
+    "tema": "Nielsen 6: reconocimiento antes que recuerdo",
+    "explicacion": "El usuario ve las opciones disponibles en vez de tener que recordar o escribir el nombre de cada categoría.",
+    "analisis": "Reconocer algo que está a la vista exige mucho menos esfuerzo mental que recordarlo. Si los filtros están visibles, el usuario identifica las categorías de un vistazo; si tuviera que escribirlas, debería saber de antemano cómo se llaman y cómo se escriben. Esta heurística de Nielsen reduce la carga de memoria y los errores, y por eso los menús, las pestañas y los filtros visibles funcionan mejor que los comandos que hay que memorizar.",
+    "enLaInterfaz": "El informe tiene filtros visibles «Todas», «Verdadero/Falso» y «Opción múltiple»."
+  },
+  {
+    "n": 12,
+    "tipo": "vf",
+    "enunciado": "Ocultar 15 opciones dentro de un menú siempre reduce el tiempo de decisión frente a mostrarlas.",
+    "correcta": "Falso",
+    "tema": "Ley de Hick y reconocimiento",
+    "explicacion": "Ocultarlas reduce el ruido visual, pero añade pasos y no garantiza decisiones más rápidas.",
+    "analisis": "Esconder opciones parece aplicar la Ley de Hick, pero tiene un costo: el usuario debe abrir el menú, leer las opciones y recordar dónde estaba cada una, lo que choca con el principio de reconocimiento antes que recuerdo. A veces conviene ocultar opciones poco usadas y otras veces conviene mostrarlas agrupadas. La palabra «siempre» hace falsa la afirmación, porque la mejor decisión depende de la frecuencia de uso y del contexto.",
+    "enLaInterfaz": "Las opciones de cada pregunta se muestran completas, sin menús desplegables."
+  },
+  {
+    "n": 13,
+    "tipo": "vf",
+    "enunciado": "Un formulario que explica el error solo con borde rojo puede resultar inaccesible.",
+    "correcta": "Verdadero",
+    "tema": "Accesibilidad (no depender del color)",
+    "explicacion": "El color no debe ser el único medio para comunicar un error; se necesita un texto que explique qué pasó.",
+    "analisis": "Una persona con daltonismo puede no distinguir el borde rojo, y un lector de pantalla no anuncia colores. Además, el borde rojo dice que algo está mal, pero no dice qué ni cómo corregirlo. Un buen mensaje de error combina color, ícono y texto específico (por ejemplo, «Correo inválido: incluye @»), lo que también cumple la heurística de Nielsen de ayudar a reconocer y recuperarse de errores.",
+    "enLaInterfaz": "Cada respuesta muestra ícono (✓ o ✗), texto «Correcto» o «Incorrecto» y color, nunca solo color."
+  },
+  {
+    "n": 14,
+    "tipo": "om",
+    "enunciado": "¿Qué atributo anuncia cambios del contador sin mover el foco?",
+    "opciones": [
+      "aria-live=\"polite\"",
+      "aria-hidden=\"true\"",
+      "role=\"button\"",
+      "tabindex=\"0\""
+    ],
+    "correcta": 0,
+    "tema": "ARIA (regiones vivas)",
+    "explicacion": "aria-live=\"polite\" hace que el lector de pantalla anuncie el cambio cuando termine lo que está leyendo, sin mover el foco.",
+    "analisis": "Una persona que ve la pantalla nota que el contador cambió, pero alguien que usa lector de pantalla no se entera si nadie se lo anuncia. Una región aria-live avisa del cambio sin sacar al usuario del lugar donde está trabajando, y el valor polite espera a que termine la lectura en curso para no interrumpir. aria-hidden hace lo contrario (oculta el elemento), role=\"button\" cambia su función y tabindex solo lo vuelve enfocable.",
+    "enLaInterfaz": "El puntaje y el mensaje de retroalimentación usan aria-live=\"polite\"."
+  },
+  {
+    "n": 15,
+    "tipo": "om",
+    "enunciado": "¿Qué atributo desactiva un botón de confirmación?",
+    "opciones": [
+      "disabled",
+      "disable",
+      "readonly",
+      "inactive"
+    ],
+    "correcta": 0,
+    "tema": "Nielsen 5: prevención de errores",
+    "explicacion": "disabled es el atributo booleano estándar de HTML para desactivar un botón.",
+    "analisis": "disabled impide que el botón se pulse, lo saca del orden de tabulación y lo anuncia como no disponible. disable e inactive no existen en HTML, y readonly solo aplica a campos de texto, no a botones. Desactivar una acción cuando todavía no se puede realizar es una forma directa de prevenir errores: el usuario no puede confirmar algo incompleto. Conviene acompañarlo con una indicación de por qué está desactivado.",
+    "enLaInterfaz": "El botón «Siguiente» permanece disabled hasta que se responde la pregunta, con un texto que lo explica."
+  },
+  {
+    "n": 16,
+    "tipo": "om",
+    "enunciado": "Un producto se agrega, aparece un toast y el contador aumenta, pero al abrir el carrito está vacío. ¿Qué problema hay?",
+    "opciones": [
+      "Inconsistencia entre el estado mostrado y el estado real",
+      "Falta de contraste en el contador",
+      "Exceso de opciones según la Ley de Hick",
+      "El toast desaparece demasiado rápido"
+    ],
+    "correcta": 0,
+    "tema": "Nielsen 1: visibilidad del estado (retroalimentación engañosa)",
+    "explicacion": "La interfaz informa algo que no corresponde al estado real del carrito, por lo que la retroalimentación es engañosa.",
+    "analisis": "La retroalimentación solo es útil si dice la verdad. Aquí el toast y el contador comunican éxito, pero los datos reales no cambiaron, así que el usuario confía en una información falsa y descubre el fallo más tarde, cuando le cuesta más. Es peor que no mostrar nada, porque rompe la confianza en todo el sistema. El problema no es visual (contraste o duración), sino de coherencia entre la interfaz y el estado interno.",
+    "enLaInterfaz": "El puntaje se calcula desde una única variable de estado, y la pantalla final usa ese mismo valor."
+  },
+  {
+    "n": 17,
+    "tipo": "om",
+    "enunciado": "Al abrir un modal de pago, ¿qué comportamiento es más accesible?",
+    "opciones": [
+      "Mover el foco al diálogo y devolverlo al botón que lo abrió al cerrarlo",
+      "Dejar el foco en el botón que abrió el modal",
+      "Quitar el foco de toda la página",
+      "Cerrar el modal automáticamente después de 5 segundos"
+    ],
+    "correcta": 0,
+    "tema": "Gestión del foco",
+    "explicacion": "Mover el foco al diálogo evita que el teclado siga actuando sobre el contenido de atrás, y devolverlo al cerrar mantiene la orientación.",
+    "analisis": "Quien navega con teclado o lector de pantalla depende del foco para saber dónde está. Si el modal se abre y el foco queda atrás, la persona sigue tabulando por contenido que no ve. Al cerrar, devolver el foco al botón de origen evita que el usuario «aparezca» al inicio de la página y tenga que buscar dónde iba. Cerrar el modal solo por tiempo quita el control al usuario, sobre todo en un pago.",
+    "enLaInterfaz": "El botón «Salir» abre un <dialog> con showModal(); el foco entra al diálogo y vuelve a «Salir» al cerrarlo."
+  },
+  {
+    "n": 18,
+    "tipo": "vf",
+    "enunciado": "document.querySelector(\"#carrito\") selecciona el primer elemento con id carrito.",
+    "correcta": "Verdadero",
+    "tema": "JavaScript (DOM)",
+    "explicacion": "querySelector recibe un selector CSS, y en CSS el prefijo # identifica un id.",
+    "analisis": "querySelector usa la misma sintaxis que CSS: # para id, punto para clase y el nombre solo para etiquetas. Devuelve el primer elemento que coincide, o null si no hay ninguno. Como los id deberían ser únicos, en la práctica obtiene ese elemento. La diferencia con getElementById es que este último recibe el id sin #. Conocer la sintaxis evita errores silenciosos donde el script no encuentra el elemento.",
+    "enLaInterfaz": "El JavaScript de la página obtiene sus elementos con document.querySelector(\"#...\")."
+  },
+  {
+    "n": 19,
+    "tipo": "vf",
+    "enunciado": "En JavaScript, \"5\" === 5 devuelve true porque ambos representan el mismo número.",
+    "correcta": "Falso",
+    "tema": "JavaScript (igualdad estricta)",
+    "explicacion": "=== compara valor y tipo; \"5\" es una cadena y 5 es un número, así que el resultado es false.",
+    "analisis": "La igualdad estricta no convierte tipos: si uno es string y el otro number, el resultado es false aunque «se vean» iguales. La igualdad débil (==) sí convierte y devolvería true, pero esas conversiones automáticas generan errores difíciles de detectar. En interfaces esto importa porque todo lo que viene de un formulario llega como texto; si no se convierte con Number(), las comparaciones fallan sin avisar.",
+    "enLaInterfaz": "Todas las comparaciones del script usan === con valores del mismo tipo."
+  },
+  {
+    "n": 20,
+    "tipo": "vf",
+    "enunciado": "padding: 10px 20px asigna 10px arriba/abajo y 20px izquierda/derecha.",
+    "correcta": "Verdadero",
+    "tema": "CSS (propiedades abreviadas)",
+    "explicacion": "Con dos valores, el primero aplica al eje vertical (arriba y abajo) y el segundo al horizontal (izquierda y derecha).",
+    "analisis": "Las propiedades abreviadas siguen el sentido de las agujas del reloj empezando arriba: con cuatro valores es arriba, derecha, abajo, izquierda; con dos, el primero se repite arriba y abajo y el segundo a los lados. Es común en botones, que necesitan más espacio a los lados que arriba para verse equilibrados. Un relleno cómodo también agranda el área táctil, lo que se relaciona con la Ley de Fitts.",
+    "enLaInterfaz": "Los botones usan padding con dos valores para tener un área táctil amplia."
+  },
+  {
+    "n": 21,
+    "tipo": "om",
+    "enunciado": "Si cantidad es la cadena \"2\", ¿cuál comparación con el número 2 es falsa?",
+    "opciones": [
+      "cantidad === 2",
+      "cantidad == 2",
+      "Number(cantidad) === 2",
+      "parseInt(cantidad) === 2"
+    ],
+    "correcta": 0,
+    "tema": "JavaScript (tipos)",
+    "explicacion": "La igualdad estricta no convierte tipos: la cadena \"2\" y el número 2 son distintos.",
+    "analisis": "Las otras tres opciones devuelven true: == convierte la cadena a número antes de comparar, y Number() y parseInt() hacen la conversión de forma explícita. Solo cantidad === 2 da false porque compara un string con un number. La conclusión práctica es que el valor de un campo de formulario debe convertirse explícitamente antes de compararlo; así el código es predecible y no depende de conversiones ocultas.",
+    "enLaInterfaz": "El índice de la opción elegida se convierte con Number() antes de compararlo con ===."
+  },
+  {
+    "n": 22,
+    "tipo": "vf",
+    "enunciado": "<foter> funciona exactamente igual que <footer> para lectores de pantalla.",
+    "correcta": "Falso",
+    "tema": "Semántica HTML5",
+    "explicacion": "<foter> no es una etiqueta HTML estándar, así que no crea la región de pie de página.",
+    "analisis": "El navegador no muestra error ante una etiqueta mal escrita: la trata como un elemento desconocido sin significado, y la página puede verse igual. Ese es el peligro: el error es invisible para quien mira, pero el lector de pantalla pierde la región de pie de página que usa para orientarse. Este caso demuestra que la accesibilidad depende de la estructura del código y no solo de la apariencia, y que validar el HTML es parte del trabajo.",
+    "enLaInterfaz": "La página usa header, nav, main, section, article y footer escritos correctamente, con un solo <main>."
+  },
+  {
+    "n": 23,
+    "tipo": "vf",
+    "enunciado": "Un toast que dice «Producto agregado» aporta visibilidad del estado aunque el contador ya exista.",
+    "correcta": "Verdadero",
+    "tema": "Nielsen 1: visibilidad del estado del sistema",
+    "explicacion": "El toast confirma la acción que se acaba de hacer y el contador muestra el estado acumulado; se complementan.",
+    "analisis": "Cumplen funciones distintas. El contador responde «¿cuánto llevo?», pero un cambio de 2 a 3 puede pasar desapercibido. El toast responde «¿funcionó lo que acabo de hacer?» en el momento exacto de la acción. Juntos eliminan la duda del usuario. La condición es que ambos digan la verdad (como muestra la pregunta 16) y que el toast no tape contenido importante ni desaparezca antes de poder leerse.",
+    "enLaInterfaz": "Al acertar aparece un toast «+1 punto» y, a la vez, se actualiza el marcador."
+  },
+  {
+    "n": 24,
+    "tipo": "vf",
+    "enunciado": "Un buen resultado de contraste garantiza por sí solo que la tienda sea totalmente accesible.",
+    "correcta": "Falso",
+    "tema": "Accesibilidad (visión integral)",
+    "explicacion": "La accesibilidad también incluye teclado, semántica, nombres accesibles, mensajes de error y estructura.",
+    "analisis": "El contraste es un requisito necesario pero no suficiente. Una página con colores perfectos puede ser imposible de usar con teclado, tener botones sin nombre, imágenes sin texto alternativo o errores que solo se indican con color. La accesibilidad es un conjunto de condiciones que deben cumplirse al mismo tiempo, y por eso se evalúa con pruebas reales (navegar sin mouse, usar un lector de pantalla) y no con una sola herramienta.",
+    "enLaInterfaz": "Además de contraste, la página funciona por teclado (atajos V, F, 1-4, Enter), tiene foco visible y nombres accesibles."
+  },
+  {
+    "n": 25,
+    "tipo": "vf",
+    "enunciado": "Si un botón tiene un icono de carrito y ningún texto, un nombre accesible puede ayudar a explicar su función.",
+    "correcta": "Verdadero",
+    "tema": "Accesibilidad (nombre accesible)",
+    "explicacion": "Un aria-label o un texto oculto visualmente permite que el lector de pantalla anuncie la función del botón.",
+    "analisis": "Un ícono puede ser claro para quien lo ve, pero un lector de pantalla solo anunciaría «botón», sin decir qué hace. aria-label=\"Abrir carrito\" le da un nombre que se lee en voz alta, sin cambiar el diseño visual. También beneficia a quien no reconoce el ícono, ya que algunos íconos no son universales. Lo ideal es que el nombre describa la acción y no la imagen: «Abrir carrito» y no «ícono de carrito».",
+    "enLaInterfaz": "Los botones de cerrar y de salir tienen aria-label que describe su acción."
   }
-  if (a === 'add-c') { S.backlog[i].criterios.push('Nuevo criterio: descríbelo aquí.'); await guardarBL(); ruta(); }
-  if (a === 'del-hu' && confirm('¿Descartar ' + S.backlog[i].id + '? Esta acción no se puede deshacer.')) { S.backlog.splice(i, 1); await guardarBL(); ruta(); }
-  if (a === 'mv') { S.backlog[i].estado = b.dataset.to; await guardarBL(); ruta(); }
-  if (a === 'exp-md') bajar('sprint-backlog.md', 'text/markdown', mdBacklog());
-  if (a === 'exp-tz') bajar('matriz-trazabilidad.md', 'text/markdown', mdTraza());
-  if (a === 'exp-pdf') { estado('Generando PDF…'); try { const r = await put('/api/pdf', 'POST', { md: mdBacklog() }); bajar('sprint-backlog.pdf', 'application/pdf', await r.blob()); estado('✓ PDF descargado'); } catch { estado('✕ No se pudo generar el PDF'); } }
-  if (a === 'add-h') {
-    const c = { titulo: $('#h-titulo').value, heuristica: $('#h-heur').value, severidad: +$('#h-sev').value, tarea: $('#h-tarea').value, pantalla: $('#h-pant').value, recomendacion: $('#h-rec').value };
-    const r = await put('/api/hallazgos', 'POST', c); if (r.ok) { flash = 'Hallazgo agregado.'; ruta(); } else $('#h-err').textContent = '✕ ' + Object.values((await r.json()).errores).join(' ');
-  }
-  if (a === 'add-sus') {
-    const rs = [...Array(10).keys()].map(q => document.querySelector(`input[name=q${q}]:checked`)?.value).map(Number);
-    if (!$('#s-par').value.trim() || rs.some(v => !v)) return $('#s-err').textContent = '✕ Escribe el código del participante y responde las 10 preguntas.';
-    const r = await put('/api/sus', 'POST', { fase: $('#s-fase').value, participante: $('#s-par').value, respuestas: rs });
-    if (r.ok) { flash = 'SUS guardado.'; ruta(); } else $('#s-err').textContent = '✕ ' + (await r.json()).error;
-  }
-});
-window.addEventListener('hashchange', () => ruta()); ruta();
-</script>
+];
+
+    const DECISIONES = [
+      ["Nielsen 1 · Visibilidad del estado", "Contador «Pregunta n/25», barra de progreso, puntaje y racha siempre visibles; toast al acertar."],
+      ["Nielsen 3 · Control y libertad", "Botón «Salir» con confirmación, opción «Seguir jugando» y botón «Reintentar» al final."],
+      ["Nielsen 4 · Consistencia y estándares", "Mismos colores, radios y botones en todas las pantallas mediante variables CSS; enlaces para navegar y botones para actuar."],
+      ["Nielsen 5 · Prevención de errores", "«Siguiente» deshabilitado hasta responder; opciones bloqueadas después de elegir para evitar dobles clics."],
+      ["Nielsen 6 · Reconocimiento antes que recuerdo", "Todas las opciones visibles, letras y números en cada opción, atajos de teclado escritos en pantalla y filtros visibles en el informe."],
+      ["Nielsen 9 · Mensajes de error claros", "Al fallar se indica «Incorrecto», se marca la respuesta correcta y se explica por qué."],
+      ["Nielsen 8 · Diseño minimalista", "Una pregunta por pantalla, sin elementos que no aporten a la tarea."],
+      ["Ley de Fitts", "Botones de al menos 48px de alto, opciones que ocupan todo el ancho en móvil y «Siguiente» cerca de las opciones."],
+      ["Ley de Hick", "Solo 2 o 4 opciones por pantalla y una sola acción principal."],
+      ["Gestalt · Región común y proximidad", "Cada pregunta es una tarjeta con borde; las opciones se agrupan con gap uniforme y la retroalimentación aparece junto a ellas."],
+      ["Accesibilidad", "HTML semántico con un solo <main>, aria-live en puntaje y retroalimentación, aria-label en botones de ícono, foco visible, enlace para saltar contenido, alt=\"\" en la imagen decorativa, contraste alto y respeto a prefers-reduced-motion."],
+      ["Responsive · Mobile First", "Estilos base para móvil, media queries min-width en 640px y 960px, width:100% con max-width:960px, gap en Flexbox y Grid y sin desplazamiento horizontal."],
+      ["JavaScript", "addEventListener con referencias a funciones, querySelector, textContent en lugar de innerHTML, comparaciones con === y variables con const y let."]
+    ];
+
+    /* =========================================================
+       REFERENCIAS AL DOM (pregunta 18: querySelector con #id)
+       ========================================================= */
+    const $ = (selector) => document.querySelector(selector);
+
+    const pantallaInicio = $("#pantalla-inicio");
+    const pantallaPregunta = $("#pantalla-pregunta");
+    const pantallaFinal = $("#pantalla-final");
+    const btnComenzar = $("#btn-comenzar");
+    const btnSiguiente = $("#btn-siguiente");
+    const btnSalir = $("#btn-salir");
+    const btnReintentar = $("#btn-reintentar");
+    const dialogo = $("#dialogo-salir");
+    const btnSeguir = $("#btn-seguir");
+    const btnCerrarDialogo = $("#btn-cerrar-dialogo");
+    const btnConfirmarSalir = $("#btn-confirmar-salir");
+    const enunciado = $("#enunciado");
+    const contenedorOpciones = $("#opciones");
+    const zonaRetro = $("#zona-retro");
+    const chipTipo = $("#chip-tipo");
+    const temaPregunta = $("#tema-pregunta");
+    const ayudaSiguiente = $("#ayuda-siguiente");
+    const atajos = $("#atajos");
+    const numActual = $("#num-actual");
+    const marcador = $("#marcador");
+    const puntajeTexto = $("#puntaje-texto");
+    const racha = $("#racha");
+    const progreso = $(".progreso");
+    const progresoBarra = $("#progreso-barra");
+    const toast = $("#toast");
+
+    $("#num-total").textContent = String(PREGUNTAS.length);
+
+    /* =========================================================
+       ESTADO: una sola fuente de verdad (pregunta 16).
+       La interfaz siempre se dibuja a partir de estas variables.
+       ========================================================= */
+    let indice = 0;
+    let puntaje = 0;
+    let rachaActual = 0;
+    let respondida = false;
+    let fallos = [];
+    let temporizadorToast = null;
+
+    /* ---------- Utilidades ---------- */
+
+    // Baraja una copia del arreglo (Fisher–Yates) para variar el orden de las opciones.
+    function barajar(lista) {
+      const copia = [...lista];
+      for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+      }
+      return copia;
+    }
+
+    // Escribe un texto marcando como <code> las etiquetas y fragmentos de código.
+    // Se usa textContent, nunca innerHTML (seguridad y texto tal cual).
+    function escribirConCodigo(elemento, texto) {
+      elemento.textContent = "";
+      const patron = /(<\/?[a-zA-Z][^>]*>|document\.querySelector\([^)]*\)|"5" === 5|padding: \d+px \d+px|width:\d+px|padding:\d+px|border:\d+px|display:flex|flex-direction:\s?\w+|aria-live="\w+"|alt=""|id="\w+"|content-box)/g;
+      let ultimo = 0;
+      for (const coincidencia of texto.matchAll(patron)) {
+        if (coincidencia.index > ultimo) {
+          elemento.append(document.createTextNode(texto.slice(ultimo, coincidencia.index)));
+        }
+        const code = document.createElement("code");
+        code.textContent = coincidencia[0];
+        elemento.append(code);
+        ultimo = coincidencia.index + coincidencia[0].length;
+      }
+      if (ultimo < texto.length) {
+        elemento.append(document.createTextNode(texto.slice(ultimo)));
+      }
+    }
+
+    const esCodigo = (texto) => /[<:=;"]/.test(texto) || texto === "disabled" || texto === "disable" || texto === "readonly" || texto === "inactive";
+
+    function textoCorrecto(pregunta) {
+      return pregunta.tipo === "vf" ? pregunta.correcta : pregunta.opciones[pregunta.correcta];
+    }
+
+    function mostrarPantalla(pantalla) {
+      for (const p of [pantallaInicio, pantallaPregunta, pantallaFinal]) {
+        p.hidden = p !== pantalla;
+      }
+    }
+
+    /* =========================================================
+       JUEGO
+       ========================================================= */
+    function iniciarJuego() {
+      indice = 0;
+      puntaje = 0;
+      rachaActual = 0;
+      fallos = [];
+      actualizarMarcador(false);
+      mostrarPantalla(pantallaPregunta);
+      mostrarPregunta();
+    }
+
+    function mostrarPregunta() {
+      const pregunta = PREGUNTAS[indice];
+      respondida = false;
+
+      numActual.textContent = String(indice + 1);
+      actualizarProgreso(indice);
+
+      chipTipo.textContent = pregunta.tipo === "vf" ? "Verdadero o falso" : "Opción múltiple";
+      temaPregunta.textContent = pregunta.tema;
+      escribirConCodigo(enunciado, `${pregunta.n}. ${pregunta.enunciado}`);
+
+      zonaRetro.textContent = "";
+      btnSiguiente.disabled = true;
+      btnSiguiente.textContent = indice === PREGUNTAS.length - 1 ? "Ver resultado →" : "Siguiente →";
+      ayudaSiguiente.hidden = false;
+
+      contenedorOpciones.textContent = "";
+      contenedorOpciones.className = `opciones ${pregunta.tipo}`;
+
+      if (pregunta.tipo === "vf") {
+        crearOpcionVF("Verdadero", "✓", "V");
+        crearOpcionVF("Falso", "✗", "F");
+        atajos.textContent = "";
+        atajos.append("Atajos: ", crearTecla("V"), " verdadero · ", crearTecla("F"), " falso · ", crearTecla("Enter"), " siguiente");
+      } else {
+        const orden = barajar(pregunta.opciones.map((texto, i) => ({ texto, i })));
+        orden.forEach((opcion, posicion) => crearOpcionOM(opcion, posicion));
+        atajos.textContent = "";
+        atajos.append("Atajos: ", crearTecla("1"), "–", crearTecla(String(orden.length)), " elegir · ", crearTecla("Enter"), " siguiente");
+      }
+
+      // Lleva el foco al enunciado para que el lector de pantalla lo lea primero.
+      enunciado.focus();
+    }
+
+    function crearTecla(texto) {
+      const kbd = document.createElement("kbd");
+      kbd.textContent = texto;
+      return kbd;
+    }
+
+    function crearOpcionVF(valor, icono, tecla) {
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.className = "opcion";
+      boton.dataset.valor = valor;
+      boton.dataset.tecla = tecla;
+
+      const spanIcono = document.createElement("span");
+      spanIcono.className = "icono-vf";
+      spanIcono.setAttribute("aria-hidden", "true");
+      spanIcono.textContent = icono;
+
+      const spanTexto = document.createElement("span");
+      spanTexto.className = "texto-opcion";
+      spanTexto.textContent = valor;
+
+      const spanEstado = document.createElement("span");
+      spanEstado.className = "estado";
+
+      boton.append(spanIcono, spanTexto, spanEstado);
+      boton.addEventListener("click", elegirRespuesta); // referencia, no elegirRespuesta()
+      contenedorOpciones.append(boton);
+    }
+
+    function crearOpcionOM(opcion, posicion) {
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.className = "opcion";
+      boton.dataset.valor = String(opcion.i);   // se guarda como texto en el DOM
+      boton.dataset.tecla = String(posicion + 1);
+
+      const tecla = document.createElement("span");
+      tecla.className = "tecla";
+      tecla.setAttribute("aria-hidden", "true");
+      tecla.textContent = "ABCD"[posicion];
+
+      const texto = document.createElement("span");
+      texto.className = esCodigo(opcion.texto) ? "texto-opcion es-codigo" : "texto-opcion";
+      texto.textContent = opcion.texto;
+
+      const estado = document.createElement("span");
+      estado.className = "estado";
+
+      boton.append(tecla, texto, estado);
+      boton.addEventListener("click", elegirRespuesta);
+      contenedorOpciones.append(boton);
+    }
+
+    function esRespuestaCorrecta(pregunta, valor) {
+      if (pregunta.tipo === "vf") {
+        return valor === pregunta.correcta;
+      }
+      // Pregunta 21: el valor del dataset es una cadena; se convierte antes de usar ===
+      return Number(valor) === pregunta.correcta;
+    }
+
+    function elegirRespuesta(evento) {
+      if (respondida) return;
+      respondida = true;
+
+      const pregunta = PREGUNTAS[indice];
+      const elegido = evento.currentTarget;
+      const acierto = esRespuestaCorrecta(pregunta, elegido.dataset.valor);
+
+      // Marca cada opción con color + texto (nunca solo color).
+      for (const boton of contenedorOpciones.querySelectorAll(".opcion")) {
+        boton.disabled = true;
+        const correcta = esRespuestaCorrecta(pregunta, boton.dataset.valor);
+        const estado = boton.querySelector(".estado");
+        if (correcta) {
+          boton.classList.add("es-correcta");
+          estado.textContent = boton === elegido ? "✓ Tu respuesta" : "✓ Correcta";
+        } else if (boton === elegido) {
+          boton.classList.add("es-incorrecta");
+          estado.textContent = "✗ Tu respuesta";
+        } else {
+          boton.classList.add("atenuada");
+        }
+      }
+
+      if (acierto) {
+        puntaje++;
+        rachaActual++;
+        mostrarToast(rachaActual >= 3 ? `+1 punto · ¡racha de ${rachaActual}!` : "+1 punto");
+      } else {
+        rachaActual = 0;
+        fallos.push(pregunta);
+      }
+
+      actualizarMarcador(acierto);
+      actualizarProgreso(indice + 1);
+      mostrarRetroalimentacion(pregunta, acierto);
+
+      btnSiguiente.disabled = false;
+      ayudaSiguiente.hidden = true;
+      btnSiguiente.focus();
+    }
+
+    function mostrarRetroalimentacion(pregunta, acierto) {
+      const caja = document.createElement("div");
+      caja.className = acierto ? "retro ok" : "retro mal";
+
+      const icono = document.createElement("span");
+      icono.className = "retro-icono";
+      icono.setAttribute("aria-hidden", "true");
+      icono.textContent = acierto ? "✓" : "✗";
+
+      const titulo = document.createElement("p");
+      titulo.className = "retro-titulo";
+      titulo.textContent = acierto ? "¡Correcto!" : "Incorrecto";
+
+      const correcta = document.createElement("p");
+      correcta.className = "retro-correcta";
+      correcta.append("Respuesta correcta: ");
+      const codigo = document.createElement(esCodigo(textoCorrecto(pregunta)) && pregunta.tipo === "om" ? "code" : "strong");
+      codigo.textContent = textoCorrecto(pregunta);
+      correcta.append(codigo);
+
+      const explicacion = document.createElement("p");
+      explicacion.className = "retro-explicacion";
+      escribirConCodigo(explicacion, pregunta.explicacion);
+
+      caja.append(icono, titulo, correcta, explicacion);
+      zonaRetro.append(caja);
+    }
+
+    function siguiente() {
+      if (!respondida) return; // prevención de errores
+      if (indice < PREGUNTAS.length - 1) {
+        indice++;
+        mostrarPregunta();
+      } else {
+        mostrarResultado();
+      }
+    }
+
+    function actualizarMarcador(animar) {
+      puntajeTexto.textContent = `Puntaje: ${puntaje}`;
+      racha.hidden = rachaActual < 2;
+      racha.textContent = `🔥 Racha: ${rachaActual}`;
+      if (animar) {
+        marcador.classList.remove("pulso");
+        void marcador.offsetWidth; // reinicia la animación
+        marcador.classList.add("pulso");
+      }
+    }
+
+    function actualizarProgreso(respondidas) {
+      const porcentaje = (respondidas / PREGUNTAS.length) * 100;
+      progresoBarra.style.width = `${porcentaje}%`;
+      progreso.setAttribute("aria-valuenow", String(respondidas));
+      progreso.setAttribute("aria-valuetext", `${respondidas} de ${PREGUNTAS.length} preguntas respondidas`);
+    }
+
+    function mostrarToast(mensaje) {
+      toast.textContent = mensaje;
+      toast.classList.add("visible");
+      clearTimeout(temporizadorToast);
+      temporizadorToast = setTimeout(() => toast.classList.remove("visible"), 1800);
+    }
+
+    function mostrarResultado() {
+      const total = PREGUNTAS.length;
+      const porcentaje = Math.round((puntaje / total) * 100);
+
+      $("#final-porcentaje").textContent = `${porcentaje}%`;
+      $("#final-puntaje").textContent = `${puntaje} de ${total}`;
+      $("#anillo").style.setProperty("--pct", String(porcentaje));
+
+      let mensaje = "Buen inicio. Revisa el informe y vuelve a intentarlo.";
+      if (porcentaje === 100) mensaje = "¡Puntaje perfecto! Dominas todos los temas del Grupo 2. 🏆";
+      else if (porcentaje >= 80) mensaje = "¡Excelente! Estás listo para el torneo.";
+      else if (porcentaje >= 60) mensaje = "Bien hecho. Repasa las preguntas que fallaste.";
+      $("#final-mensaje").textContent = mensaje;
+
+      const listaRepaso = $("#lista-repaso");
+      listaRepaso.textContent = "";
+      for (const pregunta of fallos) {
+        const li = document.createElement("li");
+        const texto = document.createElement("span");
+        escribirConCodigo(texto, `${pregunta.n}. ${pregunta.enunciado} `);
+        const correcta = document.createElement("span");
+        correcta.className = "correcta-txt";
+        correcta.textContent = `→ ${textoCorrecto(pregunta)}`;
+        li.append(texto, correcta);
+        listaRepaso.append(li);
+      }
+      $("#repaso").hidden = fallos.length === 0;
+
+      mostrarPantalla(pantallaFinal);
+      $("#titulo-final").focus();
+    }
+
+    /* ---------- Salir: diálogo modal (pregunta 17) ---------- */
+    function abrirDialogoSalir() {
+      dialogo.showModal();  // el navegador mueve el foco dentro del diálogo y permite Escape
+    }
+    function cerrarDialogo() {
+      dialogo.close();
+    }
+    function confirmarSalir() {
+      dialogo.close();
+      mostrarPantalla(pantallaInicio);
+      btnComenzar.focus();
+    }
+    // Al cerrarse (botón, Escape), el foco vuelve al botón que abrió el diálogo
+    dialogo.addEventListener("close", () => {
+      if (!pantallaPregunta.hidden) btnSalir.focus();
+    });
+
+    /* ---------- Teclado ---------- */
+    function manejarTeclado(evento) {
+      if (seccionJuego.hidden || pantallaPregunta.hidden || dialogo.open) return;
+      if (evento.ctrlKey || evento.metaKey || evento.altKey) return;
+      const tecla = evento.key.toUpperCase();
+
+      if (tecla === "ENTER") {
+        // Si el foco ya está en un botón, el navegador lo activa solo: no se duplica.
+        if (document.activeElement && document.activeElement.tagName === "BUTTON") return;
+        if (!btnSiguiente.disabled) {
+          evento.preventDefault();
+          siguiente();
+        }
+        return;
+      }
+
+      const boton = contenedorOpciones.querySelector(`.opcion[data-tecla="${tecla}"]`);
+      if (boton && !boton.disabled) {
+        evento.preventDefault();
+        boton.click();
+      }
+    }
+
+    /* =========================================================
+       INFORME
+       ========================================================= */
+    function crearItemInforme(pregunta) {
+      const articulo = document.createElement("article");
+      articulo.className = "tarjeta item-informe";
+      articulo.dataset.tipo = pregunta.tipo;
+
+      const cabecera = document.createElement("header");
+      const numero = document.createElement("span");
+      numero.className = "numero";
+      numero.textContent = String(pregunta.n).padStart(2, "0");
+      const tipo = document.createElement("span");
+      tipo.className = "chip";
+      tipo.textContent = pregunta.tipo === "vf" ? "Verdadero o falso" : "Opción múltiple";
+      const tema = document.createElement("span");
+      tema.className = "chip";
+      tema.textContent = pregunta.tema;
+      cabecera.append(numero, tipo, tema);
+
+      const titulo = document.createElement("h3");
+      escribirConCodigo(titulo, pregunta.enunciado);
+
+      const respuesta = document.createElement("p");
+      respuesta.className = "respuesta-ok";
+      const marca = document.createElement("span");
+      marca.setAttribute("aria-hidden", "true");
+      marca.textContent = "✓";
+      const etiqueta = document.createElement("b");
+      etiqueta.textContent = "Respuesta correcta:";
+      const valor = document.createElement(pregunta.tipo === "om" && esCodigo(textoCorrecto(pregunta)) ? "code" : "span");
+      valor.textContent = textoCorrecto(pregunta);
+      const contenido = document.createElement("span");
+      contenido.append(etiqueta, " ", valor);
+      respuesta.append(marca, contenido);
+
+      articulo.append(cabecera, titulo, respuesta);
+
+      if (pregunta.tipo === "om") {
+        const lista = document.createElement("ul");
+        lista.className = "distractores";
+        lista.setAttribute("aria-label", "Opciones incorrectas");
+        pregunta.opciones.forEach((opcion, i) => {
+          if (i === pregunta.correcta) return;
+          const li = document.createElement("li");
+          const x = document.createElement("span");
+          x.setAttribute("aria-hidden", "true");
+          x.textContent = "✗";
+          const codigo = document.createElement(esCodigo(opcion) ? "code" : "span");
+          codigo.textContent = opcion;
+          li.append(x, "Incorrecta: ", codigo);
+          lista.append(li);
+        });
+        articulo.append(lista);
+      }
+
+      const h4Exp = document.createElement("h4");
+      h4Exp.textContent = "Explicación";
+      const pExp = document.createElement("p");
+      escribirConCodigo(pExp, pregunta.explicacion);
+
+      const h4An = document.createElement("h4");
+      h4An.textContent = "Análisis";
+      const pAn = document.createElement("p");
+      escribirConCodigo(pAn, pregunta.analisis);
+
+      const pie = document.createElement("footer");
+      const fuerte = document.createElement("strong");
+      fuerte.textContent = "En esta interfaz: ";
+      const enInterfaz = document.createElement("span");
+      escribirConCodigo(enInterfaz, pregunta.enLaInterfaz);
+      pie.append(fuerte, enInterfaz);
+
+      articulo.append(h4Exp, pExp, h4An, pAn, pie);
+      return articulo;
+    }
+
+    function construirInforme() {
+      const lista = $("#lista-informe");
+      for (const pregunta of PREGUNTAS) {
+        lista.append(crearItemInforme(pregunta));
+      }
+      const tabla = $("#tabla-decisiones");
+      for (const [principio, donde] of DECISIONES) {
+        const fila = document.createElement("tr");
+        const th = document.createElement("th");
+        th.scope = "row";
+        th.textContent = principio;
+        th.style.textTransform = "none";
+        th.style.letterSpacing = "0";
+        th.style.fontSize = ".95rem";
+        const td = document.createElement("td");
+        td.textContent = donde;
+        fila.append(th, td);
+        tabla.append(fila);
+      }
+    }
+
+    function filtrarInforme(evento) {
+      const filtro = evento.currentTarget.dataset.filtro;
+      for (const boton of document.querySelectorAll(".filtro")) {
+        boton.setAttribute("aria-pressed", String(boton === evento.currentTarget));
+      }
+      let visibles = 0;
+      for (const item of document.querySelectorAll(".item-informe")) {
+        const mostrar = filtro === "todas" || item.dataset.tipo === filtro;
+        item.hidden = !mostrar;
+        if (mostrar) visibles++;
+      }
+      $("#conteo").textContent = `Mostrando ${visibles} ${visibles === 1 ? "pregunta" : "preguntas"}`;
+    }
+
+    /* ---------- Vistas: Juego e Informe ----------
+       Los enlaces del menú navegan con #fragmento (pregunta 4) y aquí
+       se muestra solo la sección elegida, para que el informe con las
+       respuestas no quede a la vista mientras se juega. */
+    const seccionJuego = $("#juego");
+    const seccionInforme = $("#informe");
+
+    function mostrarVista() {
+      const enInforme = location.hash === "#informe";
+      seccionJuego.hidden = enInforme;
+      seccionInforme.hidden = !enInforme;
+      for (const enlace of document.querySelectorAll(".menu a")) {
+        const activo = (enlace.getAttribute("href") === "#informe") === enInforme;
+        if (activo) enlace.setAttribute("aria-current", "page");
+        else enlace.removeAttribute("aria-current");
+      }
+      window.scrollTo(0, 0);
+    }
+
+    /* =========================================================
+       EVENTOS (se pasan referencias: nunca funcion())
+       ========================================================= */
+    btnComenzar.addEventListener("click", iniciarJuego);
+    btnSiguiente.addEventListener("click", siguiente);
+    btnReintentar.addEventListener("click", iniciarJuego);
+    btnSalir.addEventListener("click", abrirDialogoSalir);
+    btnSeguir.addEventListener("click", cerrarDialogo);
+    btnCerrarDialogo.addEventListener("click", cerrarDialogo);
+    btnConfirmarSalir.addEventListener("click", confirmarSalir);
+    document.addEventListener("keydown", manejarTeclado);
+    window.addEventListener("hashchange", mostrarVista);
+    for (const boton of document.querySelectorAll(".filtro")) {
+      boton.addEventListener("click", filtrarInforme);
+    }
+
+    construirInforme();
+    mostrarVista();
+  </script>
 </body>
 </html>
