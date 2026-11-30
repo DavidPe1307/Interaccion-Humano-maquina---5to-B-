@@ -1,0 +1,455 @@
+{
+ "sprints": [
+  {
+   "numero": 1,
+   "objetivo": "Diagnóstico, backlog y prototipos Lo-Fi",
+   "fechaInicio": "2026-09-14",
+   "fechaFin": "2026-09-23",
+   "historias": [
+    "HU-01",
+    "HU-02",
+    "HU-07",
+    "HU-08",
+    "HU-10",
+    "HU-11"
+   ],
+   "responsables": [
+    "David Pérez",
+    "Martin Palacios",
+    "Sheyla Pacha"
+   ]
+  },
+  {
+   "numero": 2,
+   "objetivo": "Prototipo Mid-Fi, mini guía de estilo y esqueleto con Módulo 1 inicial",
+   "fechaInicio": "2026-09-24",
+   "fechaFin": "2026-09-30",
+   "historias": [
+    "HU-01",
+    "HU-10",
+    "HU-11",
+    "HU-12"
+   ],
+   "responsables": [
+    "David Pérez",
+    "Martin Palacios",
+    "Sheyla Pacha"
+   ]
+  },
+  {
+   "numero": 3,
+   "objetivo": "Completar Módulos 1 y 2 con validaciones y accesibilidad",
+   "fechaInicio": "2026-10-01",
+   "fechaFin": "2026-10-13",
+   "historias": [
+    "HU-01",
+    "HU-02",
+    "HU-10",
+    "HU-11"
+   ],
+   "responsables": [
+    "David Pérez",
+    "Martin Palacios",
+    "Sheyla Pacha"
+   ]
+  },
+  {
+   "numero": 4,
+   "objetivo": "Módulo SCRUM y evidencia de mejora",
+   "fechaInicio": "2026-10-14",
+   "fechaFin": "2026-10-27",
+   "historias": [
+    "HU-03",
+    "HU-07",
+    "HU-08",
+    "HU-09",
+    "HU-12"
+   ],
+   "responsables": [
+    "David Pérez",
+    "Martin Palacios",
+    "Sheyla Pacha"
+   ]
+  }
+ ],
+ "tareas": [
+  {
+   "sprint": 1,
+   "historiaId": "HU-07",
+   "titulo": "Crear el repositorio en GitHub con ramas main/develop (Git Flow simplificado) y Docker base",
+   "responsable": "David Pérez",
+   "estado": "Terminado",
+   "horasEstimadas": 3,
+   "horasReales": 0
+  },
+  {
+   "sprint": 1,
+   "historiaId": "HU-07",
+   "titulo": "Configurar el tablero Kanban en GitHub Projects y crear los Issues de los Sprints 1 y 2",
+   "responsable": "David Pérez",
+   "estado": "Terminado",
+   "horasEstimadas": 2,
+   "horasReales": 0
+  },
+  {
+   "sprint": 1,
+   "historiaId": "HU-07",
+   "titulo": "Redactar y priorizar el Product Backlog (Business Value, Story Points y cociente de decisión)",
+   "responsable": "Martin Palacios",
+   "estado": "Terminado",
+   "horasEstimadas": 3,
+   "horasReales": 0
+  },
+  {
+   "sprint": 1,
+   "historiaId": "HU-01",
+   "titulo": "Caracterizar usuarios, tareas críticas y escenarios de uso del Dashboard (investigador y evaluador)",
+   "responsable": "Sheyla Pacha",
+   "estado": "Terminado",
+   "horasEstimadas": 3,
+   "horasReales": 0
+  },
+  {
+   "sprint": 1,
+   "historiaId": "HU-01",
+   "titulo": "Definir la matriz de usability test (éxito, tiempo, errores y satisfacción por tarea)",
+   "responsable": "David Pérez",
+   "estado": "Terminado",
+   "horasEstimadas": 3,
+   "horasReales": 0
+  },
+  {
+   "sprint": 1,
+   "historiaId": "HU-02",
+   "titulo": "Aplicar la matriz y las heurísticas de Nielsen a la versión inicial y guardar capturas del \"antes\"",
+   "responsable": "Sheyla Pacha",
+   "estado": "Terminado",
+   "horasEstimadas": 5,
+   "horasReales": 0
+  },
+  {
+   "sprint": 1,
+   "historiaId": "HU-02",
+   "titulo": "Consolidar la matriz de problemas con severidad 0-4 y recomendación",
+   "responsable": "David Pérez",
+   "estado": "Terminado",
+   "horasEstimadas": 3,
+   "horasReales": 0
+  },
+  {
+   "sprint": 1,
+   "historiaId": "HU-10",
+   "titulo": "Wireframes Lo-Fi del formulario de registro de evaluación y de la pantalla de observaciones (con espacio para la IA)",
+   "responsable": "Sheyla Pacha",
+   "estado": "Terminado",
+   "horasEstimadas": 5,
+   "horasReales": 0
+  },
+  {
+   "sprint": 1,
+   "historiaId": "HU-11",
+   "titulo": "Wireframes Lo-Fi del dashboard de resultados y de la navegación general",
+   "responsable": "Martin Palacios",
+   "estado": "Terminado",
+   "horasEstimadas": 4,
+   "horasReales": 0
+  },
+  {
+   "sprint": 1,
+   "historiaId": "HU-11",
+   "titulo": "User flow de las 3 tareas críticas",
+   "responsable": "Martin Palacios",
+   "estado": "Terminado",
+   "horasEstimadas": 3,
+   "horasReales": 0
+  },
+  {
+   "sprint": 1,
+   "historiaId": "HU-08",
+   "titulo": "Wireframes Lo-Fi del Product Backlog y del tablero SCRUM",
+   "responsable": "David Pérez",
+   "estado": "Terminado",
+   "horasEstimadas": 3,
+   "horasReales": 0
+  },
+  {
+   "sprint": 2,
+   "historiaId": "HU-01",
+   "titulo": "Vista funcional inicial: esqueleto de la aplicación (menú de módulos y layout base) corriendo en Docker",
+   "responsable": "David Pérez",
+   "estado": "Terminado",
+   "horasEstimadas": 4,
+   "horasReales": 0
+  },
+  {
+   "sprint": 2,
+   "historiaId": "HU-01",
+   "titulo": "Formulario funcional para registrar una evaluación (tareas, tiempo, éxito o fracaso y observaciones)",
+   "responsable": "Martin Palacios",
+   "estado": "Terminado",
+   "horasEstimadas": 5,
+   "horasReales": 0
+  },
+  {
+   "sprint": 2,
+   "historiaId": "HU-01",
+   "titulo": "Guardar y listar las evaluaciones registradas",
+   "responsable": "David Pérez",
+   "estado": "En progreso",
+   "horasEstimadas": 4,
+   "horasReales": 0
+  },
+  {
+   "sprint": 2,
+   "historiaId": "HU-01",
+   "titulo": "Probar el flujo registrar → listar y corregir errores",
+   "responsable": "David Pérez",
+   "estado": "Terminado",
+   "horasEstimadas": 2,
+   "horasReales": 0
+  },
+  {
+   "sprint": 2,
+   "historiaId": "HU-11",
+   "titulo": "Prototipo Mid-Fi navegable en Figma con las pantallas enlazadas",
+   "responsable": "Martin Palacios",
+   "estado": "Terminado",
+   "horasEstimadas": 5,
+   "horasReales": 0
+  },
+  {
+   "sprint": 2,
+   "historiaId": "HU-11",
+   "titulo": "Revisar el prototipo con 2 compañeros y anotar ajustes",
+   "responsable": "Sheyla Pacha",
+   "estado": "Terminado",
+   "horasEstimadas": 2,
+   "horasReales": 0
+  },
+  {
+   "sprint": 2,
+   "historiaId": "HU-11",
+   "titulo": "Ajustar los textos del prototipo: equipo real, historias del Product Backlog y referencias WCAG",
+   "responsable": "Martin Palacios",
+   "estado": "Terminado",
+   "horasEstimadas": 2,
+   "horasReales": 0
+  },
+  {
+   "sprint": 2,
+   "historiaId": "HU-11",
+   "titulo": "Documento de tareas de diseño con una captura por pantalla y el enlace del prototipo",
+   "responsable": "Martin Palacios",
+   "estado": "Terminado",
+   "horasEstimadas": 2,
+   "horasReales": 0
+  },
+  {
+   "sprint": 2,
+   "historiaId": "HU-10",
+   "titulo": "Mini guía de estilo: paleta, tipografía y estados (normal, error, carga y vacío)",
+   "responsable": "Sheyla Pacha",
+   "estado": "Terminado",
+   "horasEstimadas": 3,
+   "horasReales": 0
+  },
+  {
+   "sprint": 2,
+   "historiaId": "HU-10",
+   "titulo": "Aplicar la guía de estilo al esqueleto (colores, tipografía y foco visible)",
+   "responsable": "Sheyla Pacha",
+   "estado": "Terminado",
+   "horasEstimadas": 3,
+   "horasReales": 0
+  },
+  {
+   "sprint": 2,
+   "historiaId": "HU-12",
+   "titulo": "Preparar la Sprint Review del 30/09 y registrar la retroalimentación del docente",
+   "responsable": "Sheyla Pacha",
+   "estado": "En progreso",
+   "horasEstimadas": 3,
+   "horasReales": 0
+  },
+  {
+   "sprint": 3,
+   "historiaId": "HU-01",
+   "titulo": "Endpoints CRUD de evaluaciones en el backend",
+   "responsable": "David Pérez",
+   "estado": "Pendiente",
+   "horasEstimadas": 5,
+   "horasReales": 0
+  },
+  {
+   "sprint": 3,
+   "historiaId": "HU-01",
+   "titulo": "Editar y eliminar evaluaciones con confirmación en pantalla",
+   "responsable": "Martin Palacios",
+   "estado": "Pendiente",
+   "horasEstimadas": 4,
+   "horasReales": 0
+  },
+  {
+   "sprint": 3,
+   "historiaId": "HU-01",
+   "titulo": "Registrar errores cometidos y satisfacción por tarea",
+   "responsable": "David Pérez",
+   "estado": "Pendiente",
+   "horasEstimadas": 4,
+   "horasReales": 0
+  },
+  {
+   "sprint": 3,
+   "historiaId": "HU-01",
+   "titulo": "Prueba de las 3 tareas críticas con 3 compañeros y registro en la matriz de usability test",
+   "responsable": "Martin Palacios",
+   "estado": "Pendiente",
+   "horasEstimadas": 3,
+   "horasReales": 0
+  },
+  {
+   "sprint": 3,
+   "historiaId": "HU-10",
+   "titulo": "Validaciones del formulario: campos obligatorios, rangos de tiempo y mensajes de error claros",
+   "responsable": "Sheyla Pacha",
+   "estado": "Pendiente",
+   "horasEstimadas": 5,
+   "horasReales": 0
+  },
+  {
+   "sprint": 3,
+   "historiaId": "HU-02",
+   "titulo": "Endpoint que agrupe los hallazgos por categoría y severidad",
+   "responsable": "Martin Palacios",
+   "estado": "Pendiente",
+   "horasEstimadas": 4,
+   "horasReales": 0
+  },
+  {
+   "sprint": 3,
+   "historiaId": "HU-02",
+   "titulo": "Vista de dashboard con conteos, categorías y filtros básicos",
+   "responsable": "Sheyla Pacha",
+   "estado": "Pendiente",
+   "horasEstimadas": 6,
+   "horasReales": 0
+  },
+  {
+   "sprint": 3,
+   "historiaId": "HU-02",
+   "titulo": "Gráfico de los problemas más frecuentes y de las tareas completadas",
+   "responsable": "Martin Palacios",
+   "estado": "Pendiente",
+   "horasEstimadas": 4,
+   "horasReales": 0
+  },
+  {
+   "sprint": 3,
+   "historiaId": "HU-11",
+   "titulo": "Etiquetas, foco visible, contraste y jerarquía de encabezados (revisión WAVE)",
+   "responsable": "Sheyla Pacha",
+   "estado": "Pendiente",
+   "horasEstimadas": 4,
+   "horasReales": 0
+  },
+  {
+   "sprint": 3,
+   "historiaId": "HU-11",
+   "titulo": "Mensajes de ayuda, tooltips y estados vacío y de carga",
+   "responsable": "David Pérez",
+   "estado": "Pendiente",
+   "horasEstimadas": 3,
+   "horasReales": 0
+  },
+  {
+   "sprint": 4,
+   "historiaId": "HU-07",
+   "titulo": "CRUD del Product Backlog: crear, editar y priorizar historias con BV, SP y cociente",
+   "responsable": "Martin Palacios",
+   "estado": "Pendiente",
+   "horasEstimadas": 6,
+   "horasReales": 0
+  },
+  {
+   "sprint": 4,
+   "historiaId": "HU-07",
+   "titulo": "Endpoints y persistencia del Product Backlog",
+   "responsable": "David Pérez",
+   "estado": "Pendiente",
+   "horasEstimadas": 4,
+   "horasReales": 0
+  },
+  {
+   "sprint": 4,
+   "historiaId": "HU-12",
+   "titulo": "Sprint Planning: asignar historias a un sprint con objetivo y responsables",
+   "responsable": "Sheyla Pacha",
+   "estado": "Pendiente",
+   "horasEstimadas": 5,
+   "horasReales": 0
+  },
+  {
+   "sprint": 4,
+   "historiaId": "HU-12",
+   "titulo": "Sprint Review: resumen de lo terminado y lo pendiente de cada sprint",
+   "responsable": "David Pérez",
+   "estado": "Pendiente",
+   "horasEstimadas": 4,
+   "horasReales": 0
+  },
+  {
+   "sprint": 4,
+   "historiaId": "HU-08",
+   "titulo": "Tablero Kanban con estados y responsables (Pendiente, En progreso, En revisión, Terminado)",
+   "responsable": "Sheyla Pacha",
+   "estado": "Pendiente",
+   "horasEstimadas": 5,
+   "horasReales": 0
+  },
+  {
+   "sprint": 4,
+   "historiaId": "HU-08",
+   "titulo": "Filtrar el tablero por integrante y guardar el estado de las tareas",
+   "responsable": "David Pérez",
+   "estado": "Pendiente",
+   "horasEstimadas": 3,
+   "horasReales": 0
+  },
+  {
+   "sprint": 4,
+   "historiaId": "HU-08",
+   "titulo": "Prueba de los módulos 4 y 5 con 3 compañeros y ajustes",
+   "responsable": "Martin Palacios",
+   "estado": "Pendiente",
+   "horasEstimadas": 3,
+   "horasReales": 0
+  },
+  {
+   "sprint": 4,
+   "historiaId": "HU-09",
+   "titulo": "Formulario y listado de retrospectivas (qué salió bien, qué mejorar y acuerdos)",
+   "responsable": "David Pérez",
+   "estado": "Pendiente",
+   "horasEstimadas": 4,
+   "horasReales": 0
+  },
+  {
+   "sprint": 4,
+   "historiaId": "HU-03",
+   "titulo": "Módulo de evidencia de mejora: pantalla actual, problema, propuesta y justificación",
+   "responsable": "Martin Palacios",
+   "estado": "Pendiente",
+   "horasEstimadas": 5,
+   "horasReales": 0
+  },
+  {
+   "sprint": 4,
+   "historiaId": "HU-03",
+   "titulo": "Vista comparativa lado a lado del antes y el después",
+   "responsable": "Sheyla Pacha",
+   "estado": "Pendiente",
+   "horasEstimadas": 5,
+   "horasReales": 0
+  }
+ ]
+}
