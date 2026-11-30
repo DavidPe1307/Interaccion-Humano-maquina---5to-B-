@@ -174,6 +174,15 @@ details[open]>summary{margin-bottom:6px}
 .prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin-top:10px}
 .prog progress{width:100%;height:10px;accent-color:var(--pri)}
 
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8125rem;line-height:1.5;min-height:220px;white-space:pre;tab-size:2;overflow:auto}
+.vh{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}label.btn{position:relative;cursor:pointer}.btn:has(.vh:focus-visible){outline:3px solid var(--pri);outline-offset:3px}
+.wide{max-width:900px}
+.frame{background:var(--sf2);border:1px solid var(--line);border-radius:var(--r);padding:12px;overflow:auto;display:flex;justify-content:center}
+.frame iframe{border:1px solid var(--line);background:#fff;border-radius:8px;height:min(70vh,620px);max-width:100%;transition:width .2s}
+.hl{background:var(--sf);border:1px solid var(--line);border-left:6px solid var(--ctl);border-radius:var(--r);padding:12px 14px;margin-top:10px}
+.hl.s4,.hl.s3{border-left-color:var(--err)}.hl.s2{border-left-color:var(--warn)}.hl.s1{border-left-color:var(--ok)}
+.hl p{margin:6px 0 0}.hl .row{margin:0 0 4px;gap:8px}
+.sc{font-variant-numeric:tabular-nums}
 /* Tablas → tarjetas en pantallas pequeñas */
 @media(max-width:760px){
   .cols,.hu .g{grid-template-columns:1fr}
@@ -215,7 +224,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 /* Ley de Hick: 7 módulos agrupados en 3 categorías (menos opciones a la vista a la vez);
    en móvil solo 4 destinos + "Más". */
 const MODS = [['dashboard', 'Dashboard', '▦', 'Medir'], ['registrar', 'Registrar prueba', '＋', 'Medir'], ['sus', 'SUS y comparación', '★', 'Medir'],
-  ['hallazgos', 'Hallazgos y trazabilidad', '⚑', 'Mejorar'], ['ia', 'Asistente IA', '✦', 'Mejorar'],
+  ['hallazgos', 'Hallazgos y trazabilidad', '⚑', 'Mejorar'], ['ia', 'Asistente IA', '✦', 'Mejorar'], ['mejorar', 'Interfaz mejorada', '✎', 'Mejorar'],
   ['backlog', 'Product Backlog', '☰', 'Gestionar'], ['tablero', 'Tablero SCRUM', '▥', 'Gestionar']];
 const PRIN = ['dashboard', 'registrar', 'hallazgos', 'ia'], SHORT = { dashboard: 'Inicio', registrar: 'Registrar', hallazgos: 'Hallazgos', ia: 'IA' };
 const SEV = ['0 · No es problema', '1 · Cosmético', '2 · Menor', '3 · Mayor', '4 · Catastrófico'], SEVC = ['gr', 'gr', 'mid', 'bad', 'bad'], SEVI = ['○', '▫', '▲', '◆', '✖'];
@@ -349,6 +358,76 @@ function hallazgos() {
   <div class="fld"><label for="h-rec">Recomendación</label><input id="h-rec"></div><div class="row"><button class="p" data-act="add-h" type="button">Agregar hallazgo</button><span class="err" id="h-err" role="alert"></span></div></form></details>`;
 }
 
+
+/* ============ Módulo «Interfaz mejorada»: funciona con cualquier HTML ============ */
+const EJEMPLO = `<html><head><style>
+body{font-family:Comic Sans MS;background:#fff}
+.btn{background:#A599FF;color:#fff;height:28px;padding:2px 4px;font-size:10px;outline:none;border:0}
+.wrap{width:1200px}
+.sub{color:#bbb;font-size:11px}
+</style></head><body>
+<center><font color="red">Bienvenido al taller mecánico</font></center>
+<div class="wrap"><h3>Agendar cita</h3>
+<img src="/img/logo-taller.png"><div onclick="alert('Entrando')">Entrar</div>
+<a href="#">aquí</a>
+<form><input name="correo" placeholder="Correo"><input name="telefono" placeholder="Teléfono"><input type="text" id="n" placeholder="Nombre">
+<button class="btn">Enviar</button></form>
+<p class="sub">Atendemos de lunes a sábado en el horario de la mañana y de la tarde.</p></div></body></html>`;
+let MJ = { orig: '', analisis: null, reglas: null, ia: null, iaEstado: '', iaAviso: '', vista: 'reglas', ancho: '100%', ctx: '' };
+const esc2 = esc, sevMj = n => `<span class="badge b-${n >= 3 ? 'bad' : n === 2 ? 'mid' : 'gr'}">${SEVI[n]} ${['', 'Cosmético', 'Menor', 'Mayor', 'Catastrófico'][n]}</span>`;
+const scBadge = p => `<span class="badge b-${p >= 80 ? 'ok' : p >= 50 ? 'mid' : 'bad'} sc">${p >= 80 ? '✓' : p >= 50 ? '◆' : '✖'} ${p}/100</span>`;
+function mejorar() {
+  return `<div class="head"><div><h2>Interfaz mejorada</h2><p class="sub">Pega el código de <b>cualquier página web</b>: la app detecta los problemas de usabilidad y accesibilidad, aplica las mejoras que puede por reglas y, si hay conexión, la IA (Gemini) rediseña la pantalla. Verás la vista previa y podrás descargarla.</p></div></div>
+  <div class="ev wide"><label for="mj-html">Código HTML de la pantalla</label>
+  <textarea id="mj-html" class="code" rows="10" spellcheck="false" placeholder="<!DOCTYPE html>&#10;<html>…" aria-describedby="mj-h">${esc(MJ.orig)}</textarea>
+  <div class="help" id="mj-h">En tu navegador: <b>F12 → Elements → clic derecho en &lt;html&gt; → Copy → Copy outerHTML</b>. Si la página pide login, copia el HTML una vez dentro. Máx. 300 000 caracteres: analiza una pantalla a la vez.</div>
+  <div class="row"><button class="p" data-act="mj-go" id="mj-go">✦ Analizar y mejorar</button><label class="btn" for="mj-file">⤒ Cargar archivo .html<input type="file" id="mj-file" class="vh" accept=".html,.htm,text/html"></label><button class="s" data-act="mj-ej">Cargar ejemplo</button></div>
+  <details><summary>Contexto de la evaluación (opcional, mejora el resultado de la IA)</summary><div class="fld" style="margin-top:0"><label for="mj-ctx">Hallazgos y observaciones de usuarios</label><textarea id="mj-ctx" rows="4">${esc(MJ.ctx)}</textarea><div class="help">Ej. «T1 tardó 118 s: el filtro no se encuentra». <button class="s mini" type="button" data-act="mj-ctx">Usar mis hallazgos pendientes</button></div></div></details></div>
+  <div id="mj-out" aria-live="polite"></div>`;
+}
+function mjHtmlActual() { return MJ.vista === 'orig' ? MJ.orig : MJ.vista === 'ia' && MJ.ia ? MJ.ia.html : MJ.reglas ? MJ.reglas.html : ''; }
+function mjPintar() {
+  const o = $('#mj-out'); if (!o) return;
+  if (MJ.iaEstado === 'analizando') { o.innerHTML = '<p role="status" style="margin-top:20px"><span class="spin"></span>Analizando el HTML…</p>'; return; }
+  const a = MJ.analisis; if (!a) { o.innerHTML = ''; return; }
+  const pend = new Set(MJ.reglas.pendientes.map(f => f.regla)), fin = MJ.ia ? MJ.ia.puntaje : MJ.reglas.puntaje;
+  const vistas = [['orig', 'Original'], ['reglas', 'Mejorada (reglas)'], ['ia', 'Mejorada (IA)' + (MJ.ia ? '' : MJ.iaEstado === 'cargando' ? ' …' : ' ✕')]];
+  const anchos = [['375px', '📱 Móvil'], ['768px', 'Tablet'], ['100%', '🖥 Escritorio']];
+  const estadoIA = MJ.iaEstado === 'cargando' ? '<p class="help" role="status"><span class="spin"></span>Gemini está rediseñando la pantalla (puede tardar hasta 2 min; reintenta solo si hay un 503)…</p>'
+    : MJ.ia ? `<p class="help">✓ Rediseño de IA listo (${esc(MJ.ia.modelo)}, intento ${MJ.ia.intentos}). Puntaje estimado ${MJ.ia.puntaje}/100.</p>`
+    : MJ.iaEstado === 'fallo' ? `<p class="err" role="alert">✕ ${esc(MJ.iaAviso)} <button class="s mini" type="button" data-act="mj-ia">Reintentar con IA</button></p>` : '';
+  o.innerHTML = `<h3>Resultado</h3>
+  <div class="cards"><div class="card"><span>Puntaje original</span><b>${scBadge(a.puntaje)}</b></div><div class="card"><span>Puntaje mejorado</span><b>${scBadge(fin)}</b></div><div class="card"><span>Problemas detectados</span><b>${a.total}</b></div><div class="card"><span>Corregidos automáticamente</span><b>${a.hallazgos.filter(f => f.auto && !pend.has(f.regla)).length}</b></div></div>
+  <p class="help">${esc(a.resumen)}</p>${estadoIA}
+  <h3>Vista previa</h3>
+  <div class="row" style="margin-top:0"><div class="seg" role="radiogroup" aria-label="Versión">${vistas.map(([v, t]) => `<label><input type="radio" name="mj-vista" value="${v}"${MJ.vista === v ? ' checked' : ''}${v === 'ia' && !MJ.ia ? ' disabled' : ''}><span>${t}</span></label>`).join('')}</div></div>
+  <div class="row" style="margin-top:8px"><div class="seg" role="radiogroup" aria-label="Ancho de pantalla">${anchos.map(([v, t]) => `<label><input type="radio" name="mj-ancho" value="${v}"${MJ.ancho === v ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div></div>
+  <div class="frame" style="margin-top:10px"><iframe id="mj-frame" title="Vista previa de la interfaz" sandbox="allow-scripts allow-forms" style="width:${MJ.ancho}"></iframe></div>
+  <div class="row"><button class="p" data-act="mj-dl">⤓ Descargar HTML (${vistas.find(v => v[0] === MJ.vista)[1]})</button><button class="s" data-act="mj-copy">Copiar código</button><button class="s" data-act="mj-rep">⤓ Informe (.md)</button><button class="s" data-act="mj-send">Enviar a Hallazgos (${a.total})</button></div>
+  <details open><summary>Cambios aplicados automáticamente (${MJ.reglas.cambios.length})</summary><ul>${MJ.reglas.cambios.map(c => `<li>${esc(c)}</li>`).join('') || '<li>Ninguno: el HTML ya cumplía las reglas básicas.</li>'}</ul></details>
+  <h3>Hallazgos (${a.total})</h3>${a.hallazgos.map(f => `<article class="hl s${f.severidad}"><div class="row">${sevMj(f.severidad)}<span class="badge b-ia">${f.heuristica} · ${esc(HN_[f.heuristica] || '')}</span>${f.auto && !pend.has(f.regla) ? '<span class="badge b-ok">✓ Corregido por reglas</span>' : '<span class="badge b-gr">Requiere decisión de diseño</span>'}</div>
+    <b>${esc(f.titulo)}</b><p class="help">${esc(f.principio)} · Evidencia: ${esc(f.evidencia)}</p><p>${esc(f.recomendacion)}</p></article>`).join('') || '<div class="vacio">Sin hallazgos automáticos.</div>'}`;
+  const fr = $('#mj-frame'); if (fr) fr.srcdoc = mjHtmlActual();
+}
+const HN_ = { H1: 'Visibilidad del estado', H2: 'Lenguaje del usuario', H3: 'Control y libertad', H4: 'Consistencia', H5: 'Prevención de errores', H6: 'Reconocer antes que recordar', H7: 'Flexibilidad y eficiencia', H8: 'Diseño minimalista y contraste', H9: 'Recuperarse de errores', H10: 'Ayuda y documentación' };
+async function mjIA() {
+  MJ.iaEstado = 'cargando'; MJ.iaAviso = ''; mjPintar();
+  try { const r = await (await put('/api/mejorar/ia', 'POST', { html: MJ.orig, contexto: $('#mj-ctx') ? $('#mj-ctx').value : MJ.ctx })).json();
+    if (r.ok) { MJ.ia = r; MJ.iaEstado = 'listo'; MJ.vista = 'ia'; toast('✓ Rediseño de IA listo'); } else { MJ.iaEstado = 'fallo'; MJ.iaAviso = r.aviso || r.error || 'La IA no respondió.'; }
+  } catch { MJ.iaEstado = 'fallo'; MJ.iaAviso = 'No se pudo conectar con el servidor.'; }
+  if (location.hash === '#mejorar') mjPintar();
+}
+async function mjGo() {
+  const h = $('#mj-html').value; MJ.ctx = $('#mj-ctx').value; if (!h.trim()) return toast('✕ Pega primero el código HTML.');
+  MJ = { ...MJ, orig: h, analisis: null, reglas: null, ia: null, iaEstado: 'analizando', vista: 'reglas' }; mjPintar();
+  const b = $('#mj-go'); b.disabled = true;
+  try { const r = await put('/api/mejorar/analizar', 'POST', { html: h }), j = await r.json();
+    if (!r.ok) { MJ.iaEstado = ''; mjPintar(); b.disabled = false; return toast('✕ ' + (j.error || 'No se pudo analizar.')); }
+    MJ.analisis = j.analisis; MJ.reglas = j.reglas; b.disabled = false; toast(`✓ ${j.analisis.total} hallazgos · mejora por reglas lista`); await mjIA();
+  } catch { MJ.iaEstado = ''; mjPintar(); b.disabled = false; toast('✕ No se pudo conectar con el servidor.'); }
+}
+function mjInforme() { const a = MJ.analisis; return `# Informe de Interfaz mejorada\n\nFecha: ${new Date().toISOString().slice(0, 10)}\n\n- Puntaje original: **${a.puntaje}/100**\n- Puntaje tras reglas: **${MJ.reglas.puntaje}/100**${MJ.ia ? `\n- Puntaje tras IA (${MJ.ia.modelo}): **${MJ.ia.puntaje}/100**` : ''}\n- Problemas detectados: ${a.total}\n\n## Cambios aplicados automáticamente\n${MJ.reglas.cambios.map(c => '- ' + c).join('\n') || '- Ninguno'}\n\n## Matriz de hallazgos\n\n| ID | Severidad | Heurística / principio | Hallazgo | Evidencia | Recomendación |\n|---|---|---|---|---|---|\n` + a.hallazgos.map(f => `| ${f.id} | ${f.severidad} | ${f.heuristica} · ${f.principio} | ${f.titulo} | ${f.evidencia.replace(/\|/g, '/')} | ${f.recomendacion} |`).join('\n') + '\n'; }
+
 const mdBacklog = () => `# Sprint Backlog - Usability Test Dashboard 2.0\n\nBorrador generado con IA (${IA?.fuente === 'gemini' ? 'Google Gemini' : 'análisis por reglas'}) y revisado por el equipo. Fecha: ${new Date().toISOString().slice(0, 10)}\n\n` +
   S.backlog.map(h => `## ${h.id} - ${h.titulo}\n\n**Prioridad:** ${h.prioridad} · **Story Points:** ${h.sp} · **Hallazgo:** ${h.hallazgo || '-'} · **Estado:** ${h.estado}${h.responsable ? ' · **Responsable:** ' + h.responsable : ''}\n\n${h.historia}\n\n**Tareas técnicas:**\n${h.tareas.map(t => '- ' + t).join('\n')}\n\n**Criterios de aceptación:**\n${h.criterios.map(c => '- [ ] ' + c).join('\n')}\n`).join('\n');
 const mdTraza = () => `# Matriz de trazabilidad\n\n| Hallazgo | Severidad | Mejora implementada | Validación | Estado |\n|---|---|---|---|---|\n` + S.hallazgos.map(h => `| ${h.id} ${h.titulo.replace(/\|/g, '/')} | ${h.severidad} | ${h.mejora || '-'} | ${h.validacion || '-'} | ${h.estado} |`).join('\n') + '\n';
@@ -420,10 +499,11 @@ async function ruta(refocus) {
   if (typeof refocus !== 'string') $('#main').innerHTML = '<p role="status"><span class="spin"></span>Cargando…</p>';
   try { await cargar(); }
   catch { $('#main').innerHTML = '<div class="vacio" role="alert"><b>No se pudieron cargar los datos.</b><br>Revisa que el servidor esté en ejecución.<br><br><button class="p" data-act="retry">Reintentar</button></div>'; return; }
-  const v = { dashboard: dash, registrar, hallazgos, ia, backlog, tablero, sus }[cur];
+  const v = { dashboard: dash, registrar, hallazgos, ia, mejorar, backlog, tablero, sus }[cur];
   $('#main').innerHTML = `<p class="crumb">${cur === 'dashboard' ? 'Dashboard' : 'Dashboard › ' + t}</p>` + await v();
   document.title = t + ' · Usability Test Dashboard 2.0';
   if (cur === 'registrar') enlazarRegistro();
+  if (cur === 'mejorar') mjPintar();
   if (typeof refocus === 'string' && $('#' + refocus)) $('#' + refocus).focus(); else { $('#main').focus({ preventScroll: true }); window.scrollTo(0, 0); }
   if (flash) { toast(flash); flash = ''; }
 }
@@ -434,6 +514,9 @@ document.addEventListener('toggle', e => { const d = e.target; if (d.dataset && 
 document.addEventListener('change', async ev => {
   const t = ev.target;
   if (t.name && /^q\d+$/.test(t.name)) { const n = new Set($$('#fs input[type=radio]:checked').map(r => r.name).filter(x => /^q\d+$/.test(x))).size; $('#sp').value = n; $('#sp-t').textContent = `${n} de 10 preguntas respondidas`; return; }
+  if (t.name === 'mj-vista') { MJ.vista = t.value; return mjPintar(); }
+  if (t.name === 'mj-ancho') { MJ.ancho = t.value; return mjPintar(); }
+  if (t.id === 'mj-file' && t.files[0]) { const f = t.files[0]; if (f.size > 300000) return toast('✕ El archivo supera 300 KB. Analiza una pantalla a la vez.'); const rd = new FileReader(); rd.onload = () => { $('#mj-html').value = rd.result; toast('✓ Archivo cargado: ' + f.name); }; rd.readAsText(f); return; }
   if (t.dataset.f) { F[t.dataset.f.slice(2)] = t.value; return ruta(t.id); }
   if (t.dataset.h) { try { await put('/api/hallazgos/' + t.dataset.h, 'PATCH', { [t.dataset.k]: t.value }); estado('✓ Trazabilidad guardada'); } catch { estado('✕ No se pudo guardar'); } return; }
   if (t.dataset.i != null) { const h = S.backlog[+t.dataset.i], k = t.dataset.k;
@@ -444,6 +527,19 @@ document.addEventListener('click', async ev => {
   if (!ev.target.closest('#sheet') && !$('#sheet').hidden) $('#sheet').hidden = true, $('#mas')?.setAttribute('aria-expanded', 'false');
   const b = ev.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act, i = +b.dataset.i;
   if (a === 'tema') return cambiarTema();
+  if (a === 'mj-go') return mjGo();
+  if (a === 'mj-ia') return mjIA();
+  if (a === 'mj-ej') { $('#mj-html').value = EJEMPLO; return toast('✓ Ejemplo cargado: pulsa «Analizar y mejorar».'); }
+  if (a === 'mj-ctx') { $('#mj-ctx').value = S.hallazgos.filter(x => x.estado !== 'Validado').map(x => `${x.id}: ${x.titulo}${x.recomendacion ? ' → ' + x.recomendacion : ''}`).join('\n'); return toast('✓ Hallazgos pendientes copiados.'); }
+  if (a === 'mj-dl') return bajar(MJ.vista === 'orig' ? 'original.html' : 'interfaz-mejorada.html', 'text/html', mjHtmlActual());
+  if (a === 'mj-copy') { try { await navigator.clipboard.writeText(mjHtmlActual()); toast('✓ Código copiado'); } catch { toast('✕ No se pudo copiar. Usa «Descargar HTML».'); } return; }
+  if (a === 'mj-rep') return bajar('informe-interfaz-mejorada.md', 'text/markdown', mjInforme());
+  if (a === 'mj-send') {
+    b.disabled = true; const pend = new Set(MJ.reglas.pendientes.map(f => f.regla)); let n = 0;
+    for (const f of MJ.analisis.hallazgos) { const r = await put('/api/hallazgos', 'POST', { titulo: f.titulo + ' (' + f.evidencia + ')', heuristica: f.heuristica, severidad: f.severidad, pantalla: 'Interfaz analizada', tarea: '', recomendacion: f.recomendacion });
+      if (r.ok) { n++; if (f.auto && !pend.has(f.regla)) { const h = await r.json(); await put('/api/hallazgos/' + h.id, 'PATCH', { estado: 'Implementado', mejora: 'Corregido automáticamente por el módulo Interfaz mejorada' }); } } }
+    b.disabled = false; return toast(`✓ ${n} hallazgos enviados a la matriz de trazabilidad`);
+  }
   if (a === 'retry') return ruta();
   if (a === 'chip') { const c = $('#codigoTarea'); c.value = b.dataset.v; c.dispatchEvent(new Event('input', { bubbles: true })); c.dispatchEvent(new Event('focusout', { bubbles: true })); $('#tarea').focus(); return; }
   if (a === 'gen') {
