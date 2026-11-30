@@ -5,75 +5,105 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Usability Test Dashboard 2.0</title>
 <style>
-:root{--side:#1B1E27;--ia:#5B4BD5;--iabg:#F1EFFF;--bg:#F6F7F9;--sf:#fff;--ink:#22262E;--mute:#667085;--ok:#1E7B4F;--err:#C0392B;--line:#D9DDE3}
+:root{--side:#1B1E27;--ia:#5B4BD5;--iabg:#F1EFFF;--bg:#F6F7F9;--sf:#fff;--ink:#22262E;--mute:#5B6373;--ok:#1E7B4F;--err:#B3261E;--line:#D9DDE3;--warn:#8A5A00}
 *{box-sizing:border-box}
 body{margin:0;display:grid;grid-template-columns:230px 1fr;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/24px Inter,system-ui,sans-serif}
-aside{background:var(--side);color:#fff;padding:20px 12px}
-aside h1{font-size:1rem;line-height:22px;margin:0 8px 4px}aside small{display:block;margin:0 8px 16px;color:#B8BECC;font-size:.875rem}
-nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;margin-bottom:4px;border-radius:8px;color:#E8EAEE;text-decoration:none}
-nav a:hover{background:#2A2E3A}nav a[aria-current=page]{background:var(--ia);color:#fff;font-weight:600}
-main{padding:24px 32px 56px;max-width:1040px;outline:0}
-.crumb{color:var(--mute);font-size:.875rem;margin:0}
-h2{font-size:1.5rem;line-height:32px;margin:0}h3{font-size:1.125rem;line-height:24px;margin:16px 0 0}
-.sub{color:var(--mute);margin:0 0 16px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:20px}
-.card{background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:16px}.card span{color:var(--mute);font-size:.875rem}.card b{display:block;font-size:2rem;line-height:40px}
-table{width:100%;border-collapse:collapse;background:var(--sf);border:1px solid var(--line);font-size:.875rem}
-th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}th{background:#ECEEF2}
-.badge{display:inline-block;padding:0 8px;border-radius:6px;border:1px solid;font-size:.75rem;font-weight:600}
-.b-ok{background:#E6F4EC;color:var(--ok);border-color:var(--ok)}.b-bad{background:#FDE8E6;color:var(--err);border-color:var(--err)}.b-mid{background:#FFF0C2;color:#8A5A00;border-color:#C98A00}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:8px 12px;z-index:9}.skip:focus{left:8px;top:8px}
+aside{background:var(--side);color:#fff;padding:20px 12px}aside h1{font-size:1rem;line-height:22px;margin:0 8px 4px}aside small{display:block;margin:0 8px 16px;color:#B8BECC;font-size:.875rem}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;margin-bottom:4px;border-radius:8px;color:#E8EAEE;text-decoration:none}nav a:hover{background:#2A2E3A}nav a[aria-current=page]{background:var(--ia);color:#fff;font-weight:600}
+main{padding:24px 32px 56px;max-width:1100px;outline:0;min-width:0}
+.crumb{color:var(--mute);font-size:.875rem;margin:0}h2{font-size:1.5rem;line-height:32px;margin:0}h3{font-size:1.125rem;line-height:24px;margin:20px 0 6px}.sub{color:var(--mute);margin:0 0 16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0 20px}.card{background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:14px}.card span{color:var(--mute);font-size:.875rem}.card b{display:block;font-size:1.75rem;line-height:38px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;background:var(--sf);border:1px solid var(--line);font-size:.875rem}th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:#ECEEF2}
+.badge{display:inline-block;padding:0 8px;border-radius:6px;border:1px solid;font-size:.75rem;font-weight:600;white-space:nowrap}
+.b-ok{background:#E6F4EC;color:var(--ok);border-color:var(--ok)}.b-bad{background:#FDE8E6;color:var(--err);border-color:var(--err)}.b-mid{background:#FFF0C2;color:var(--warn);border-color:#C98A00}.b-gr{background:#ECEEF2;color:#3B4252;border-color:#8A93A5}.b-ia{background:var(--iabg);color:var(--ia);border-color:var(--ia)}
 .vacio{border:2px dashed var(--line);border-radius:8px;padding:24px;text-align:center;color:var(--mute);background:var(--sf)}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
-.fld{margin-top:12px}label,legend{display:block;font-weight:600;margin-bottom:4px;padding:0}
-input,select,textarea{width:100%;font:inherit;padding:10px 12px;min-height:44px;border:1px solid #8A93A5;border-radius:8px;background:var(--sf);color:var(--ink)}
-[aria-invalid]{border:2px solid var(--err)}
-.help{color:var(--mute);font-size:.875rem}.err{color:var(--err);font-size:.875rem;font-weight:600;min-height:20px}
-fieldset{border:0;padding:0;margin:12px 0 0}.rates{display:flex;gap:8px}
-.rates label{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;margin:0;border:1px solid #8A93A5;border-radius:8px;background:var(--sf);cursor:pointer;font-weight:400}
-.rates input{position:absolute;opacity:0;width:1px;min-height:0}
-.rates input:checked+span{font-weight:700}.rates label:has(input:checked){background:var(--iabg);border-color:var(--ia);color:var(--ia)}
-.rates label:has(input:focus-visible){outline:3px solid var(--ia);outline-offset:2px}
-.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:20px}
-.btn,button.p{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:8px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid var(--ia)}
-button.p{background:var(--ia);color:#fff}button.p:disabled{background:#CDD1DA;border-color:#CDD1DA;color:#5B6373;cursor:not-allowed}
-.btn{background:var(--sf);color:var(--ia)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}.fld{margin-top:12px}label,legend{display:block;font-weight:600;margin-bottom:4px;padding:0}
+input,select,textarea{width:100%;font:inherit;padding:8px 12px;min-height:44px;border:1px solid #6F7889;border-radius:8px;background:var(--sf);color:var(--ink)}
+[aria-invalid]{border:2px solid var(--err)}.help{color:var(--mute);font-size:.875rem}.err{color:var(--err);font-size:.875rem;font-weight:600;min-height:20px}
+fieldset{border:0;padding:0;margin:12px 0 0}.rates{display:flex;gap:8px}.rates label{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;margin:0;border:1px solid #6F7889;border-radius:8px;background:var(--sf);cursor:pointer;font-weight:400}
+.rates input{position:absolute;opacity:0;width:1px;min-height:0}.rates label:has(input:checked){background:var(--iabg);border-color:var(--ia);color:var(--ia);font-weight:700}.rates label:has(input:focus-visible){outline:3px solid var(--ia);outline-offset:2px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.btn,button.p,button.s{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid var(--ia)}
+button.p{background:var(--ia);color:#fff}button.p:disabled{background:#CDD1DA;border-color:#CDD1DA;color:#4B5363;cursor:not-allowed}.btn,button.s{background:var(--sf);color:var(--ia)}button.s.d{color:var(--err);border-color:var(--err)}button.mini{min-height:36px;padding:0 10px}
 :focus-visible{outline:3px solid var(--ia);outline-offset:2px}
-.ok{color:var(--ok);font-weight:600;min-height:24px;margin:0 0 12px}
-.pronto{background:var(--iabg);border:2px dashed var(--ia);border-radius:8px;padding:24px;max-width:560px}
-@media(max-width:800px){body{grid-template-columns:1fr}.cols{grid-template-columns:1fr}main{padding:16px}}
+.ok{color:var(--ok);font-weight:600;min-height:24px;margin:0 0 8px}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid #CDD1DA;border-top-color:var(--ia);border-radius:50%;animation:g .8s linear infinite;vertical-align:-4px;margin-right:8px}@keyframes g{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.chart{background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:12px}.chart h3{margin:0 0 4px;font-size:1rem}
+.leg{display:flex;gap:14px;font-size:.875rem;color:var(--mute);margin:4px 0}.leg i{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px}
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px}.filters div{min-width:180px}
+.hu{background:var(--sf);border:1px solid var(--line);border-left:6px solid var(--ia);border-radius:8px;padding:14px;margin-top:14px}.hu.Alta{border-left-color:var(--err)}.hu.Media{border-left-color:#C98A00}.hu.Baja{border-left-color:var(--ok)}
+.hu textarea{min-height:44px}.hu .g{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.kan{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}.kan section{background:#ECEEF2;border-radius:8px;padding:10px}.kan h3{margin:0 0 8px}.k{background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px}
+details{background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
+.ev{max-width:620px}.q{padding:10px 0;border-bottom:1px solid var(--line)}.q .rates{max-width:360px}
+@media(max-width:800px){body{grid-template-columns:1fr}aside{padding:12px}nav{display:flex;flex-wrap:wrap;gap:4px}nav a{margin:0}.cols,.kan,.hu .g{grid-template-columns:1fr}main{padding:16px}}
 </style>
 </head>
 <body>
-<aside><h1>UX Dashboard</h1><small>v2.0 · Sprint 2</small><nav id="nav" aria-label="Módulos"></nav></aside>
+<a class="skip" href="#main">Saltar al contenido</a>
+<aside><h1>UX Dashboard</h1><small>v2.0 · Entrega final</small><nav id="nav" aria-label="Módulos"></nav></aside>
 <main id="main" tabindex="-1"></main>
 <script>
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const MODS = [['dashboard', 'Dashboard'], ['registrar', 'Registrar prueba'], ['observaciones', 'Observaciones'], ['backlog', 'Product Backlog'], ['tablero', 'Tablero SCRUM']];
-const PRONTO = { observaciones: ['Sprint 5', 'Notas de sesión y Asistente IA.'], backlog: ['Sprint 4', 'Historias priorizadas por cociente BV ÷ SP.'], tablero: ['Sprint 4', 'Tareas por estado y responsable.'] };
-let evals = [], flash = '';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const MODS = [['dashboard', 'Dashboard'], ['registrar', 'Registrar prueba'], ['hallazgos', 'Hallazgos y trazabilidad'], ['ia', 'Asistente IA'], ['backlog', 'Product Backlog'], ['tablero', 'Tablero SCRUM'], ['sus', 'SUS y comparación']];
+const SEV = ['0 · No es problema', '1 · Cosmético', '2 · Menor', '3 · Mayor', '4 · Catastrófico'], SEVC = ['gr', 'gr', 'mid', 'bad', 'bad'], SEVI = ['○', '▫', '▲', '◆', '✖'];
+const RES = { 'Éxito': ['ok', '✓'], 'Fracaso': ['bad', '✕'], 'Parcial': ['mid', '◐'] };
+const SUSQ = ['Creo que me gustaría usar este sistema con frecuencia.', 'Encontré el sistema innecesariamente complejo.', 'Pensé que el sistema era fácil de usar.', 'Creo que necesitaría el apoyo de un técnico para usar este sistema.', 'Encontré que las funciones del sistema estaban bien integradas.', 'Pensé que había demasiada inconsistencia en este sistema.', 'Imagino que la mayoría de las personas aprendería a usar este sistema rápidamente.', 'Encontré el sistema muy complicado de usar.', 'Me sentí muy seguro/a usando el sistema.', 'Necesité aprender muchas cosas antes de poder usar el sistema.'];
+let S = { evaluaciones: [], hallazgos: [], backlog: [], sus: [], heuristicas: {} }, F = { fase: '', tarea: '' }, flash = '', IA = null;
 
-const badge = r => `<span class="badge b-${{ 'Éxito': 'ok', 'Fracaso': 'bad', 'Parcial': 'mid' }[r]}">${{ 'Éxito': '✓', 'Fracaso': '✕', 'Parcial': '◐' }[r]} ${r}</span>`;
+const sevBadge = n => `<span class="badge b-${SEVC[n]}">${SEVI[n]} ${SEV[n]}</span>`;
+const prioBadge = p => `<span class="badge b-${{ Alta: 'bad', Media: 'mid', Baja: 'ok' }[p]}">${{ Alta: '▲', Media: '◆', Baja: '▽' }[p]} ${p}</span>`;
+const heurTxt = k => k + ' · ' + (S.heuristicas[k] || '');
+const met = ev => ev.length ? { n: ev.length, exito: Math.round(100 * ev.filter(e => e.resultado === 'Éxito').length / ev.length), tiempo: Math.round(ev.reduce((a, e) => a + e.tiempo, 0) / ev.length),
+  errores: +(ev.reduce((a, e) => a + e.errores, 0) / ev.length).toFixed(1), sat: +(ev.reduce((a, e) => a + e.satisfaccion, 0) / ev.length).toFixed(1) } : null;
+const susProm = f => { const l = S.sus.filter(s => s.fase === f); return l.length ? +(l.reduce((a, s) => a + s.puntaje, 0) / l.length).toFixed(1) : null; };
+const api = async (u, o) => { const r = await fetch(u, o); if (!r.ok && r.status >= 500) throw new Error('Error del servidor'); return r; };
+const put = (u, m, b) => api(u, { method: m, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) });
+async function cargar() { const r = await api('/api/datos'); S = await r.json(); }
+const estado = t => { const e = $('#estado'); if (e) e.textContent = t; };
+
+function bars(labels, series, max, unit, desc) {
+  const W = 420, H = 190, pl = 12, pb = 30, gw = (W - pl) / labels.length, bw = Math.min(44, (gw - 14) / series.length);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(desc)}" style="width:100%;max-width:520px;color:#22262E">`;
+  labels.forEach((l, i) => { series.forEach((se, j) => { const v = se.v[i]; if (v == null) return; const h = Math.max(2, (H - pb - 22) * v / max), x = pl + i * gw + (gw - bw * series.length) / 2 + j * bw, y = H - pb - h;
+    s += `<rect x="${x}" y="${y}" width="${bw - 4}" height="${h}" fill="${se.c}"/><text x="${x + (bw - 4) / 2}" y="${y - 4}" text-anchor="middle" font-size="11" fill="currentColor">${v}${unit}</text>`; });
+    s += `<text x="${pl + i * gw + gw / 2}" y="${H - 10}" text-anchor="middle" font-size="12" fill="currentColor">${esc(l)}</text>`; });
+  return s + `<line x1="${pl}" y1="${H - pb}" x2="${W}" y2="${H - pb}" stroke="#6F7889"/></svg>`;
+}
+const COL = { inicial: '#6F7889', final: '#5B4BD5' };
+function graficos(ev, k, tit, unit, max, nombre) {
+  const tareas = [...new Set(ev.map(e => e.codigoTarea))].sort(), fases = F.fase ? [F.fase] : ['inicial', 'final'];
+  const series = fases.map(f => ({ c: COL[f], n: f, v: tareas.map(t => { const m = met(ev.filter(e => e.codigoTarea === t && e.fase === f)); return m ? m[k] : null; }) }));
+  const desc = `${tit}: ` + tareas.map((t, i) => t + ' ' + series.map(s => s.n + ' ' + (s.v[i] ?? 'sin datos') + unit).join(', ')).join('; ');
+  return `<div class="chart"><h3>${tit}</h3><div class="leg">${series.map(s => `<span><i style="background:${s.c}"></i>${s.n === 'inicial' ? 'Inicial' : 'Final'}</span>`).join('')}</div>${tareas.length ? bars(tareas, series, max, unit, desc) : '<p class="help">Sin datos.</p>'}</div>`;
+}
 
 async function dash() {
-  evals = await (await fetch('/api/evaluaciones')).json();
-  const n = evals.length, f = flash; flash = '';
-  const ok = n ? Math.round(100 * evals.filter(e => e.resultado === 'Éxito').length / n) + '%' : '—';
-  const sat = n ? (evals.reduce((a, e) => a + e.satisfaccion, 0) / n).toFixed(1) : '—';
-  const tabla = n ? `<table><thead><tr><th>ID</th><th>Prueba</th><th>Resultado</th><th>Fecha</th><th>Tiempo (s)</th><th>Satisf.</th></tr></thead><tbody>` +
-    [...evals].reverse().map(e => `<tr><td>${e.id}</td><td>${esc(e.nombre)}<br><span class="help">${esc(e.participante)}</span></td><td>${badge(e.resultado)}</td><td>${e.fecha}</td><td>${e.tiempo}</td><td>${e.satisfaccion}/5</td></tr>`).join('') + '</tbody></table>'
-    : '<div class="vacio">Aún no hay evaluaciones. Crea la primera.<br><br><a class="btn" href="#registrar">Registrar prueba</a></div>';
-  return `<h2>Dashboard de resultados</h2><p class="sub">Resumen de las evaluaciones registradas.</p><p class="ok" role="status">${f}</p>
-  <div class="cards"><div class="card"><span>Pruebas realizadas</span><b>${n}</b></div><div class="card"><span>Tasa de éxito</span><b>${ok}</b></div><div class="card"><span>Satisfacción promedio (1-5)</span><b>${sat}</b></div></div>
+  const ev = S.evaluaciones.filter(e => (!F.fase || e.fase === F.fase) && (!F.tarea || e.codigoTarea === F.tarea)), m = met(ev), f = flash; flash = '';
+  const tareas = [...new Set(S.evaluaciones.map(e => e.codigoTarea))].sort();
+  const sel = (id, l, ops) => `<div><label for="${id}">${l}</label><select id="${id}" data-f="${id}">${ops.map(([v, t]) => `<option value="${v}"${F[id.slice(2)] === v ? ' selected' : ''}>${t}</option>`).join('')}</select></div>`;
+  const tabla = ev.length ? `<div class="scroll"><table><thead><tr><th>ID</th><th>Prueba</th><th>Fase</th><th>Tarea</th><th>Resultado</th><th>Tiempo (s)</th><th>Errores</th><th>Satisf.</th></tr></thead><tbody>` +
+    [...ev].reverse().map(e => `<tr><td>${e.id}</td><td>${esc(e.nombre)}<br><span class="help">${esc(e.participante)} · ${esc(e.fecha)}</span>${e.notas ? `<br><span class="help">${esc(e.notas)}</span>` : ''}</td><td><span class="badge b-${e.fase === 'inicial' ? 'gr' : 'ia'}">${e.fase === 'inicial' ? 'Inicial' : 'Final'}</span>${e.origen === 'diagnostico' ? '<br><span class="help">Línea base</span>' : ''}</td><td>${esc(e.codigoTarea)}</td><td><span class="badge b-${RES[e.resultado][0]}">${RES[e.resultado][1]} ${e.resultado}</span></td><td>${e.tiempo}</td><td>${e.errores}</td><td>${e.satisfaccion}/5</td></tr>`).join('') + '</tbody></table></div>'
+    : '<div class="vacio">No hay evaluaciones con estos filtros.<br><br><a class="btn" href="#registrar">Registrar prueba</a></div>';
+  return `<h2>Dashboard de resultados</h2><p class="sub">Métricas de las pruebas registradas. Usa los filtros para comparar fases o tareas.</p><p class="ok" role="status">${f}</p>
+  <div class="filters">${sel('f-fase', 'Fase', [['', 'Todas'], ['inicial', 'Inicial (línea base)'], ['final', 'Final (revalidación)']])}${sel('f-tarea', 'Tarea', [['', 'Todas'], ...tareas.map(t => [t, t])])}</div>
+  <div class="cards"><div class="card"><span>Pruebas</span><b>${m ? m.n : 0}</b></div><div class="card"><span>Tasa de éxito</span><b>${m ? m.exito + '%' : '—'}</b></div><div class="card"><span>Tiempo prom. (s)</span><b>${m ? m.tiempo : '—'}</b></div><div class="card"><span>Errores prom.</span><b>${m ? m.errores : '—'}</b></div><div class="card"><span>Satisfacción (1-5)</span><b>${m ? m.sat : '—'}</b></div></div>
+  <div class="charts">${graficos(ev, 'exito', 'Éxito por tarea (%)', '%', 100)}${graficos(ev, 'tiempo', 'Tiempo promedio por tarea (s)', ' s', Math.max(60, ...ev.map(e => e.tiempo)))}</div>
   <h3>Evaluaciones registradas</h3>${tabla}`;
 }
 
 const inp = (id, label, type, ph, help, extra = '') => `<div class="fld"><label for="${id}">${label}</label><input id="${id}" name="${id}" type="${type}" placeholder="${ph}" ${extra} aria-describedby="${id}-h ${id}-e"><div class="help" id="${id}-h">${help}</div><div class="err" id="${id}-e"></div></div>`;
+const CAMPOS = ['nombre', 'participante', 'codigoTarea', 'tarea', 'tiempo', 'errores', 'resultado', 'satisfaccion'];
 function registrar() {
   return `<h2>Registrar evaluación</h2><p class="sub">Completa los campos obligatorios (*) para activar Guardar.</p>
   <form id="f" novalidate><div class="cols"><div><h3>Identificación</h3>
-  ${inp('nombre', 'Nombre de la prueba *', 'text', 'Ej. Prueba de registro de cuenta v2', 'Nombre descriptivo: módulo + versión.')}
-  ${inp('participante', 'Código del participante *', 'text', 'Ej. P-08 (diseñador, 29 años)', 'Código anónimo. No registres nombre ni datos personales.')}
+  ${inp('nombre', 'Nombre de la prueba *', 'text', 'Ej. Revalidación del asistente IA', 'Nombre descriptivo: módulo + versión.')}
+  ${inp('participante', 'Código del participante *', 'text', 'Ej. P-08', 'Código anónimo. No registres nombre ni datos personales.')}
+  <div class="fld"><label for="fase">Fase</label><select id="fase" name="fase"><option value="final">Final (revalidación)</option><option value="inicial">Inicial (línea base)</option></select></div>
+  ${inp('codigoTarea', 'Código de la tarea *', 'text', 'Ej. T1', 'T1 = generar backlog · T2 = editar historia · T3 = exportar.', 'list="tl"')}<datalist id="tl"><option value="T1"><option value="T2"><option value="T3"></datalist>
   <div class="fld"><label for="tarea">Tarea asignada *</label><textarea id="tarea" name="tarea" rows="3" aria-describedby="tarea-h tarea-e"></textarea><div class="help" id="tarea-h">Describe la tarea en tiempo pasado e incluye el objetivo.</div><div class="err" id="tarea-e"></div></div></div>
   <div><h3>Métricas de desempeño</h3>
   ${inp('tiempo', 'Tiempo (segundos) *', 'number', 'Ej. 245', 'Duración total (máx. 7200 = 2 h).', 'min="1" max="7200"')}
@@ -83,11 +113,11 @@ function registrar() {
   <div class="fld"><label for="notas">Notas de la sesión</label><textarea id="notas" name="notas" rows="3"></textarea><div class="help">Citas literales entre comillas. No incluyas datos identificables.</div></div>
   <div class="row"><button class="p" id="save" disabled>Guardar evaluación</button><a class="btn" href="#dashboard">Cancelar</a><span class="help" id="hint" role="status">Completa los campos marcados con * para activar el guardado.</span></div></form>`;
 }
-
 function revisar() {
   const v = id => $('#' + id).value.trim(), e = {}, s = Number(v('tiempo')), er = v('errores');
   if (!v('nombre')) e.nombre = 'El nombre de la prueba es obligatorio.';
   if (!v('participante')) e.participante = 'El código del participante es obligatorio.';
+  if (!/^T\d{1,2}$/i.test(v('codigoTarea'))) e.codigoTarea = 'Escribe el código de la tarea (ej. T1).';
   if (!v('tarea')) e.tarea = 'Describe la tarea asignada.';
   if (!v('tiempo') || !Number.isInteger(s) || s < 1 || s > 7200) e.tiempo = 'Escribe los segundos (de 1 a 7200).';
   if (er !== '' && (!Number.isInteger(Number(er)) || Number(er) < 0)) e.errores = 'Escribe un número entero (0 o más).';
@@ -95,41 +125,144 @@ function revisar() {
   if (!document.querySelector('input[name=satisfaccion]:checked')) e.satisfaccion = 'Elige una satisfacción de 1 a 5.';
   return e;
 }
-function enlazar() {
+function enlazarRegistro() {
   const f = $('#f'), tocado = {};
-  const mostrar = errs => ['nombre', 'participante', 'tarea', 'tiempo', 'errores', 'resultado', 'satisfaccion'].forEach(k => {
-    const m = errs[k] && tocado[k];
-    $('#' + k + '-e').textContent = m ? '✕ ' + errs[k] : '';
-    $('#' + k).toggleAttribute('aria-invalid', !!m);
-  });
+  const mostrar = errs => CAMPOS.forEach(k => { const m = errs[k] && tocado[k]; $('#' + k + '-e').textContent = m ? '✕ ' + errs[k] : ''; $('#' + k).toggleAttribute('aria-invalid', !!m); });
   f.addEventListener('input', () => { $('#save').disabled = Object.keys(revisar()).length > 0; mostrar(revisar()); });
   f.addEventListener('focusout', ev => { if (ev.target.name) { tocado[ev.target.name] = true; mostrar(revisar()); } });
   f.onsubmit = async ev => {
-    ev.preventDefault();
-    const errs = revisar();
+    ev.preventDefault(); const errs = revisar();
     if (Object.keys(errs).length) { Object.keys(errs).forEach(k => tocado[k] = true); mostrar(errs); return; }
-    $('#save').disabled = true; $('#hint').textContent = 'Guardando…';
-    const cuerpo = Object.fromEntries(new FormData(f)); cuerpo.tiempo = Number(cuerpo.tiempo); cuerpo.satisfaccion = Number(cuerpo.satisfaccion);
-    const r = await fetch('/api/evaluaciones', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) });
-    if (r.ok) { flash = 'Evaluación guardada correctamente.'; location.hash = '#dashboard'; return; }
-    const j = await r.json(); Object.keys(j.errores || {}).forEach(k => tocado[k] = true);
-    mostrar(j.errores || {}); $('#hint').textContent = 'Revisa los campos marcados.';
+    $('#save').disabled = true; $('#hint').innerHTML = '<span class="spin"></span>Guardando…';
+    const c = Object.fromEntries(new FormData(f)); c.tiempo = Number(c.tiempo); c.satisfaccion = Number(c.satisfaccion);
+    try { const r = await put('/api/evaluaciones', 'POST', c);
+      if (r.ok) { flash = 'Evaluación guardada correctamente.'; location.hash = '#dashboard'; return; }
+      const j = await r.json(); Object.keys(j.errores || {}).forEach(k => tocado[k] = true); mostrar(j.errores || {}); $('#hint').textContent = 'Revisa los campos marcados.';
+    } catch { $('#hint').textContent = 'No se pudo conectar con el servidor. Inténtalo de nuevo.'; }
+    $('#save').disabled = false;
   };
 }
 
-async function ruta() {
+function hallazgos() {
+  const f = flash; flash = '';
+  const leyenda = SEV.map((t, i) => `<span class="badge b-${SEVC[i]}">${SEVI[i]} ${t}</span>`).join(' ');
+  const filas = S.hallazgos.map(h => `<tr><td><b>${h.id}</b><br>${h.tarea ? `<span class="help">${esc(h.tarea)}</span>` : ''}</td><td>${esc(h.titulo)}<br><span class="help">${heurTxt(h.heuristica)}${h.recomendacion ? ' · Recom.: ' + esc(h.recomendacion) : ''}</span></td><td>${sevBadge(h.severidad)}</td>
+    <td><label class="help" for="m-${h.id}">Mejora implementada</label><input id="m-${h.id}" data-h="${h.id}" data-k="mejora" value="${esc(h.mejora)}" placeholder="Ej. Botón con contraste 7:1"></td>
+    <td><label class="help" for="v-${h.id}">Validación</label><input id="v-${h.id}" data-h="${h.id}" data-k="validacion" value="${esc(h.validacion)}" placeholder="Ej. T1 pasó de 67 % a 100 %"></td>
+    <td><label class="help" for="s-${h.id}">Estado</label><select id="s-${h.id}" data-h="${h.id}" data-k="estado">${['Pendiente', 'En progreso', 'Implementado', 'Validado'].map(x => `<option${h.estado === x ? ' selected' : ''}>${x}</option>`).join('')}</select></td></tr>`).join('');
+  const val = S.hallazgos.filter(h => h.estado === 'Validado').length;
+  return `<h2>Hallazgos y matriz de trazabilidad</h2><p class="sub">Cada hallazgo se vincula con la mejora implementada y su validación. ${val} de ${S.hallazgos.length} validados.</p><p class="ok" role="status" id="estado">${f}</p>
+  <p class="help" id="escala"><b>Escala de severidad (Nielsen):</b> ${leyenda}</p>
+  <div class="scroll"><table><caption class="help" style="text-align:left;padding:6px 0">Matriz hallazgo → mejora → validación (los cambios se guardan al salir del campo)</caption><thead><tr><th>ID</th><th>Hallazgo</th><th>Severidad</th><th>Mejora</th><th>Validación</th><th>Estado</th></tr></thead><tbody>${filas}</tbody></table></div>
+  <div class="row"><button class="s" data-act="exp-tz">Descargar matriz (.md)</button></div>
+  <details><summary>Agregar hallazgo</summary><form id="fh" novalidate>
+  <div class="fld"><label for="h-titulo">Descripción del hallazgo *</label><textarea id="h-titulo" rows="2"></textarea></div>
+  <div class="cols"><div class="fld"><label for="h-heur">Heurística *</label><select id="h-heur">${Object.entries(S.heuristicas).map(([k, v]) => `<option value="${k}">${k} · ${v}</option>`).join('')}</select></div>
+  <div class="fld"><label for="h-sev">Severidad (0-4) *</label><select id="h-sev">${SEV.map((t, i) => `<option value="${i}"${i === 2 ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
+  <div class="fld"><label for="h-tarea">Tarea relacionada</label><input id="h-tarea" placeholder="Ej. T1"></div><div class="fld"><label for="h-pant">Pantalla</label><input id="h-pant" placeholder="Ej. Asistente IA"></div></div>
+  <div class="fld"><label for="h-rec">Recomendación</label><input id="h-rec"></div><div class="row"><button class="p" data-act="add-h" type="button">Agregar hallazgo</button><span class="err" id="h-err" role="alert"></span></div></form></details>`;
+}
+
+const mdBacklog = () => `# Sprint Backlog - Usability Test Dashboard 2.0\n\nBorrador generado con IA (${IA?.fuente === 'gemini' ? 'Google Gemini' : 'análisis por reglas'}) y revisado por el equipo. Fecha: ${new Date().toISOString().slice(0, 10)}\n\n` +
+  S.backlog.map(h => `## ${h.id} - ${h.titulo}\n\n**Prioridad:** ${h.prioridad} · **Story Points:** ${h.sp} · **Hallazgo:** ${h.hallazgo || '-'} · **Estado:** ${h.estado}${h.responsable ? ' · **Responsable:** ' + h.responsable : ''}\n\n${h.historia}\n\n**Tareas técnicas:**\n${h.tareas.map(t => '- ' + t).join('\n')}\n\n**Criterios de aceptación:**\n${h.criterios.map(c => '- [ ] ' + c).join('\n')}\n`).join('\n');
+const mdTraza = () => `# Matriz de trazabilidad\n\n| Hallazgo | Severidad | Mejora implementada | Validación | Estado |\n|---|---|---|---|---|\n` + S.hallazgos.map(h => `| ${h.id} ${h.titulo.replace(/\|/g, '/')} | ${h.severidad} | ${h.mejora || '-'} | ${h.validacion || '-'} | ${h.estado} |`).join('\n') + '\n';
+function bajar(nombre, tipo, data) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: tipo })); a.download = nombre; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
+
+function tarjetaHU(h, i) {
+  return `<article class="hu ${h.prioridad}" aria-label="${esc(h.id + ' ' + h.titulo)}"><div class="row" style="margin:0 0 8px"><b>${h.id}</b>${prioBadge(h.prioridad)}<span class="badge b-gr">${h.sp} SP</span>${h.hallazgo ? `<span class="badge b-gr">Hallazgo ${esc(h.hallazgo)}</span>` : ''}<span class="help">Campos editables: se guardan al salir de cada uno.</span></div>
+  <div class="g"><div><label for="t-${i}">Título</label><input id="t-${i}" data-i="${i}" data-k="titulo" value="${esc(h.titulo)}"></div>
+  <div><label for="p-${i}">Prioridad</label><select id="p-${i}" data-i="${i}" data-k="prioridad">${['Alta', 'Media', 'Baja'].map(x => `<option${h.prioridad === x ? ' selected' : ''}>${x}</option>`).join('')}</select></div>
+  <div><label for="sp-${i}">Story Points</label><input id="sp-${i}" type="number" min="1" max="21" data-i="${i}" data-k="sp" value="${h.sp}"></div></div>
+  <div class="fld"><label for="h-${i}">Historia de usuario</label><textarea id="h-${i}" rows="2" data-i="${i}" data-k="historia">${esc(h.historia)}</textarea></div>
+  <div class="cols"><div class="fld"><label for="ta-${i}">Tareas técnicas (una por línea)</label><textarea id="ta-${i}" rows="4" data-i="${i}" data-k="tareas">${esc(h.tareas.join('\n'))}</textarea></div>
+  <div class="fld"><label for="c-${i}">Criterios de aceptación (uno por línea)</label><textarea id="c-${i}" rows="4" data-i="${i}" data-k="criterios">${esc(h.criterios.join('\n'))}</textarea></div></div>
+  <div class="row"><button class="s mini" data-act="add-c" data-i="${i}">+ Agregar criterio</button><button class="s mini d" data-act="del-hu" data-i="${i}" aria-label="Descartar ${esc(h.id)}">Descartar historia</button></div></article>`;
+}
+function ia() {
+  const cls = IA ? `<p><b>Resumen:</b> ${esc(IA.resumen)}</p><p class="help">Por severidad: ${Object.entries(IA.clasificacion.severidad).map(([k, v]) => `${SEV[k]}: ${v}`).join(' · ') || '—'}<br>Por heurística: ${Object.entries(IA.clasificacion.heuristica).map(([k, v]) => `${esc(k)}: ${v}`).join(' · ') || '—'}</p>` : '';
+  return `<h2>Asistente IA</h2><p class="sub">Convierte los datos reales de evaluación y tus observaciones en un borrador editable de Sprint Backlog. La IA propone; el equipo decide.</p>
+  <div class="ev"><label for="obs">Observaciones nuevas (opcional)</label><textarea id="obs" rows="4" aria-describedby="obs-h"></textarea>
+  <div class="help" id="obs-h"><b>Escribe una observación por línea.</b> Ejemplo:<br>El filtro no se encuentra<br>La página tarda mucho en cargar<br>No entendí qué hace el botón de estado</div></div>
+  <div class="row"><button class="p" data-act="gen" id="gen">Generar Sprint Backlog con IA</button><span id="estado" class="help" role="status"></span></div>
+  ${IA ? `<div class="card" style="margin-top:14px"><span class="badge b-ia">${IA.fuente === 'gemini' ? '✦ Generado con Google Gemini' : '⚙ Generado con reglas (sin IA externa)'}</span>${IA.aviso ? `<p class="help">${esc(IA.aviso)}</p>` : ''}${cls}</div>` : ''}
+  ${S.backlog.length ? `<div class="row"><button class="s" data-act="exp-md">Descargar Markdown (.md) para GitHub</button><button class="s" data-act="exp-pdf">Descargar PDF</button></div>` : ''}
+  ${S.backlog.length ? S.backlog.map(tarjetaHU).join('') : '<div class="vacio" style="margin-top:16px">Aún no hay historias. Pulsa «Generar Sprint Backlog con IA».</div>'}`;
+}
+function backlog() {
+  const o = { Alta: 0, Media: 1, Baja: 2 }, l = [...S.backlog].sort((a, b) => o[a.prioridad] - o[b.prioridad] || b.sp - a.sp), tot = l.reduce((a, h) => a + h.sp, 0);
+  return `<h2>Product Backlog</h2><p class="sub">Historias priorizadas por prioridad y Story Points. Total: ${l.length} historias · ${tot} SP.</p>` + (l.length ? `<div class="scroll"><table><thead><tr><th>ID</th><th>Historia</th><th>Prioridad</th><th>SP</th><th>Hallazgo</th><th>Estado</th></tr></thead><tbody>${l.map(h => `<tr><td>${h.id}</td><td><b>${esc(h.titulo)}</b><br><span class="help">${esc(h.historia)}</span></td><td>${prioBadge(h.prioridad)}</td><td>${h.sp}</td><td>${esc(h.hallazgo)}</td><td>${h.estado}</td></tr>`).join('')}</tbody></table></div>` : '<div class="vacio">El backlog está vacío.<br><br><a class="btn" href="#ia">Generar con el Asistente IA</a></div>');
+}
+function tablero() {
+  const cols = ['Por hacer', 'En curso', 'Hecho'], eq = ['', 'Martín Palacios', 'David Pérez', 'Sheyla Pacha'];
+  if (!S.backlog.length) return `<h2>Tablero SCRUM</h2><div class="vacio">No hay historias.<br><br><a class="btn" href="#ia">Generar con el Asistente IA</a></div>`;
+  return `<h2>Tablero SCRUM</h2><p class="sub">Mueve cada historia entre columnas y asigna un responsable.</p><p class="ok" role="status" id="estado"></p><div class="kan">${cols.map((c, ci) => { const l = S.backlog.map((h, i) => [h, i]).filter(([h]) => h.estado === c);
+    return `<section aria-label="${c}"><h3>${c} (${l.length} · ${l.reduce((a, [h]) => a + h.sp, 0)} SP)</h3>${l.map(([h, i]) => `<div class="k"><b>${h.id}</b> ${prioBadge(h.prioridad)} <span class="badge b-gr">${h.sp} SP</span><p style="margin:6px 0">${esc(h.titulo)}</p>
+    <label class="help" for="r-${i}">Responsable</label><select id="r-${i}" data-i="${i}" data-k="responsable">${eq.map(x => `<option value="${x}"${h.responsable === x ? ' selected' : ''}>${x || 'Sin asignar'}</option>`).join('')}</select>
+    <div class="row" style="margin-top:8px">${ci > 0 ? `<button class="s mini" data-act="mv" data-i="${i}" data-to="${cols[ci - 1]}" aria-label="Mover ${h.id} a ${cols[ci - 1]}">← ${cols[ci - 1]}</button>` : ''}${ci < 2 ? `<button class="s mini" data-act="mv" data-i="${i}" data-to="${cols[ci + 1]}" aria-label="Mover ${h.id} a ${cols[ci + 1]}">${cols[ci + 1]} →</button>` : ''}</div></div>`).join('') || '<p class="help">Vacía</p>'}</section>`; }).join('')}</div>`;
+}
+function sus() {
+  const a = susProm('inicial'), b = susProm('final'), mi = met(S.evaluaciones.filter(e => e.fase === 'inicial')), mf = met(S.evaluaciones.filter(e => e.fase === 'final')), f = flash; flash = '';
+  const fila = (n, x, y, menor, u = '') => { const d = x != null && y != null ? +(y - x).toFixed(1) : null, bien = d == null ? '' : d === 0 ? 'Sin cambio' : ((d < 0) === menor ? '✓ Mejora' : '✕ Empeora');
+    return `<tr><td>${n}</td><td>${x ?? '—'}${x != null ? u : ''}</td><td>${y ?? '—'}${y != null ? u : ''}</td><td>${d == null ? 'Faltan datos' : (d > 0 ? '+' : '') + d + u + ' · ' + bien}</td></tr>`; };
+  return `<h2>SUS y comparación inicial vs. final</h2><p class="sub">Aplica el cuestionario SUS a cada participante, antes (inicial) y después (final) de las mejoras. Un puntaje de 68 o más supera el promedio.</p><p class="ok" role="status">${f}</p>
+  <h3>Comparación de resultados</h3><div class="scroll"><table><caption class="help" style="text-align:left;padding:6px 0">Registros: inicial ${mi ? mi.n : 0} · final ${mf ? mf.n : 0}</caption><thead><tr><th>Métrica</th><th>Inicial</th><th>Final</th><th>Cambio</th></tr></thead><tbody>
+  ${fila('Tasa de éxito', mi?.exito, mf?.exito, false, ' %')}${fila('Tiempo promedio', mi?.tiempo, mf?.tiempo, true, ' s')}${fila('Errores promedio', mi?.errores, mf?.errores, true)}${fila('Satisfacción (1-5)', mi?.sat, mf?.sat, false)}${fila('SUS promedio (0-100)', a, b, false)}</tbody></table></div>
+  <form id="fs" novalidate class="ev"><h3>Registrar cuestionario SUS</h3>
+  <div class="cols"><div class="fld"><label for="s-fase">Fase</label><select id="s-fase"><option value="final">Final</option><option value="inicial">Inicial</option></select></div><div class="fld"><label for="s-par">Código del participante *</label><input id="s-par" placeholder="Ej. P-01"></div></div>
+  ${SUSQ.map((q, i) => `<fieldset class="q"><legend>${i + 1}. ${q}</legend><div class="rates">${[1, 2, 3, 4, 5].map(v => `<label><input type="radio" name="q${i}" value="${v}"><span>${v}</span></label>`).join('')}</div><div class="help">1 = totalmente en desacuerdo · 5 = totalmente de acuerdo</div></fieldset>`).join('')}
+  <div class="row"><button class="p" type="button" data-act="add-sus">Guardar SUS</button><span class="err" id="s-err" role="alert"></span></div></form>
+  <h3>Cuestionarios registrados</h3>${S.sus.length ? `<table><thead><tr><th>ID</th><th>Fase</th><th>Participante</th><th>Puntaje SUS</th></tr></thead><tbody>${S.sus.map(s => `<tr><td>${s.id}</td><td>${s.fase}</td><td>${esc(s.participante)}</td><td>${s.puntaje}</td></tr>`).join('')}</tbody></table>` : '<div class="vacio">Aún no hay cuestionarios SUS.</div>'}`;
+}
+
+async function ruta(refocus) {
   const k = (location.hash || '#dashboard').slice(1), cur = MODS.some(m => m[0] === k) ? k : 'dashboard', t = MODS.find(m => m[0] === cur)[1];
   $('#nav').innerHTML = MODS.map(([id, n]) => `<a href="#${id}"${id === cur ? ' aria-current="page"' : ''}>${n}</a>`).join('');
-  let cuerpo;
-  if (cur === 'dashboard') cuerpo = await dash();
-  else if (cur === 'registrar') cuerpo = registrar();
-  else cuerpo = `<h2>${t}</h2><p class="sub">${PRONTO[cur][1]}</p><div class="pronto"><strong>Próximamente</strong><p>Este módulo se construye en el ${PRONTO[cur][0]} según el plan del proyecto.</p></div>`;
-  $('#main').innerHTML = `<p class="crumb">${cur === 'dashboard' ? 'Dashboard' : 'Dashboard › ' + t}</p>` + cuerpo;
+  if (typeof refocus !== 'string') $('#main').innerHTML = '<p role="status"><span class="spin"></span>Cargando…</p>';
+  try { await cargar(); }
+  catch { $('#main').innerHTML = '<div class="vacio" role="alert"><b>No se pudieron cargar los datos.</b><br>Revisa que el servidor esté en ejecución.<br><br><button class="p" data-act="retry">Reintentar</button></div>'; return; }
+  const v = { dashboard: dash, registrar, hallazgos, ia, backlog, tablero, sus }[cur];
+  $('#main').innerHTML = `<p class="crumb">${cur === 'dashboard' ? 'Dashboard' : 'Dashboard › ' + t}</p>` + await v();
   document.title = t + ' · Usability Test Dashboard 2.0';
-  if (cur === 'registrar') enlazar();
-  $('#main').focus();
+  if (cur === 'registrar') enlazarRegistro();
+  if (typeof refocus === 'string' && $('#' + refocus)) $('#' + refocus).focus(); else $('#main').focus();
 }
-window.addEventListener('hashchange', ruta); ruta();
+const guardarBL = async () => { try { await put('/api/backlog', 'PUT', S.backlog); estado('✓ Cambios guardados'); } catch { estado('✕ No se pudo guardar'); } };
+const lineas = v => v.split('\n').map(s => s.trim()).filter(Boolean);
+
+document.addEventListener('change', async ev => {
+  const t = ev.target;
+  if (t.dataset.f) { F[t.dataset.f.slice(2)] = t.value; return ruta(t.id); }
+  if (t.dataset.h) { try { await put('/api/hallazgos/' + t.dataset.h, 'PATCH', { [t.dataset.k]: t.value }); estado('✓ Trazabilidad guardada'); } catch { estado('✕ No se pudo guardar'); } return; }
+  if (t.dataset.i != null) { const h = S.backlog[+t.dataset.i], k = t.dataset.k;
+    h[k] = k === 'tareas' || k === 'criterios' ? lineas(t.value) : k === 'sp' ? Math.max(1, +t.value || 1) : t.value; await guardarBL(); if (k === 'estado' || k === 'responsable') ruta(t.id); }
+});
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act, i = +b.dataset.i;
+  if (a === 'retry') return ruta();
+  if (a === 'gen') {
+    if (S.backlog.some(h => h.estado !== 'Por hacer') && !confirm('Ya hay historias en curso o hechas. Generar de nuevo reemplaza el backlog. ¿Continuar?')) return;
+    b.disabled = true; estado(''); $('#estado').innerHTML = '<span class="spin"></span>Analizando datos y generando historias…';
+    try { const r = await put('/api/ia/analizar', 'POST', { observaciones: $('#obs').value }); IA = await r.json(); await ruta(); estado(`✓ ${IA.backlog.length} historias generadas`); }
+    catch { b.disabled = false; $('#estado').textContent = '✕ No se pudo generar. Revisa la conexión e inténtalo de nuevo.'; }
+  }
+  if (a === 'add-c') { S.backlog[i].criterios.push('Nuevo criterio: descríbelo aquí.'); await guardarBL(); ruta(); }
+  if (a === 'del-hu' && confirm('¿Descartar ' + S.backlog[i].id + '? Esta acción no se puede deshacer.')) { S.backlog.splice(i, 1); await guardarBL(); ruta(); }
+  if (a === 'mv') { S.backlog[i].estado = b.dataset.to; await guardarBL(); ruta(); }
+  if (a === 'exp-md') bajar('sprint-backlog.md', 'text/markdown', mdBacklog());
+  if (a === 'exp-tz') bajar('matriz-trazabilidad.md', 'text/markdown', mdTraza());
+  if (a === 'exp-pdf') { estado('Generando PDF…'); try { const r = await put('/api/pdf', 'POST', { md: mdBacklog() }); bajar('sprint-backlog.pdf', 'application/pdf', await r.blob()); estado('✓ PDF descargado'); } catch { estado('✕ No se pudo generar el PDF'); } }
+  if (a === 'add-h') {
+    const c = { titulo: $('#h-titulo').value, heuristica: $('#h-heur').value, severidad: +$('#h-sev').value, tarea: $('#h-tarea').value, pantalla: $('#h-pant').value, recomendacion: $('#h-rec').value };
+    const r = await put('/api/hallazgos', 'POST', c); if (r.ok) { flash = 'Hallazgo agregado.'; ruta(); } else $('#h-err').textContent = '✕ ' + Object.values((await r.json()).errores).join(' ');
+  }
+  if (a === 'add-sus') {
+    const rs = [...Array(10).keys()].map(q => document.querySelector(`input[name=q${q}]:checked`)?.value).map(Number);
+    if (!$('#s-par').value.trim() || rs.some(v => !v)) return $('#s-err').textContent = '✕ Escribe el código del participante y responde las 10 preguntas.';
+    const r = await put('/api/sus', 'POST', { fase: $('#s-fase').value, participante: $('#s-par').value, respuestas: rs });
+    if (r.ok) { flash = 'SUS guardado.'; ruta(); } else $('#s-err').textContent = '✕ ' + (await r.json()).error;
+  }
+});
+window.addEventListener('hashchange', () => ruta()); ruta();
 </script>
 </body>
 </html>
