@@ -16,35 +16,55 @@ Docente: Ing. Jose Caiza, Mg.
 
 ## Stack
 
-TypeScript en ambas capas · **Backend:** NestJS · **Frontend:** React · **Base de datos:** PostgreSQL · **Entorno:** Docker Compose · **IA:** Google Gemini (con respaldo por reglas).
+Node.js 20 sin dependencias externas · **Frontend:** HTML/CSS/JS (SPA responsive y accesible) · **Persistencia:** archivo JSON en `data/db.json` · **Entorno:** Docker Compose · **IA:** Google Gemini con respaldo por reglas.
 
-## Levantar el entorno
+## Ejecutar
 
-Requisitos: Git y Docker.
+Opción 1, local (requiere Node 20+):
 
 ```bash
 git clone <url-del-repo>
 cd <carpeta>
-git checkout proyecto/develop
-cp .env.example .env
-docker compose up -d
+git checkout proyecto/main
+node server.js          # abre http://localhost:3000
 ```
 
-Por ahora levanta la base de datos. El backend y el frontend se suman al `docker-compose.yml` con el esqueleto de la app (Sprint 2).
+Opción 2, Docker:
+
+```bash
+cp .env.example .env     # opcional: agrega GEMINI_API_KEY
+docker compose up --build
+```
+
+Sin `GEMINI_API_KEY` la IA usa un análisis por reglas (clasificación y priorización por severidad y desempeño de la tarea). Con la clave, Gemini redacta el resumen y las historias.
+
+## Módulos
+
+| Módulo | Qué hace |
+|---|---|
+| Dashboard | Métricas, gráficos de éxito y tiempo por tarea, filtros por fase y tarea, estados vacío y de error |
+| Registrar prueba | Formulario validado: tarea, participante, tiempo, errores, resultado y satisfacción |
+| Hallazgos y trazabilidad | Matriz hallazgo → mejora → validación con escala de severidad explicada |
+| Asistente IA | Genera el Sprint Backlog (historias, tareas técnicas, criterios), editable y exportable a .md y PDF |
+| Product Backlog | Historias priorizadas con Story Points |
+| Tablero SCRUM | Por hacer / En curso / Hecho con responsable |
+| SUS y comparación | Cuestionario SUS y comparación inicial vs. final |
+
+Los registros marcados «Línea base» son el diagnóstico real del Sprint 1; los de la revalidación se registran con fase «Final».
 
 ## Estructura
 
 ```
-backend/            API NestJS
-frontend/           App React
+server.js           API HTTP y generación de PDF (sin dependencias)
+seed.js             línea base del diagnóstico (Sprint 1)
+public/index.html   interfaz
+data/               db.json (se crea solo, no se versiona)
 docs/
-  analisis/         usuarios, tareas críticas, escenarios
-  diseno/           wireframes, user flow, guía de estilo
-  evaluacion/       matriz de usability test y heurísticas
+  arquitectura.md   componentes, flujo de datos e IA
+  evaluacion/       guion de revalidación
   sprints/          objetivo y tareas de cada sprint
   planificacion/    Excel de planificación de sprints
 .github/            plantilla de PR y automatizaciones
-docker-compose.yml
 ```
 
 ## Ramas y flujo de trabajo
