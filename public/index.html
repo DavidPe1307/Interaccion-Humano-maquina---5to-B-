@@ -557,7 +557,9 @@ document.addEventListener('click', async ev => {
     try { const r = await put('/api/ia/analizar', 'POST', { observaciones: $('#obs').value }); IA = await r.json(); await ruta(); estado(`✓ ${IA.backlog.length} historias generadas`); }
     catch { b.disabled = false; $('#estado').textContent = '✕ No se pudo generar. Revisa la conexión e inténtalo de nuevo.'; }
   }
-  if (a === 'add-c') { S.backlog[i].criterios.push('Nuevo criterio: descríbelo aquí.'); OPENS.add(i); await guardarBL(); ruta(); }
+  if (a === 'add-c') { /* F-03: línea vacía con el cursor listo; si se deja vacía no se guarda nada. */
+    const ta = $('#c-' + i); if (!ta) return; if (ta.value && !ta.value.endsWith('\n')) ta.value += '\n';
+    ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); const g = $('#g-' + i); if (g) g.textContent = 'Escribe el nuevo criterio en la última línea. Si la dejas vacía, no se agrega.'; }
   if (a === 'del-hu') { const [h] = S.backlog.splice(i, 1); UNDO = { h, i }; OPENS.clear(); await guardarBL(); await ruta(); toast(`${h.id} descartada.`, true); }
   if (a === 'undo' && UNDO) { S.backlog.splice(UNDO.i, 0, UNDO.h); UNDO = null; await guardarBL(); await ruta(); toast('✓ Historia restaurada.'); }
   if (a === 'mv') { S.backlog[i].estado = b.dataset.to; await guardarBL(); ruta(); }
