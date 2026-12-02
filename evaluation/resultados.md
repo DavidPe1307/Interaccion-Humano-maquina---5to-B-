@@ -83,4 +83,22 @@ Comentarios finales: “Está fácil de usar. Al principio no vi dónde estaban 
 ### Corrección y verificación (02/12/2026)
 Las cuatro correcciones se implementaron en `public/index.html` (un commit por hallazgo) y se verificaron con una prueba automatizada del flujo en el navegador: criterios visibles sin abrir nada, estado «Guardando… → ✓ Guardado» mientras se escribe, el título editado queda guardado en el servidor, «＋ Agregar criterio» pone el cursor en una línea vacía y no guarda texto de relleno, y la ayuda de exportación es visible. Las 27 pruebas automáticas siguen aprobadas. Captura: `evidence/capturas/12_correcciones_F01_F04.png`.
 
-**Pendiente:** repetir T2 con nuevos participantes para validar las correcciones con usuarios.
+## 4. Revalidación de T2 con las correcciones (02/12/2026)
+
+Versión desplegada en Render (https://interaccion-humano-maquina-5to-b.onrender.com/#ia), Google Chrome 131, laptop Windows 11. Misma consigna de T2: «Cambia el título de la primera historia de la lista y uno de sus criterios de aceptación». Participantes nuevos que no conocían el sistema.
+
+| Código | Perfil | Tiempo (s) | Resultado | Errores | Satisfacción | ¿Vio los criterios sin buscarlos? | ¿Notó «Guardando… / ✓ Guardado»? | Cita |
+|---|---|---|---|---|---|---|---|---|
+| P-09 | Estudiante 5.º Software, paralelo A | 31 | Éxito | 0 | 5 | Sí | Sí | “Cambio el título... y el criterio está aquí abajo. Ya, dice guardado.” |
+| P-10 | Estudiante 3.º Tecnologías de la Información | 44 | Éxito | 1 | 4 | Sí | Sí | “Ah no, no era agregar... bueno, si lo dejo vacío no pasa nada. Listo, se guardó.” |
+
+Error de P-10: pulsó «＋ Agregar criterio» en vez de editar uno existente; leyó el aviso, dejó la línea vacía y editó el primer criterio. No quedó texto de relleno (F-03 funciona), pero la etiqueta del botón todavía puede confundirse con editar.
+
+| T2 | Antes de corregir (P-04 a P-08) | Después de corregir (P-09, P-10) |
+|---|---|---|
+| Éxito | 80 % | 100 % |
+| Tiempo promedio | 60,6 s | 37,5 s |
+| Errores por intento | 0,8 | 0,5 |
+| Satisfacción | 4,0 | 4,5 |
+
+Con n = 2 el resultado es indicativo, pero no se repitió el fracaso anterior y ambos participantes encontraron los criterios y el estado de guardado sin ayuda.
