@@ -38,8 +38,9 @@ Detalle en `docs/diseno/Verificacion_Vista_Funcional_vs_Guia_de_Estilo.xlsx`.
 | F-02 | 2 | «Cambios guardados» solo al salir del campo | Validado: guardado mientras se escribe; P-09 y P-10 notaron «✓ Guardado» |
 | F-03 | 2 | «＋ Agregar criterio» crea un criterio de relleno si se pulsa por error | Validado con observación: P-10 aún confundió agregar con editar, pero no quedó relleno |
 | F-04 | 1 | «Markdown (.md)» no se entiende para usuarios no técnicos | Corregido: ayuda bajo los botones (verificado con E2E-08) |
+| F-05 | 1 | El nombre accesible de «Descartar historia» era «Descartar HU-01» y no contenía el texto visible (WCAG 2.5.3, detectado con axe-core el 02/12/2026) | Corregido: `aria-label="Descartar historia HU-n"`; axe-core sin violaciones en las 8 pantallas (`evidence/pruebas/resultado-axe.txt`) |
 
 Detalle en `evaluation/resultados.md`.
 
 ## Resumen
-Validados 6 (P-01, P-02, P-04, P-05 con observación, P-07, P-08) · Parcial 1 (P-06) · Implementados sin medición directa 2 (P-03, P-09) · Nuevos 4 (F-01 a F-04): corregidos, verificados con pruebas automatizadas y validados repitiendo T2 con P-09 y P-10 (2/2 con éxito).
+Validados 6 (P-01, P-02, P-04, P-05 con observación, P-07, P-08) · Parcial 1 (P-06) · Implementados sin medición directa 2 (P-03, P-09) · Nuevos 5: F-01 a F-04 corregidos, verificados con pruebas automatizadas y validados repitiendo T2 con P-09 y P-10 (2/2 con éxito); F-05 corregido y verificado con axe-core.

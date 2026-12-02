@@ -1,0 +1,26 @@
+Revisión automática de accesibilidad con axe-core 4.14.1 — 02/12/2026
+Reglas: wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa · Chromium · 1366×860
+
+Ejecución inicial (antes de F-05):
+  Asistente IA (claro y oscuro): label-content-name-mismatch (WCAG 2.5.3, nivel A) en 9 botones «Descartar historia» (aria-label="Descartar HU-n")
+  Resto de pantallas: 0 violaciones
+
+Ejecución tras la corrección F-05:
+  Dashboard                  claro   reglas aprobadas: 27  violaciones: 0
+  Registrar prueba           claro   reglas aprobadas: 26  violaciones: 0
+  SUS y comparación          claro   reglas aprobadas: 28  violaciones: 0
+  Hallazgos y trazabilidad   claro   reglas aprobadas: 29  violaciones: 0
+  Asistente IA               claro   reglas aprobadas: 26  violaciones: 0
+  Interfaz mejorada          claro   reglas aprobadas: 25  violaciones: 0
+  Product Backlog            claro   reglas aprobadas: 24  violaciones: 0
+  Tablero SCRUM              claro   reglas aprobadas: 25  violaciones: 0
+  Dashboard                  oscuro  reglas aprobadas: 27  violaciones: 0
+  Registrar prueba           oscuro  reglas aprobadas: 26  violaciones: 0
+  SUS y comparación          oscuro  reglas aprobadas: 28  violaciones: 0
+  Hallazgos y trazabilidad   oscuro  reglas aprobadas: 29  violaciones: 0
+  Asistente IA               oscuro  reglas aprobadas: 26  violaciones: 0
+  Interfaz mejorada          oscuro  reglas aprobadas: 25  violaciones: 0
+  Product Backlog            oscuro  reglas aprobadas: 24  violaciones: 0
+  Tablero SCRUM              oscuro  reglas aprobadas: 25  violaciones: 0
+
+Total de violaciones: 0
