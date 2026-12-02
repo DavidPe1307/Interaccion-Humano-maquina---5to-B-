@@ -453,7 +453,7 @@ function ia() {
   <div class="help" id="obs-h"><b>Escribe una observación por línea.</b> Ejemplo:<br>El filtro no se encuentra<br>La página tarda mucho en cargar<br>No entendí qué hace el botón de estado</div></div>
   <div class="row"><button class="p" data-act="gen" id="gen">✦ Generar Sprint Backlog con IA</button><span id="estado" class="help" role="status"></span></div>
   ${IA ? `<div class="card" style="margin-top:16px"><span class="badge b-ia">${IA.fuente === 'gemini' ? '✦ Generado con Google Gemini' : '⚙ Generado con reglas (sin IA externa)'}</span>${IA.aviso ? `<p class="help">${esc(IA.aviso)}</p>` : ''}${cls}</div>` : ''}
-  ${S.backlog.length ? `<div class="row"><button class="s" data-act="exp-md">⤓ Markdown (.md) para GitHub</button><button class="s" data-act="exp-pdf">⤓ PDF</button></div>` : ''}
+  ${S.backlog.length ? `<div class="row"><button class="s" data-act="exp-md">⤓ Markdown (.md) para GitHub</button><button class="s" data-act="exp-pdf">⤓ PDF</button></div><p class="help">Markdown (.md): archivo de texto con formato para pegar en GitHub Issues. PDF: para leer, imprimir o adjuntar.</p>` : ''}
   ${S.backlog.length ? S.backlog.map(tarjetaHU).join('') : '<div class="vacio" style="margin-top:16px">Aún no hay historias. Pulsa «Generar Sprint Backlog con IA».</div>'}`;
 }
 function backlog() {
