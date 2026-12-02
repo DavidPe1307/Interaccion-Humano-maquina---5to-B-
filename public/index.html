@@ -444,7 +444,7 @@ function tarjetaHU(h, i) {
   <div class="row"><button class="s mini" data-act="add-c" data-i="${i}">＋ Agregar criterio</button></div>
   <details data-hu="${i}"${OPENS.has(i) ? ' open' : ''}><summary>Tareas técnicas (${h.tareas.length})</summary>
   <div class="fld"><label for="ta-${i}">Tareas técnicas (una por línea)</label><textarea id="ta-${i}" rows="4" data-i="${i}" data-k="tareas">${esc(h.tareas.join('\n'))}</textarea></div></details>
-  <div class="row"><span class="help">Los cambios se guardan al salir de cada campo.</span><button class="s mini d" data-act="del-hu" data-i="${i}" aria-label="Descartar ${esc(h.id)}">Descartar historia</button></div></article>`;
+  <div class="row"><span class="help" id="g-${i}" role="status">Se guarda automáticamente mientras escribes.</span><button class="s mini d" data-act="del-hu" data-i="${i}" aria-label="Descartar ${esc(h.id)}">Descartar historia</button></div></article>`;
 }
 function ia() {
   const cls = IA ? `<p><b>Resumen:</b> ${esc(IA.resumen)}</p><p class="help">Por severidad: ${Object.entries(IA.clasificacion.severidad).map(([k, v]) => `${SEV[k]}: ${v}`).join(' · ') || '—'}<br>Por heurística: ${Object.entries(IA.clasificacion.heuristica).map(([k, v]) => `${esc(k)}: ${v}`).join(' · ') || '—'}</p>` : '';
@@ -509,6 +509,15 @@ async function ruta(refocus) {
 }
 const guardarBL = async () => { try { await put('/api/backlog', 'PUT', S.backlog); estado('✓ Cambios guardados'); } catch { estado('✕ No se pudo guardar'); } };
 const lineas = v => v.split('\n').map(s => s.trim()).filter(Boolean);
+/* F-02: guardado automático mientras se escribe, con estado visible en la misma tarjeta. */
+let TMR = null;
+document.addEventListener('input', ev => {
+  const t = ev.target; if (t.dataset.i == null || !t.dataset.k) return; const i = +t.dataset.i, g = $('#g-' + i); if (!g) return;
+  g.textContent = 'Guardando…'; clearTimeout(TMR);
+  TMR = setTimeout(async () => { const h = S.backlog[i], k = t.dataset.k; if (!h) return;
+    h[k] = k === 'tareas' || k === 'criterios' ? lineas(t.value) : k === 'sp' ? Math.max(1, +t.value || 1) : t.value;
+    try { const r = await put('/api/backlog', 'PUT', S.backlog); g.textContent = r.ok ? '✓ Guardado' : '✕ No se pudo guardar'; } catch { g.textContent = '✕ No se pudo guardar'; } }, 600);
+});
 
 document.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.hu != null) d.open ? OPENS.add(+d.dataset.hu) : OPENS.delete(+d.dataset.hu); }, true);
 document.addEventListener('change', async ev => {
@@ -520,7 +529,7 @@ document.addEventListener('change', async ev => {
   if (t.dataset.f) { F[t.dataset.f.slice(2)] = t.value; return ruta(t.id); }
   if (t.dataset.h) { try { await put('/api/hallazgos/' + t.dataset.h, 'PATCH', { [t.dataset.k]: t.value }); estado('✓ Trazabilidad guardada'); } catch { estado('✕ No se pudo guardar'); } return; }
   if (t.dataset.i != null) { const h = S.backlog[+t.dataset.i], k = t.dataset.k;
-    h[k] = k === 'tareas' || k === 'criterios' ? lineas(t.value) : k === 'sp' ? Math.max(1, +t.value || 1) : t.value; await guardarBL(); if (k === 'estado' || k === 'responsable') ruta(t.id); }
+    clearTimeout(TMR); h[k] = k === 'tareas' || k === 'criterios' ? lineas(t.value) : k === 'sp' ? Math.max(1, +t.value || 1) : t.value; await guardarBL(); const g = $('#g-' + t.dataset.i); if (g) g.textContent = '✓ Guardado'; if (k === 'estado' || k === 'responsable') ruta(t.id); }
 });
 document.addEventListener('click', async ev => {
   if (ev.target.closest('#mas')) { const b = $('#mas'), s = $('#sheet'); s.hidden = !s.hidden; b.setAttribute('aria-expanded', String(!s.hidden)); return; }
