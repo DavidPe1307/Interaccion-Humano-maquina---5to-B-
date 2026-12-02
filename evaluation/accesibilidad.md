@@ -14,16 +14,16 @@ WAVE en Dashboard y Registrar prueba: **0 errores, 0 errores de contraste, 11 al
 
 | Principio | Criterio WCAG | Cómo se cumple | Estado |
 |---|---|---|---|
-| Perceptible | 1.4.3 Contraste | Texto principal #22262E sobre blanco; botón primario blanco sobre #5B4BD5 = 6,15:1; texto secundario #667085 = 4,97:1; error #C0392B = 5,44:1 | Cumple (medido) |
+| Perceptible | 1.4.3 Contraste | Texto #1B1F2A sobre fondo #F4F5FA = 15,1:1; botón primario blanco sobre #4338CA = 7,9:1; texto secundario #475069 = 8,0:1; error #B42318 = 6,6:1; insignias de éxito 5,8:1, error 5,6:1 y aviso 7,1:1; bordes de controles #6B7490 = 4,6:1 (WCAG 1.4.11 pide 3:1). En modo oscuro, texto 16,3:1 y botón 9,2:1 | Cumple (medido) |
 | Perceptible | 1.4.1 Uso del color | Severidad y resultado con color + icono + texto (✓ Éxito, ✕ Fracaso, ▲ Menor…) | Cumple |
 | Perceptible | 1.4.10 Reflujo | Diseño adaptable: menú lateral en escritorio, barra inferior con «Más» en móvil (390 px) | Cumple (captura responsive) |
 | Operable | 2.1.1 Teclado | Todos los controles son `button`, `a`, `input`, `select`; atajo Alt+Mayús+N para «Nueva prueba» | Cumple (recorrido completo con teclado) |
 | Operable | 2.4.1 Saltar bloques | Enlace «Saltar al contenido» | Cumple |
-| Operable | 2.4.7 Foco visible | Contorno de 3 px #5B4BD5 | Cumple |
-| Operable | 2.5.8 Tamaño del objetivo | Alto mínimo 44 px en botones, menú y campos | Cumple |
-| Comprensible | 3.3.1 / 3.3.3 Errores y sugerencias | Mensaje bajo el campo con qué falta y cómo corregirlo; botón Guardar deshabilitado hasta completar lo obligatorio | Cumple |
+| Operable | 2.4.7 Foco visible | `:focus-visible` con contorno de 3 px del color primario y separación de 3 px | Cumple |
+| Operable | 2.5.8 Tamaño del objetivo | Variable `--tap: 48px`: botones, menú y campos de 44-48 px de alto (comprobado en E2E-13) | Cumple |
+| Comprensible | 3.3.1 / 3.3.3 Errores y sugerencias | Mensaje bajo el campo con qué falta y cómo corregirlo, asociado con `aria-describedby` y `aria-invalid`; botón Guardar deshabilitado hasta completar lo obligatorio | Cumple |
 | Comprensible | 3.3.2 Etiquetas | Todos los campos con `<label>`; ayuda con `aria-describedby` | Cumple |
-| Robusto | 4.1.3 Mensajes de estado | Estados de carga y confirmaciones en `role="status"`; errores en `role="alert"` | Cumple |
+| Robusto | 4.1.3 Mensajes de estado | Estados de carga y guardado en `role="status"`/`aria-live="polite"`; errores generales en `role="alert"` | Cumple |
 
 ## 4. WAVE y teclado — versión final (01/12/2026)
 

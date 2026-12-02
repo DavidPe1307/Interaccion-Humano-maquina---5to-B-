@@ -1,0 +1,15 @@
+✔ E2E-01 · los 8 módulos abren desde el menú con su título y sin errores de JavaScript
+✔ E2E-02 · Dashboard: el filtro de fase cambia las métricas (inicial 89 % → final 93 %)
+✔ E2E-03 · SUS: muestra el promedio inicial (59,2) y final (81,5)
+✔ E2E-04 · Registrar: Guardar deshabilitado hasta completar, error bajo el campo y registro guardado
+✔ E2E-05 · Asistente IA: genera el borrador y los criterios se ven sin abrir nada (F-01)
+✔ E2E-06 · se guarda mientras se escribe con estado en la tarjeta (F-02)
+✔ E2E-07 · «Agregar criterio» no deja texto de relleno (F-03)
+✔ E2E-08 · exporta Markdown y PDF con ayuda visible del formato (F-04)
+✔ E2E-09 · descartar una historia y deshacer
+✔ E2E-10 · Tablero SCRUM: mover una historia a «En curso» y asignar responsable
+✔ E2E-11 · teclado: «Saltar al contenido» es el primer elemento enfocable, al cambiar de módulo el foco va al contenido y el foco es visible
+✔ E2E-12 · responsive 390 px: sin desplazamiento horizontal y con barra inferior en los 8 módulos
+✔ E2E-13 · tamaño de objetivos: botones y enlaces del menú miden al menos 44 px de alto
+
+13 de 13 pruebas de interacción aprobadas

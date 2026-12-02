@@ -14,4 +14,8 @@
 | `capturas/10_ia_gemini_resumen.png`, `11_ia_gemini_historia.png` | Asistente IA con Google Gemini (insignia, resumen y tarjeta editable) |
 | `capturas/12_correcciones_F01_F04.png` | Tarjeta tras las correcciones: criterios visibles, «＋ Agregar criterio» y tareas técnicas plegadas |
 
+| `capturas/e2e/` | Capturas generadas por las pruebas E2E con los datos reales de la revalidación (dashboard inicial/final, SUS, registro, IA, tablero, móvil) |
+| `pruebas/resultado-pruebas.txt` | Salida de `npm test`: 42 pruebas aprobadas |
+| `pruebas/resultado-e2e.txt` | Salida de las pruebas de interacción: 13 aprobadas |
+
 Resultados de WAVE de la versión final: `evaluation/accesibilidad.md`.

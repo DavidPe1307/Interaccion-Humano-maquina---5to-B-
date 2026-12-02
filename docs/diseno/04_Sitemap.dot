@@ -1,0 +1,14 @@
+digraph G {
+  graph [rankdir=LR, fontname="Inter", nodesep=0.25, ranksep=0.5, bgcolor="white", pad=0.2];
+  node [shape=box, style="rounded,filled", fontname="Inter", fontsize=11, color="#5B4BD5", fillcolor="#EEEBFF", penwidth=1.2];
+  edge [color="#667085", arrowsize=0.6];
+  app [label="Usability Test Dashboard 2.0\n(menú lateral · barra inferior en móvil)", fillcolor="#5B4BD5", fontcolor="white"];
+  medir [label="MEDIR", fillcolor="#22262E", fontcolor="white"]; mejorar [label="MEJORAR", fillcolor="#22262E", fontcolor="white"]; gest [label="GESTIONAR", fillcolor="#22262E", fontcolor="white"];
+  app -> {medir mejorar gest};
+  d [label="Dashboard\n#dashboard\nmétricas · gráficos · filtros"]; r [label="Registrar prueba\n#registrar\nformulario validado"]; s [label="SUS y comparación\n#sus\ncuestionario · inicial vs. final"];
+  h [label="Hallazgos y trazabilidad\n#hallazgos\nseveridad · mejora · validación\nexporta matriz .md"]; ia [label="Asistente IA\n#ia\nborrador editable\nexporta .md · PDF"]; m [label="Interfaz mejorada\n#mejorar\nauditoría de HTML"];
+  b [label="Product Backlog\n#backlog\nprioridad · SP"]; t [label="Tablero SCRUM\n#tablero\nPor hacer · En curso · Hecho"];
+  medir -> {d r s}; mejorar -> {h ia m}; gest -> {b t};
+
+  r -> d [style=dashed, constraint=false, label=" alimenta", fontsize=9, fontname="Inter"];
+}
