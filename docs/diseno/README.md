@@ -7,7 +7,7 @@
 | `03_Guia_de_Estilo.svg` | Mini guía de estilo: paleta, tipografía, estados (normal, foco, error, cargando, vacío, deshabilitado) |
 | `Verificacion_Vista_Funcional_vs_Guia_de_Estilo.xlsx` | Comparación de la vista funcional con la guía (96 % de cumplimiento) y WAVE del Sprint 2 |
 | `interfaz-mejorada.md` | Diseño del módulo «Interfaz mejorada» |
-| Prototipo navegable | Figma: **[pegar enlace con permiso de visualización]** |
+| Prototipo navegable | Figma: https://www.figma.com/make/44QMAGtvYyb9djOGZS9qJj/Usability-Test-Dashboard-2.0 |
 
 ## Decisiones de diseño (IHC)
 - **Ley de Hick:** 8 módulos agrupados en 3 categorías (Medir, Mejorar, Gestionar); en móvil, 4 destinos + «Más».

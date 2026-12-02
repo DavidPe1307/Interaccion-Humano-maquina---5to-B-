@@ -44,7 +44,7 @@ Sin `GEMINI_API_KEY` la IA usa un análisis por reglas (clasificación y prioriz
 | Recurso | Enlace |
 |---|---|
 | Repositorio | https://github.com/DavidPe1307/Interaccion-Humano-maquina---5to-B- (rama `proyecto/main`, etiqueta `v2.0-final`) |
-| Prototipo final (Figma) | [pegar enlace] |
+| Prototipo final (Figma) | https://www.figma.com/make/44QMAGtvYyb9djOGZS9qJj/Usability-Test-Dashboard-2.0 |
 | Aplicativo | Ejecución local (ver «Ejecutar») · desplegado: [opcional] |
 | Informe técnico final | `evidence/Informe_Final_Usability_Test_Dashboard_2.0.pdf` |
 
