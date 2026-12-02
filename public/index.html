@@ -444,7 +444,7 @@ function tarjetaHU(h, i) {
   <div class="row"><button class="s mini" data-act="add-c" data-i="${i}">＋ Agregar criterio</button></div>
   <details data-hu="${i}"${OPENS.has(i) ? ' open' : ''}><summary>Tareas técnicas (${h.tareas.length})</summary>
   <div class="fld"><label for="ta-${i}">Tareas técnicas (una por línea)</label><textarea id="ta-${i}" rows="4" data-i="${i}" data-k="tareas">${esc(h.tareas.join('\n'))}</textarea></div></details>
-  <div class="row"><span class="help" id="g-${i}" role="status">Se guarda automáticamente mientras escribes.</span><button class="s mini d" data-act="del-hu" data-i="${i}" aria-label="Descartar ${esc(h.id)}">Descartar historia</button></div></article>`;
+  <div class="row"><span class="help" id="g-${i}" role="status">Se guarda automáticamente mientras escribes.</span><button class="s mini d" data-act="del-hu" data-i="${i}" aria-label="Descartar historia ${esc(h.id)}">Descartar historia</button></div></article>`;
 }
 function ia() {
   const cls = IA ? `<p><b>Resumen:</b> ${esc(IA.resumen)}</p><p class="help">Por severidad: ${Object.entries(IA.clasificacion.severidad).map(([k, v]) => `${SEV[k]}: ${v}`).join(' · ') || '—'}<br>Por heurística: ${Object.entries(IA.clasificacion.heuristica).map(([k, v]) => `${esc(k)}: ${v}`).join(' · ') || '—'}</p>` : '';
