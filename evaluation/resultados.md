@@ -75,7 +75,12 @@ Comentarios finales: “Está fácil de usar. Al principio no vi dónde estaban 
 
 | ID | Pantalla | Problema | Participantes | Heurística | Severidad | Recomendación | Estado |
 |---|---|---|---|---|---|---|---|
-| F-01 | Asistente IA (resultados) | Los criterios de aceptación están dentro de un desplegable cerrado y no se encuentran para editarlos; causó el único fracaso de T2 | 2 (P-07, P-04) | H6 Reconocer antes que recordar | 3 | Mostrar los criterios abiertos por defecto en la primera historia o fuera del desplegable | Pendiente |
-| F-02 | Asistente IA (resultados) | «✓ Cambios guardados» aparece solo al salir del campo; mientras escribe no sabe si se guarda | 1 (P-07) | H1 Visibilidad del estado | 2 | Guardado automático con indicador «Guardando… / Guardado» mientras se escribe | Pendiente |
-| F-03 | Asistente IA (resultados) | «＋ Agregar criterio» agrega un criterio de relleno que queda guardado si se pulsa por error | 2 (P-05, P-07) | H5 Prevención de errores · H3 | 2 | Crear el criterio vacío con el foco puesto y descartarlo si se deja vacío | Pendiente |
-| F-04 | Asistente IA | «Markdown (.md)» no se entiende para usuarios no técnicos | 1 (P-08) | H2 Lenguaje del usuario | 1 | Texto de ayuda: «archivo de texto para GitHub» | Pendiente |
+| F-01 | Asistente IA (resultados) | Los criterios de aceptación están dentro de un desplegable cerrado y no se encuentran para editarlos; causó el único fracaso de T2 | 2 (P-07, P-04) | H6 Reconocer antes que recordar | 3 | Mostrar los criterios abiertos por defecto en la primera historia o fuera del desplegable | Corregido: criterios siempre visibles; solo las tareas técnicas quedan plegadas |
+| F-02 | Asistente IA (resultados) | «✓ Cambios guardados» aparece solo al salir del campo; mientras escribe no sabe si se guarda | 1 (P-07) | H1 Visibilidad del estado | 2 | Guardado automático con indicador «Guardando… / Guardado» mientras se escribe | Corregido: guarda 0,6 s después de dejar de escribir y muestra el estado en la tarjeta |
+| F-03 | Asistente IA (resultados) | «＋ Agregar criterio» agrega un criterio de relleno que queda guardado si se pulsa por error | 2 (P-05, P-07) | H5 Prevención de errores · H3 | 2 | Crear el criterio vacío con el foco puesto y descartarlo si se deja vacío | Corregido: agrega una línea vacía con el cursor; si queda vacía no se guarda |
+| F-04 | Asistente IA | «Markdown (.md)» no se entiende para usuarios no técnicos | 1 (P-08) | H2 Lenguaje del usuario | 1 | Texto de ayuda: «archivo de texto para GitHub» | Corregido: ayuda bajo los botones de exportación |
+
+### Corrección y verificación (02/12/2026)
+Las cuatro correcciones se implementaron en `public/index.html` (un commit por hallazgo) y se verificaron con una prueba automatizada del flujo en el navegador: criterios visibles sin abrir nada, estado «Guardando… → ✓ Guardado» mientras se escribe, el título editado queda guardado en el servidor, «＋ Agregar criterio» pone el cursor en una línea vacía y no guarda texto de relleno, y la ayuda de exportación es visible. Las 27 pruebas automáticas siguen aprobadas. Captura: `evidence/capturas/12_correcciones_F01_F04.png`.
+
+**Pendiente:** repetir T2 con nuevos participantes para validar las correcciones con usuarios.

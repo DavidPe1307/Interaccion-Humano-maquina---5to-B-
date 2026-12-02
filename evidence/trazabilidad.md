@@ -34,12 +34,12 @@ Detalle en `docs/diseno/Verificacion_Vista_Funcional_vs_Guia_de_Estilo.xlsx`.
 
 | Hallazgo | Sev. | Problema | Estado |
 |---|---|---|---|
-| F-01 | 3 | Criterios de aceptación ocultos en un desplegable cerrado (único fracaso de T2) | Pendiente |
-| F-02 | 2 | «Cambios guardados» solo al salir del campo | Pendiente |
-| F-03 | 2 | «＋ Agregar criterio» crea un criterio de relleno si se pulsa por error | Pendiente |
-| F-04 | 1 | «Markdown (.md)» no se entiende para usuarios no técnicos | Pendiente |
+| F-01 | 3 | Criterios de aceptación ocultos en un desplegable cerrado (único fracaso de T2) | Corregido: criterios siempre visibles · revalidación pendiente |
+| F-02 | 2 | «Cambios guardados» solo al salir del campo | Corregido: guardado mientras se escribe con estado en la tarjeta · revalidación pendiente |
+| F-03 | 2 | «＋ Agregar criterio» crea un criterio de relleno si se pulsa por error | Corregido: línea vacía con cursor, sin relleno · revalidación pendiente |
+| F-04 | 1 | «Markdown (.md)» no se entiende para usuarios no técnicos | Corregido: ayuda bajo los botones · revalidación pendiente |
 
 Detalle en `evaluation/resultados.md`.
 
 ## Resumen
-Validados 4 (P-01, P-02, P-07, P-08) · Parciales 3 (P-04, P-05, P-06) · Implementados sin medición directa 2 (P-03, P-09) · Nuevos pendientes 4 (F-01 a F-04).
+Validados 4 (P-01, P-02, P-07, P-08) · Parciales 3 (P-04, P-05, P-06) · Implementados sin medición directa 2 (P-03, P-09) · Nuevos corregidos 4 (F-01 a F-04), verificados con prueba automatizada y pendientes de revalidar con usuarios.

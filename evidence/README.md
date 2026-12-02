@@ -11,5 +11,7 @@
 | `capturas/07_interfaz_mejorada.png` | Módulo de auditoría y mejora de cualquier HTML |
 | `capturas/08_product_backlog.png`, `09_tablero_scrum.png` | Módulo SCRUM |
 | `capturas/responsive_movil.png` | Vista en móvil (390 px): Dashboard, Registrar, IA y Tablero |
+| `capturas/10_ia_gemini_resumen.png`, `11_ia_gemini_historia.png` | Asistente IA con Google Gemini (insignia, resumen y tarjeta editable) |
+| `capturas/12_correcciones_F01_F04.png` | Tarjeta tras las correcciones: criterios visibles, «＋ Agregar criterio» y tareas técnicas plegadas |
 
-Capturas pendientes de agregar: WAVE de la versión final (`wave_<pantalla>.png`), sesiones de revalidación (sin rostros), insignia «Generado con Google Gemini», GitHub (Projects, PRs, Insights → Contributors).
+Resultados de WAVE de la versión final: `evaluation/accesibilidad.md`.
