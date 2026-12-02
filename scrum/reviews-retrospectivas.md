@@ -46,5 +46,5 @@ Retroalimentación del docente: [ ]
 **Retrospectiva** — Bien: [ ] · Mejorar: [ ] · Acuerdo: [ ]
 
 ## Sprint 6 · 18/11 – 12/12 · Evaluación final y cierre
-**Review:** [revalidación con __ participantes, SUS final __, comparativa, correcciones de la evaluación final, informe, README y demo].
+**Review:** revalidación el 01/12/2026 con 5 participantes externos (éxito global 93 %, T1 100 %, SUS 81,5 frente a 59,2 inicial), WAVE sin errores en las 8 pantallas, comparativa, informe, README y demo. Quedan 4 hallazgos nuevos (F-01 a F-04) priorizados para un siguiente sprint.
 **Retrospectiva** — Bien: [ ] · Mejorar: [ ] · Lecciones del proyecto: [ ]

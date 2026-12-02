@@ -10,10 +10,10 @@ Somos estudiantes de Ingeniería de Software de la Universidad Técnica de Ambat
 
 | Código | Fecha | Acepta participar (Sí/No) | Firma o iniciales |
 |---|---|---|---|
-| P-04 | | | |
-| P-05 | | | |
-| P-06 | | | |
-| P-07 | | | |
-| P-08 | | | |
+| P-04 | 01/12/2026 | Sí | (en hoja física) |
+| P-05 | 01/12/2026 | Sí | (en hoja física) |
+| P-06 | 01/12/2026 | Sí | (en hoja física) |
+| P-07 | 01/12/2026 | Sí | (en hoja física) |
+| P-08 | 01/12/2026 | Sí | (en hoja física) |
 
 > La hoja firmada se guarda fuera del repositorio; aquí solo se registra el código y la aceptación.

@@ -1,5 +1,7 @@
 # Protocolo de evaluación de usabilidad
 
+**Sesión final:** 01/12/2026, presencial en laboratorio FISEI (UTA), Google Chrome 131 en laptop Windows 11 (1366 × 768) con mouse externo. Moderadora: Sheyla Pacha · Observador: David Pérez.
+
 ## 1. Objetivo
 Comprobar si la versión 2.0 resuelve los problemas detectados en la versión inicial del asistente (P-01 a P-09) y medir eficacia, eficiencia y satisfacción con las mismas tareas del diagnóstico, para comparar el **antes** (fase Inicial) con el **después** (fase Final).
 
@@ -10,7 +12,7 @@ Módulo **Asistente IA** (flujo crítico del producto): generar el Sprint Backlo
 | Fase | N.º | Perfil | Código |
 |---|---|---|---|
 | Inicial (Sprint 1) | 3 | Integrantes del equipo (conocían el sistema) | P-01 a P-03 |
-| Final (Sprint 6) | 5 (meta) | Estudiantes de 5.º semestre de Software ajenos al equipo | P-04 a P-08 |
+| Final (Sprint 6, 01/12/2026) | 5 | Estudiantes externos al equipo: 3.º, 5.º y 7.º de Software y 5.º de Ingeniería Industrial | P-04 a P-08 |
 
 Los participantes se registran solo con código. No se guardan nombres, correos ni grabaciones con rostro.
 
@@ -20,7 +22,7 @@ Los participantes se registran solo con código. No se guardan nombres, correos 
 | Tarea | Consigna | Éxito si… | Fracaso si… |
 |---|---|---|---|
 | T1 | En **Asistente IA** escribe 3 observaciones (una por línea) y genera el Sprint Backlog | Aparecen las historias sin ayuda en menos de 3 min | Pide ayuda o no lo logra en 3 min |
-| T2 | Cambia el título de la primera historia y uno de sus criterios | El cambio queda guardado y visible | No descubre cómo editar o pide ayuda |
+| T2 | Cambia el título de la primera historia de la lista y uno de sus criterios | El cambio queda guardado y visible | No descubre cómo editar o pide ayuda |
 | T3 | Descarga el resultado en Markdown y en PDF | Se descargan ambos archivos | No encuentra los botones |
 
 Observaciones sugeridas para T1: «El filtro no se encuentra» / «La página tarda mucho en cargar» / «No entendí el mensaje de error al guardar».
@@ -43,7 +45,7 @@ Observaciones sugeridas para T1: «El filtro no se encuentra» / «La página ta
 6. Registrar cada intento en **Registrar prueba** con fase **Final**.
 
 ## 7. Pilotaje
-Antes de las sesiones, un integrante ejecuta el protocolo completo para comprobar que las consignas se entienden, que los datos se guardan y que la descarga funciona en el navegador usado. Registrar el piloto con el código `PILOTO` (no se incluye en los resultados).
+Antes de las sesiones, Martin Palacios ejecutó el protocolo completo. Ajustes: en T2 se aclaró «la primera historia de la lista» porque no quedaba claro cuál editar, y el texto de T1 se dejó impreso para dictarlo igual a todos. El piloto no se incluye en los resultados.
 
 ## 8. Revisión de accesibilidad
 WAVE en cada pantalla, navegación completa solo con teclado (Tab, Shift+Tab, Enter, Esc) y revisión del foco visible y del contraste. Resultados en `accesibilidad.md`.
