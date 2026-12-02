@@ -44,3 +44,24 @@ Las alertas no son errores: WAVE las marca para revisión manual.
 **Navegación solo con teclado:** se completaron todas las tareas. En el Tablero SCRUM las tarjetas se mueven con los botones «Mover a…»; para editar criterios hay que abrir el desplegable con Enter (relacionado con F-01).
 
 **Comparación:** la versión inicial tenía 1 error de contraste (P-01, 2,44:1) y campos sin nombre accesible (P-04); la versión final tiene 0 errores y 0 errores de contraste en las 8 pantallas.
+
+## 5. Revisión automática con axe-core (02/12/2026)
+
+Complementa a WAVE y al recorrido con teclado. Se ejecutó axe-core 4.14.1 en Chromium sobre las 8 pantallas, en modo claro y oscuro, con las reglas WCAG 2.0, 2.1 y 2.2 de niveles A y AA (datos de la revalidación cargados).
+
+- **Primera ejecución:** 1 problema que WAVE no detecta. En el Asistente IA, los botones «Descartar historia» tenían como nombre accesible «Descartar HU-01», que no contiene el texto visible (WCAG 2.5.3 Etiqueta en el nombre, nivel A; 9 botones). Quien usa control por voz no podía activarlos diciendo lo que ve. Se registró como **F-05** (severidad 1).
+- **Corrección:** `aria-label="Descartar historia HU-n"` en `public/index.html`.
+- **Segunda ejecución:** 0 violaciones en las 16 combinaciones (8 pantallas × 2 modos). `npm test` (42) y las 13 pruebas E2E siguen aprobadas.
+
+| Pantalla | Reglas aprobadas | Violaciones (claro) | Violaciones (oscuro) |
+|---|---|---|---|
+| Dashboard | 27 | 0 | 0 |
+| Registrar prueba | 26 | 0 | 0 |
+| SUS y comparación | 28 | 0 | 0 |
+| Hallazgos y trazabilidad | 29 | 0 | 0 |
+| Asistente IA | 26 | 0 | 0 |
+| Interfaz mejorada | 25 | 0 | 0 |
+| Product Backlog | 24 | 0 | 0 |
+| Tablero SCRUM | 25 | 0 | 0 |
+
+Salida completa en `evidence/pruebas/resultado-axe.txt`.

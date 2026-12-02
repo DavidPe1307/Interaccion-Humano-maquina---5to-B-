@@ -1,0 +1,134 @@
+{
+ "fecha": "2026-12-02T20:52:18.168Z",
+ "version": "4.14.1",
+ "res": [
+  {
+   "id": "dashboard",
+   "nom": "Dashboard",
+   "tema": "light",
+   "v": [],
+   "pass": 27,
+   "inc": 1
+  },
+  {
+   "id": "registrar",
+   "nom": "Registrar prueba",
+   "tema": "light",
+   "v": [],
+   "pass": 26,
+   "inc": 1
+  },
+  {
+   "id": "sus",
+   "nom": "SUS y comparación",
+   "tema": "light",
+   "v": [],
+   "pass": 28,
+   "inc": 1
+  },
+  {
+   "id": "hallazgos",
+   "nom": "Hallazgos y trazabilidad",
+   "tema": "light",
+   "v": [],
+   "pass": 29,
+   "inc": 1
+  },
+  {
+   "id": "ia",
+   "nom": "Asistente IA",
+   "tema": "light",
+   "v": [],
+   "pass": 26,
+   "inc": 1
+  },
+  {
+   "id": "mejorar",
+   "nom": "Interfaz mejorada",
+   "tema": "light",
+   "v": [],
+   "pass": 25,
+   "inc": 1
+  },
+  {
+   "id": "backlog",
+   "nom": "Product Backlog",
+   "tema": "light",
+   "v": [],
+   "pass": 24,
+   "inc": 1
+  },
+  {
+   "id": "tablero",
+   "nom": "Tablero SCRUM",
+   "tema": "light",
+   "v": [],
+   "pass": 25,
+   "inc": 1
+  },
+  {
+   "id": "dashboard",
+   "nom": "Dashboard",
+   "tema": "dark",
+   "v": [],
+   "pass": 27,
+   "inc": 1
+  },
+  {
+   "id": "registrar",
+   "nom": "Registrar prueba",
+   "tema": "dark",
+   "v": [],
+   "pass": 26,
+   "inc": 1
+  },
+  {
+   "id": "sus",
+   "nom": "SUS y comparación",
+   "tema": "dark",
+   "v": [],
+   "pass": 28,
+   "inc": 1
+  },
+  {
+   "id": "hallazgos",
+   "nom": "Hallazgos y trazabilidad",
+   "tema": "dark",
+   "v": [],
+   "pass": 29,
+   "inc": 1
+  },
+  {
+   "id": "ia",
+   "nom": "Asistente IA",
+   "tema": "dark",
+   "v": [],
+   "pass": 26,
+   "inc": 1
+  },
+  {
+   "id": "mejorar",
+   "nom": "Interfaz mejorada",
+   "tema": "dark",
+   "v": [],
+   "pass": 25,
+   "inc": 1
+  },
+  {
+   "id": "backlog",
+   "nom": "Product Backlog",
+   "tema": "dark",
+   "v": [],
+   "pass": 24,
+   "inc": 1
+  },
+  {
+   "id": "tablero",
+   "nom": "Tablero SCRUM",
+   "tema": "dark",
+   "v": [],
+   "pass": 25,
+   "inc": 1
+  }
+ ]
+}
