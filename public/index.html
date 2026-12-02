@@ -434,16 +434,16 @@ const mdTraza = () => `# Matriz de trazabilidad\n\n| Hallazgo | Severidad | Mejo
 function bajar(nombre, tipo, data) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: tipo })); a.download = nombre; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
 
 function tarjetaHU(h, i) {
-  /* Hick: título/prioridad/SP visibles; tareas y criterios en un bloque plegable (divulgación progresiva). */
+  /* Hick: título, prioridad, SP, historia y criterios visibles; solo las tareas técnicas van plegadas (F-01: los criterios plegados no se encontraban). */
   return `<article class="hu ${h.prioridad}" aria-label="${esc(h.id + ' ' + h.titulo)}"><div class="row top-r"><b>${h.id}</b>${prioBadge(h.prioridad)}<span class="badge b-gr">${h.sp} SP</span>${h.hallazgo ? `<span class="badge b-gr">Hallazgo ${esc(h.hallazgo)}</span>` : ''}</div>
   <div class="g"><div><label for="t-${i}">Título</label><input id="t-${i}" data-i="${i}" data-k="titulo" value="${esc(h.titulo)}"></div>
   <div><label for="p-${i}">Prioridad</label><select id="p-${i}" data-i="${i}" data-k="prioridad">${['Alta', 'Media', 'Baja'].map(x => `<option${h.prioridad === x ? ' selected' : ''}>${x}</option>`).join('')}</select></div>
   <div><label for="sp-${i}">Story Points</label><input id="sp-${i}" type="number" min="1" max="21" inputmode="numeric" data-i="${i}" data-k="sp" value="${h.sp}"></div></div>
   <div class="fld"><label for="h-${i}">Historia de usuario</label><textarea id="h-${i}" rows="2" data-i="${i}" data-k="historia">${esc(h.historia)}</textarea></div>
-  <details data-hu="${i}"${OPENS.has(i) ? ' open' : ''}><summary>Tareas técnicas (${h.tareas.length}) y criterios de aceptación (${h.criterios.length})</summary>
-  <div class="cols"><div class="fld"><label for="ta-${i}">Tareas técnicas (una por línea)</label><textarea id="ta-${i}" rows="4" data-i="${i}" data-k="tareas">${esc(h.tareas.join('\n'))}</textarea></div>
-  <div class="fld"><label for="c-${i}">Criterios de aceptación (uno por línea)</label><textarea id="c-${i}" rows="4" data-i="${i}" data-k="criterios">${esc(h.criterios.join('\n'))}</textarea></div></div>
-  <div class="row"><button class="s mini" data-act="add-c" data-i="${i}">＋ Agregar criterio</button></div></details>
+  <div class="fld"><label for="c-${i}">Criterios de aceptación (uno por línea)</label><textarea id="c-${i}" rows="4" data-i="${i}" data-k="criterios">${esc(h.criterios.join('\n'))}</textarea></div>
+  <div class="row"><button class="s mini" data-act="add-c" data-i="${i}">＋ Agregar criterio</button></div>
+  <details data-hu="${i}"${OPENS.has(i) ? ' open' : ''}><summary>Tareas técnicas (${h.tareas.length})</summary>
+  <div class="fld"><label for="ta-${i}">Tareas técnicas (una por línea)</label><textarea id="ta-${i}" rows="4" data-i="${i}" data-k="tareas">${esc(h.tareas.join('\n'))}</textarea></div></details>
   <div class="row"><span class="help">Los cambios se guardan al salir de cada campo.</span><button class="s mini d" data-act="del-hu" data-i="${i}" aria-label="Descartar ${esc(h.id)}">Descartar historia</button></div></article>`;
 }
 function ia() {
