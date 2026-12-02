@@ -1,0 +1,298 @@
+%PDF-1.4
+1 0 obj
+<</Type/Catalog/Pages 2 0 R>>
+endobj
+2 0 obj
+<</Type/Pages/Count 5/Kids[5 0 R 7 0 R 9 0 R 11 0 R 13 0 R]>>
+endobj
+3 0 obj
+<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>
+endobj
+4 0 obj
+<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>
+endobj
+5 0 obj
+<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents 6 0 R>>
+endobj
+6 0 obj
+<</Length 3155>>
+stream
+BT 50 800 Td 15 TL
+/F2 15 Tf (Sprint Backlog - Usability Test Dashboard 2.0) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Borrador generado con IA \(análisis por reglas\) y revisado por el equipo. Fecha: 2026-12-02) Tj T*
+/F1 10 Tf () Tj T*
+/F2 12 Tf (HU-01 - Contraste insuficiente en el botón principal) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Prioridad: Alta - Story Points: 5 - Hallazgo: P-01 - Estado: Por hacer) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Como usuario con baja visión quiero botones con buen contraste para leer la acción principal.) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Tareas técnicas:) Tj T*
+/F1 10 Tf (- Implementar: Oscurecer el fondo del botón hasta superar 4,5:1.) Tj T*
+/F1 10 Tf (- Verificar con WAVE y navegación por teclado \(WCAG 2.2 AA\).) Tj T*
+/F1 10 Tf (- Probar la tarea T1 con al menos 3 participantes y registrar el resultado en el dashboard.) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Criterios de aceptación:) Tj T*
+/F1 10 Tf (- [ ] Dado que el usuario está en "Pantalla principal", cuando usa la función afectada,) Tj T*
+/F1 10 Tf (   entonces el problema P-01 ya no se reproduce.) Tj T*
+/F1 10 Tf (- [ ] La tarea T1 alcanza al menos 80 % de éxito en la revalidación.) Tj T*
+/F1 10 Tf (- [ ] El cambio cumple los criterios de contraste y foco visible de WCAG 2.2 AA.) Tj T*
+/F1 10 Tf () Tj T*
+/F2 12 Tf (HU-02 - Falta una guía visible para redactar observaciones) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Prioridad: Alta - Story Points: 5 - Hallazgo: P-08 - Estado: Por hacer) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Como usuario nuevo quiero ver cómo redactar observaciones para obtener mejores resultados.) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Tareas técnicas:) Tj T*
+/F1 10 Tf (- Implementar: Agregar un texto de ayuda permanente \("una observación por línea"\) con un) Tj T*
+/F1 10 Tf (   ejemplo visible.) Tj T*
+/F1 10 Tf (- Probar la tarea T1 con al menos 3 participantes y registrar el resultado en el dashboard.) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Criterios de aceptación:) Tj T*
+/F1 10 Tf (- [ ] Dado que el usuario está en "Pantalla principal", cuando usa la función afectada,) Tj T*
+/F1 10 Tf (   entonces el problema P-08 ya no se reproduce.) Tj T*
+/F1 10 Tf (- [ ] La tarea T1 alcanza al menos 80 % de éxito en la revalidación.) Tj T*
+/F1 10 Tf (- [ ] El cambio cumple los criterios de contraste y foco visible de WCAG 2.2 AA.) Tj T*
+/F1 10 Tf () Tj T*
+/F2 12 Tf (HU-03 - El filtro no se encuentra) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Prioridad: Alta - Story Points: 5 - Hallazgo: O-10 - Estado: Por hacer) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Como investigador quiero que se resuelva: El filtro no se encuentra) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Tareas técnicas:) Tj T*
+/F1 10 Tf (- Implementar: Resolver la observación "El filtro no se encuentra") Tj T*
+/F1 10 Tf (- Probar la tarea afectada con al menos 3 participantes y registrar el resultado en el) Tj T*
+/F1 10 Tf (   dashboard.) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Criterios de aceptación:) Tj T*
+/F1 10 Tf (- [ ] Dado que el usuario está en "Observación de sesión", cuando usa la función afectada,) Tj T*
+/F1 10 Tf (   entonces el problema O-10 ya no se reproduce.) Tj T*
+ET
+endstream
+endobj
+7 0 obj
+<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents 8 0 R>>
+endobj
+8 0 obj
+<</Length 3250>>
+stream
+BT 50 800 Td 15 TL
+/F1 10 Tf (- [ ] La tarea afectada alcanza al menos 80 % de éxito en la revalidación.) Tj T*
+/F1 10 Tf (- [ ] El cambio cumple los criterios de contraste y foco visible de WCAG 2.2 AA.) Tj T*
+/F1 10 Tf () Tj T*
+/F2 12 Tf (HU-04 - No entendí el mensaje de error al guardar) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Prioridad: Alta - Story Points: 5 - Hallazgo: O-12 - Estado: Por hacer) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Como investigador quiero que se resuelva: No entendí el mensaje de error al guardar) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Tareas técnicas:) Tj T*
+/F1 10 Tf (- Implementar: Resolver la observación "No entendí el mensaje de error al guardar") Tj T*
+/F1 10 Tf (- Probar la tarea afectada con al menos 3 participantes y registrar el resultado en el) Tj T*
+/F1 10 Tf (   dashboard.) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Criterios de aceptación:) Tj T*
+/F1 10 Tf (- [ ] Dado que el usuario está en "Observación de sesión", cuando usa la función afectada,) Tj T*
+/F1 10 Tf (   entonces el problema O-12 ya no se reproduce.) Tj T*
+/F1 10 Tf (- [ ] La tarea afectada alcanza al menos 80 % de éxito en la revalidación.) Tj T*
+/F1 10 Tf (- [ ] El cambio cumple los criterios de contraste y foco visible de WCAG 2.2 AA.) Tj T*
+/F1 10 Tf () Tj T*
+/F2 12 Tf (HU-05 - El estado de carga es solo texto, sin indicador de progreso) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Prioridad: Media - Story Points: 3 - Hallazgo: P-02 - Estado: Por hacer) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Como investigador quiero ver el progreso del análisis para saber que el sistema está) Tj T*
+/F1 10 Tf (   trabajando.) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Tareas técnicas:) Tj T*
+/F1 10 Tf (- Implementar: Agregar un indicador visual \(spinner\) junto al mensaje.) Tj T*
+/F1 10 Tf (- Probar la tarea T1 con al menos 3 participantes y registrar el resultado en el dashboard.) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Criterios de aceptación:) Tj T*
+/F1 10 Tf (- [ ] Dado que el usuario está en "Pantalla principal", cuando usa la función afectada,) Tj T*
+/F1 10 Tf (   entonces el problema P-02 ya no se reproduce.) Tj T*
+/F1 10 Tf (- [ ] La tarea T1 alcanza al menos 80 % de éxito en la revalidación.) Tj T*
+/F1 10 Tf (- [ ] El cambio cumple los criterios de contraste y foco visible de WCAG 2.2 AA.) Tj T*
+/F1 10 Tf () Tj T*
+/F2 12 Tf (HU-06 - La severidad se muestra sin explicar la escala y todas tienen el mismo) Tj T*
+/F2 12 Tf (   color) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Prioridad: Media - Story Points: 3 - Hallazgo: P-03 - Estado: Por hacer) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Como investigador quiero entender la escala de severidad para priorizar correctamente.) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Tareas técnicas:) Tj T*
+/F1 10 Tf (- Implementar: Explicar la escala 0-4 y diferenciar severidad con color, icono y texto.) Tj T*
+/F1 10 Tf (- Verificar con WAVE y navegación por teclado \(WCAG 2.2 AA\).) Tj T*
+/F1 10 Tf (- Probar la tarea T1 con al menos 3 participantes y registrar el resultado en el dashboard.) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Criterios de aceptación:) Tj T*
+/F1 10 Tf (- [ ] Dado que el usuario está en "Resultados", cuando usa la función afectada, entonces el) Tj T*
+/F1 10 Tf (   problema P-03 ya no se reproduce.) Tj T*
+ET
+endstream
+endobj
+9 0 obj
+<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents 10 0 R>>
+endobj
+10 0 obj
+<</Length 3200>>
+stream
+BT 50 800 Td 15 TL
+/F1 10 Tf (- [ ] La tarea T1 alcanza al menos 80 % de éxito en la revalidación.) Tj T*
+/F1 10 Tf (- [ ] El cambio cumple los criterios de contraste y foco visible de WCAG 2.2 AA.) Tj T*
+/F1 10 Tf () Tj T*
+/F2 12 Tf (HU-07 - Los campos editables apenas se distinguen y no exponen nombre ni rol) Tj T*
+/F2 12 Tf (   accesible) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Prioridad: Media - Story Points: 3 - Hallazgo: P-04 - Estado: Por hacer) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Como investigador quiero identificar qué campos puedo editar para corregir la historia sin) Tj T*
+/F1 10 Tf (   dudas.) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Tareas técnicas:) Tj T*
+/F1 10 Tf (- Implementar: Dar etiqueta, rol y un indicador visual claro de campo editable.) Tj T*
+/F1 10 Tf (- Verificar con WAVE y navegación por teclado \(WCAG 2.2 AA\).) Tj T*
+/F1 10 Tf (- Probar la tarea T2 con al menos 3 participantes y registrar el resultado en el dashboard.) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Criterios de aceptación:) Tj T*
+/F1 10 Tf (- [ ] Dado que el usuario está en "Resultados", cuando usa la función afectada, entonces el) Tj T*
+/F1 10 Tf (   problema P-04 ya no se reproduce.) Tj T*
+/F1 10 Tf (- [ ] La tarea T2 alcanza al menos 80 % de éxito en la revalidación.) Tj T*
+/F1 10 Tf (- [ ] El cambio cumple los criterios de contraste y foco visible de WCAG 2.2 AA.) Tj T*
+/F1 10 Tf () Tj T*
+/F2 12 Tf (HU-08 - No hay controles para agregar o quitar criterios ni para descartar una) Tj T*
+/F2 12 Tf (   historia) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Prioridad: Media - Story Points: 3 - Hallazgo: P-05 - Estado: Por hacer) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Como investigador quiero agregar o quitar criterios y descartar historias para ajustar el) Tj T*
+/F1 10 Tf (   borrador.) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Tareas técnicas:) Tj T*
+/F1 10 Tf (- Implementar: Añadir controles para agregar, quitar y descartar.) Tj T*
+/F1 10 Tf (- Verificar con WAVE y navegación por teclado \(WCAG 2.2 AA\).) Tj T*
+/F1 10 Tf (- Probar la tarea T2 con al menos 3 participantes y registrar el resultado en el dashboard.) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Criterios de aceptación:) Tj T*
+/F1 10 Tf (- [ ] Dado que el usuario está en "Resultados", cuando usa la función afectada, entonces el) Tj T*
+/F1 10 Tf (   problema P-05 ya no se reproduce.) Tj T*
+/F1 10 Tf (- [ ] La tarea T2 alcanza al menos 80 % de éxito en la revalidación.) Tj T*
+/F1 10 Tf (- [ ] El cambio cumple los criterios de contraste y foco visible de WCAG 2.2 AA.) Tj T*
+/F1 10 Tf () Tj T*
+/F2 12 Tf (HU-09 - La clasificación por heurística es inconsistente y la severidad 4/4 no) Tj T*
+/F2 12 Tf (   se justif) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Prioridad: Media - Story Points: 3 - Hallazgo: P-06 - Estado: Por hacer) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Como investigador quiero corregir la heurística y ver por qué se asignó una severidad.) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Tareas técnicas:) Tj T*
+/F1 10 Tf (- Implementar: Mostrar el criterio de severidad y permitir cambiar la heurística asignada.) Tj T*
+/F1 10 Tf (- Probar la tarea T1 con al menos 3 participantes y registrar el resultado en el dashboard.) Tj T*
+/F1 10 Tf () Tj T*
+ET
+endstream
+endobj
+11 0 obj
+<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents 12 0 R>>
+endobj
+12 0 obj
+<</Length 3220>>
+stream
+BT 50 800 Td 15 TL
+/F1 10 Tf (Criterios de aceptación:) Tj T*
+/F1 10 Tf (- [ ] Dado que el usuario está en "Resultados", cuando usa la función afectada, entonces el) Tj T*
+/F1 10 Tf (   problema P-06 ya no se reproduce.) Tj T*
+/F1 10 Tf (- [ ] La tarea T1 alcanza al menos 80 % de éxito en la revalidación.) Tj T*
+/F1 10 Tf (- [ ] El cambio cumple los criterios de contraste y foco visible de WCAG 2.2 AA.) Tj T*
+/F1 10 Tf () Tj T*
+/F2 12 Tf (HU-10 - Botones de exportación con jerga técnica, poco visibles y sin opción de) Tj T*
+/F2 12 Tf (   PDF) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Prioridad: Media - Story Points: 3 - Hallazgo: P-07 - Estado: Por hacer) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Como investigador quiero exportar en formatos conocidos para compartir los resultados.) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Tareas técnicas:) Tj T*
+/F1 10 Tf (- Implementar: Renombrar \(p. ej. "Descargar para GitHub"\) y sumar exportación a PDF.) Tj T*
+/F1 10 Tf (- Probar la tarea T3 con al menos 3 participantes y registrar el resultado en el dashboard.) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Criterios de aceptación:) Tj T*
+/F1 10 Tf (- [ ] Dado que el usuario está en "Resultados", cuando usa la función afectada, entonces el) Tj T*
+/F1 10 Tf (   problema P-07 ya no se reproduce.) Tj T*
+/F1 10 Tf (- [ ] La tarea T3 alcanza al menos 80 % de éxito en la revalidación.) Tj T*
+/F1 10 Tf (- [ ] El cambio cumple los criterios de contraste y foco visible de WCAG 2.2 AA.) Tj T*
+/F1 10 Tf () Tj T*
+/F2 12 Tf (HU-11 - El mensaje de error tiene contraste bajo y aparece lejos del campo) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Prioridad: Media - Story Points: 3 - Hallazgo: P-09 - Estado: Por hacer) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Como usuario quiero ver el error junto al campo con buen contraste para corregirlo rápido.) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Tareas técnicas:) Tj T*
+/F1 10 Tf (- Implementar: Aumentar el contraste y mostrar el error debajo del campo.) Tj T*
+/F1 10 Tf (- Verificar con WAVE y navegación por teclado \(WCAG 2.2 AA\).) Tj T*
+/F1 10 Tf (- Probar la tarea T1 con al menos 3 participantes y registrar el resultado en el dashboard.) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Criterios de aceptación:) Tj T*
+/F1 10 Tf (- [ ] Dado que el usuario está en "Pantalla principal", cuando usa la función afectada,) Tj T*
+/F1 10 Tf (   entonces el problema P-09 ya no se reproduce.) Tj T*
+/F1 10 Tf (- [ ] La tarea T1 alcanza al menos 80 % de éxito en la revalidación.) Tj T*
+/F1 10 Tf (- [ ] El cambio cumple los criterios de contraste y foco visible de WCAG 2.2 AA.) Tj T*
+/F1 10 Tf () Tj T*
+/F2 12 Tf (HU-12 - La página tarda mucho en cargar) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Prioridad: Media - Story Points: 3 - Hallazgo: O-11 - Estado: Por hacer) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Como investigador quiero que se resuelva: La página tarda mucho en cargar) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Tareas técnicas:) Tj T*
+/F1 10 Tf (- Implementar: Resolver la observación "La página tarda mucho en cargar") Tj T*
+/F1 10 Tf (- Probar la tarea afectada con al menos 3 participantes y registrar el resultado en el) Tj T*
+/F1 10 Tf (   dashboard.) Tj T*
+/F1 10 Tf () Tj T*
+/F1 10 Tf (Criterios de aceptación:) Tj T*
+ET
+endstream
+endobj
+13 0 obj
+<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents 14 0 R>>
+endobj
+14 0 obj
+<</Length 408>>
+stream
+BT 50 800 Td 15 TL
+/F1 10 Tf (- [ ] Dado que el usuario está en "Observación de sesión", cuando usa la función afectada,) Tj T*
+/F1 10 Tf (   entonces el problema O-11 ya no se reproduce.) Tj T*
+/F1 10 Tf (- [ ] La tarea afectada alcanza al menos 80 % de éxito en la revalidación.) Tj T*
+/F1 10 Tf (- [ ] El cambio cumple los criterios de contraste y foco visible de WCAG 2.2 AA.) Tj T*
+/F1 10 Tf () Tj T*
+ET
+endstream
+endobj
+xref
+0 15
+0000000000 65535 f 
+0000000009 00000 n 
+0000000054 00000 n 
+0000000131 00000 n 
+0000000219 00000 n 
+0000000312 00000 n 
+0000000433 00000 n 
+0000003638 00000 n 
+0000003759 00000 n 
+0000007059 00000 n 
+0000007181 00000 n 
+0000010432 00000 n 
+0000010555 00000 n 
+0000013826 00000 n 
+0000013949 00000 n 
+trailer
+<</Size 15/Root 1 0 R>>
+startxref
+14407
+%%EOF
