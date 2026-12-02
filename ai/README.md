@@ -5,7 +5,7 @@ El Asistente IA convierte los datos reales de evaluación (métricas por tarea +
 ## Servicio elegido y justificación
 | Opción | Motivo |
 |---|---|
-| **Google Gemini** (API `generativelanguage.googleapis.com/v1beta`, modelo `gemini-2.5-flash` por defecto, configurable con `GEMINI_MODEL`) | Plan gratuito suficiente para un proyecto académico; responde en JSON estricto (`responseMimeType: application/json`); buena calidad en español; se usa con `fetch` nativo de Node, sin dependencias. |
+| **Google Gemini** (API `generativelanguage.googleapis.com/v1beta`). El equipo usa el modelo **`gemini-3.1-flash-lite`**, configurado en `.env` con `GEMINI_MODEL`; si no se indica, el código usa `gemini-2.5-flash` | Plan gratuito suficiente para un proyecto académico; responde en JSON estricto (`responseMimeType: application/json`); buena calidad en español; se usa con `fetch` nativo de Node, sin dependencias. |
 | **Respaldo por reglas** (sin IA externa) | Garantiza que el módulo funcione sin clave, sin internet o cuando se agota la cuota, y que la demo no dependa de un servicio externo. |
 
 ## Flujo (corresponde a la guía del proyecto)
@@ -46,13 +46,15 @@ Solo se envían códigos de participante y métricas agregadas: ningún dato per
 | `ejemplos/respuesta-api-reglas.json` | Respuesta real de `POST /api/ia/analizar` sin clave (fuente: reglas) |
 | `ejemplos/sprint-backlog.md` | Exportación Markdown generada por el aplicativo |
 | `ejemplos/sprint-backlog.pdf` | Exportación PDF generada por el aplicativo |
-| `ejemplos/respuesta-gemini.json` | **[Pendiente]** respuesta real con `GEMINI_API_KEY` (ver abajo) |
+| `ejemplos/sprint-backlog-gemini.md` | Exportación real generada con Google Gemini (`gemini-3.1-flash-lite`) el 02/12/2026: 5 historias priorizadas (P-01, P-08, P-02, P-03, P-09) |
+| `../evidence/capturas/10_ia_gemini_resumen.png`, `11_ia_gemini_historia.png` | Insignia «✦ Generado con Google Gemini», resumen, clasificación y tarjeta editable |
 
-### Cómo generar la evidencia con Gemini
+### Cómo repetir la prueba con Gemini
 ```bash
 cp .env.example .env            # escribir GEMINI_API_KEY=... (no se sube)
 docker compose up --build       # o: node --env-file=.env server.js
-curl -s -X POST http://localhost:3000/api/ia/analizar -H "Content-Type: application/json" \
-  -d "{\"observaciones\":\"El filtro no se encuentra\nLa página tarda mucho en cargar\"}" > ai/ejemplos/respuesta-gemini.json
 ```
-Comprobar que el JSON dice `"fuente": "gemini"`, tomar captura de la insignia «✦ Generado con Google Gemini» y exportar de nuevo el .md y el PDF.
+Abrir `http://localhost:3000/#ia`, escribir las observaciones y pulsar «Generar Sprint Backlog con IA». Debe aparecer la insignia «✦ Generado con Google Gemini».
+
+### Observación sobre la respuesta real
+Con los 9 hallazgos y 3 observaciones nuevas, Gemini devolvió 5 historias: priorizó los 2 hallazgos mayores (P-01, P-08) como Alta y tres menores como Media, y omitió el resto. El equipo revisa el borrador y agrega o descarta historias antes de exportarlo; por eso la revisión humana es un paso obligatorio del flujo.
