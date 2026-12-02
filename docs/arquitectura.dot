@@ -1,0 +1,13 @@
+digraph A {
+  graph [rankdir=LR, fontname="Inter", nodesep=0.35, ranksep=0.6, pad=0.2, compound=true];
+  node [shape=box, style="rounded,filled", fontname="Inter", fontsize=10, color="#5B4BD5", fillcolor="#EEEBFF"];
+  edge [color="#667085", fontname="Inter", fontsize=8.5, arrowsize=0.6];
+  subgraph cluster_c { label="Cliente (navegador · escritorio o móvil)"; fontsize=11; color="#98A2B3"; style=rounded;
+    spa [label="public/index.html\nSPA HTML · CSS · JS\nrutas por hash · 8 módulos\nvalidación · accesibilidad"]; dl [label="Descargas\nsprint-backlog.md\nmatriz .md", shape=note, fillcolor="#F2F4F7", color="#667085"]; }
+  subgraph cluster_s { label="Servidor Node.js (server.js · sin dependencias)"; fontsize=11; color="#98A2B3"; style=rounded;
+    api [label="API REST\n/api/datos · /api/evaluaciones\n/api/hallazgos · /api/sus\n/api/backlog · /api/pdf"]; ia [label="Motor de análisis\nmétricas por tarea\nclasificación H1-H10\nprioridad · reglas"]; pdf [label="Generador PDF\n(propio, sin librerías)"]; mj [label="mejorar.js\nauditoría de HTML"]; }
+  db [label="data/db.json\nevaluaciones · hallazgos\nbacklog · SUS\n(seed.js = línea base)", shape=cylinder, fillcolor="#FFF7E6", color="#B54708"];
+  gem [label="Google Gemini API\ngemini-3.1-flash-lite\n(opcional, con clave)", fillcolor="#E8F5E9", color="#1E7B34"];
+  spa -> api [label="fetch JSON"]; api -> db [label="leer / guardar"]; api -> ia [label="/api/ia/analizar"]; ia -> gem [label="prompt + datos\nagregados (HTTPS)"]; gem -> ia [label="JSON validado", style=dashed];
+  api -> pdf; api -> mj [label="/api/mejorar/*"]; pdf -> dl [style=dashed]; spa -> dl [label="Markdown", style=dashed];
+}

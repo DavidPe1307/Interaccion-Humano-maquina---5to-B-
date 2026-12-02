@@ -27,7 +27,8 @@ git clone https://github.com/DavidPe1307/Interaccion-Humano-maquina---5to-B-.git
 cd Interaccion-Humano-maquina---5to-B-
 git checkout proyecto/main
 node server.js          # abre http://localhost:3000
-npm test                # 27 pruebas del servicio de IA
+npm test                # 42 pruebas: 27 unitarias de IA + 15 de integración de la API
+node e2e/interaccion.e2e.js   # 13 pruebas de interacción y responsive (requiere Playwright)
 ```
 
 Opción 2, Docker:
@@ -45,7 +46,7 @@ Sin `GEMINI_API_KEY` la IA usa un análisis por reglas (clasificación y prioriz
 |---|---|
 | Repositorio | https://github.com/DavidPe1307/Interaccion-Humano-maquina---5to-B- (rama `proyecto/main`, etiqueta `v2.0-final`) |
 | Prototipo final (Figma) | https://www.figma.com/make/44QMAGtvYyb9djOGZS9qJj/Usability-Test-Dashboard-2.0 |
-| Aplicativo | Ejecución local (ver «Ejecutar») · desplegado: [opcional] |
+| Aplicativo desplegado | https://interaccion-humano-maquina-5to-b.onrender.com (puede tardar ~1 min en despertar) · ejecución local en «Ejecutar» |
 | Informe técnico final | `evidence/Informe_Final_Usability_Test_Dashboard_2.0.pdf` |
 
 ## Documentación de la entrega
@@ -59,7 +60,8 @@ Sin `GEMINI_API_KEY` la IA usa un análisis por reglas (clasificación y prioriz
 | `evaluation/` | Protocolo, consentimiento, resultados, SUS, accesibilidad y comparativa |
 | `ai/` | Integración de IA: servicio, prompt, manejo de errores y exportaciones de ejemplo |
 | `evidence/` | Matriz de trazabilidad y capturas |
-| `test/` | 27 pruebas automáticas del servicio de IA (`npm test`) |
+| `test/` | 27 pruebas unitarias de IA y 15 de integración de la API (`npm test`) |
+| `e2e/` | 13 pruebas de interacción y responsive en navegador real |
 
 ## Demostración (flujo de la defensa)
 
