@@ -1,0 +1,255 @@
+{
+    "fuente": "reglas",
+    "aviso": "No hay GEMINI_API_KEY: se usó el análisis por reglas.",
+    "resumen": "Se analizaron 9 registros y 12 hallazgos pendientes. Tareas con éxito menor al 70 %: T1. Se priorizó por severidad y desempeño de la tarea.",
+    "clasificacion": {
+        "severidad": {
+            "2": 8,
+            "3": 4
+        },
+        "heuristica": {
+            "H8 · Diseño minimalista y contraste": 1,
+            "H10 · Ayuda y documentación": 2,
+            "H6 · Reconocer antes que recordar": 2,
+            "H9 · Recuperarse de errores": 2,
+            "H1 · Visibilidad del estado": 2,
+            "H3 · Control y libertad": 1,
+            "H2 · Lenguaje del usuario": 2
+        }
+    },
+    "backlog": [
+        {
+            "hallazgo": "P-01",
+            "titulo": "Contraste insuficiente en el botón principal",
+            "historia": "Como usuario con baja visión quiero botones con buen contraste para leer la acción principal.",
+            "prioridad": "Alta",
+            "sp": 5,
+            "tareas": [
+                "Implementar: Oscurecer el fondo del botón hasta superar 4,5:1.",
+                "Verificar con WAVE y navegación por teclado (WCAG 2.2 AA).",
+                "Probar la tarea T1 con al menos 3 participantes y registrar el resultado en el dashboard."
+            ],
+            "criterios": [
+                "Dado que el usuario está en «Pantalla principal», cuando usa la función afectada, entonces el problema P-01 ya no se reproduce.",
+                "La tarea T1 alcanza al menos 80 % de éxito en la revalidación.",
+                "El cambio cumple los criterios de contraste y foco visible de WCAG 2.2 AA."
+            ],
+            "id": "HU-01",
+            "estado": "Por hacer",
+            "responsable": ""
+        },
+        {
+            "hallazgo": "P-08",
+            "titulo": "Falta una guía visible para redactar observaciones",
+            "historia": "Como usuario nuevo quiero ver cómo redactar observaciones para obtener mejores resultados.",
+            "prioridad": "Alta",
+            "sp": 5,
+            "tareas": [
+                "Implementar: Agregar un texto de ayuda permanente («una observación por línea») con un ejemplo visible.",
+                "Probar la tarea T1 con al menos 3 participantes y registrar el resultado en el dashboard."
+            ],
+            "criterios": [
+                "Dado que el usuario está en «Pantalla principal», cuando usa la función afectada, entonces el problema P-08 ya no se reproduce.",
+                "La tarea T1 alcanza al menos 80 % de éxito en la revalidación.",
+                "El cambio cumple los criterios de contraste y foco visible de WCAG 2.2 AA."
+            ],
+            "id": "HU-02",
+            "estado": "Por hacer",
+            "responsable": ""
+        },
+        {
+            "hallazgo": "O-10",
+            "titulo": "El filtro no se encuentra",
+            "historia": "Como investigador quiero que se resuelva: El filtro no se encuentra",
+            "prioridad": "Alta",
+            "sp": 5,
+            "tareas": [
+                "Implementar: Resolver la observación «El filtro no se encuentra»",
+                "Probar la tarea afectada con al menos 3 participantes y registrar el resultado en el dashboard."
+            ],
+            "criterios": [
+                "Dado que el usuario está en «Observación de sesión», cuando usa la función afectada, entonces el problema O-10 ya no se reproduce.",
+                "La tarea afectada alcanza al menos 80 % de éxito en la revalidación.",
+                "El cambio cumple los criterios de contraste y foco visible de WCAG 2.2 AA."
+            ],
+            "id": "HU-03",
+            "estado": "Por hacer",
+            "responsable": ""
+        },
+        {
+            "hallazgo": "O-12",
+            "titulo": "No entendí el mensaje de error al guardar",
+            "historia": "Como investigador quiero que se resuelva: No entendí el mensaje de error al guardar",
+            "prioridad": "Alta",
+            "sp": 5,
+            "tareas": [
+                "Implementar: Resolver la observación «No entendí el mensaje de error al guardar»",
+                "Probar la tarea afectada con al menos 3 participantes y registrar el resultado en el dashboard."
+            ],
+            "criterios": [
+                "Dado que el usuario está en «Observación de sesión», cuando usa la función afectada, entonces el problema O-12 ya no se reproduce.",
+                "La tarea afectada alcanza al menos 80 % de éxito en la revalidación.",
+                "El cambio cumple los criterios de contraste y foco visible de WCAG 2.2 AA."
+            ],
+            "id": "HU-04",
+            "estado": "Por hacer",
+            "responsable": ""
+        },
+        {
+            "hallazgo": "P-02",
+            "titulo": "El estado de carga es solo texto, sin indicador de progreso",
+            "historia": "Como investigador quiero ver el progreso del análisis para saber que el sistema está trabajando.",
+            "prioridad": "Media",
+            "sp": 3,
+            "tareas": [
+                "Implementar: Agregar un indicador visual (spinner) junto al mensaje.",
+                "Probar la tarea T1 con al menos 3 participantes y registrar el resultado en el dashboard."
+            ],
+            "criterios": [
+                "Dado que el usuario está en «Pantalla principal», cuando usa la función afectada, entonces el problema P-02 ya no se reproduce.",
+                "La tarea T1 alcanza al menos 80 % de éxito en la revalidación.",
+                "El cambio cumple los criterios de contraste y foco visible de WCAG 2.2 AA."
+            ],
+            "id": "HU-05",
+            "estado": "Por hacer",
+            "responsable": ""
+        },
+        {
+            "hallazgo": "P-03",
+            "titulo": "La severidad se muestra sin explicar la escala y todas tienen el mismo color",
+            "historia": "Como investigador quiero entender la escala de severidad para priorizar correctamente.",
+            "prioridad": "Media",
+            "sp": 3,
+            "tareas": [
+                "Implementar: Explicar la escala 0-4 y diferenciar severidad con color, icono y texto.",
+                "Verificar con WAVE y navegación por teclado (WCAG 2.2 AA).",
+                "Probar la tarea T1 con al menos 3 participantes y registrar el resultado en el dashboard."
+            ],
+            "criterios": [
+                "Dado que el usuario está en «Resultados», cuando usa la función afectada, entonces el problema P-03 ya no se reproduce.",
+                "La tarea T1 alcanza al menos 80 % de éxito en la revalidación.",
+                "El cambio cumple los criterios de contraste y foco visible de WCAG 2.2 AA."
+            ],
+            "id": "HU-06",
+            "estado": "Por hacer",
+            "responsable": ""
+        },
+        {
+            "hallazgo": "P-04",
+            "titulo": "Los campos editables apenas se distinguen y no exponen nombre ni rol accesible",
+            "historia": "Como investigador quiero identificar qué campos puedo editar para corregir la historia sin dudas.",
+            "prioridad": "Media",
+            "sp": 3,
+            "tareas": [
+                "Implementar: Dar etiqueta, rol y un indicador visual claro de campo editable.",
+                "Verificar con WAVE y navegación por teclado (WCAG 2.2 AA).",
+                "Probar la tarea T2 con al menos 3 participantes y registrar el resultado en el dashboard."
+            ],
+            "criterios": [
+                "Dado que el usuario está en «Resultados», cuando usa la función afectada, entonces el problema P-04 ya no se reproduce.",
+                "La tarea T2 alcanza al menos 80 % de éxito en la revalidación.",
+                "El cambio cumple los criterios de contraste y foco visible de WCAG 2.2 AA."
+            ],
+            "id": "HU-07",
+            "estado": "Por hacer",
+            "responsable": ""
+        },
+        {
+            "hallazgo": "P-05",
+            "titulo": "No hay controles para agregar o quitar criterios ni para descartar una historia",
+            "historia": "Como investigador quiero agregar o quitar criterios y descartar historias para ajustar el borrador.",
+            "prioridad": "Media",
+            "sp": 3,
+            "tareas": [
+                "Implementar: Añadir controles para agregar, quitar y descartar.",
+                "Verificar con WAVE y navegación por teclado (WCAG 2.2 AA).",
+                "Probar la tarea T2 con al menos 3 participantes y registrar el resultado en el dashboard."
+            ],
+            "criterios": [
+                "Dado que el usuario está en «Resultados», cuando usa la función afectada, entonces el problema P-05 ya no se reproduce.",
+                "La tarea T2 alcanza al menos 80 % de éxito en la revalidación.",
+                "El cambio cumple los criterios de contraste y foco visible de WCAG 2.2 AA."
+            ],
+            "id": "HU-08",
+            "estado": "Por hacer",
+            "responsable": ""
+        },
+        {
+            "hallazgo": "P-06",
+            "titulo": "La clasificación por heurística es inconsistente y la severidad 4/4 no se justif",
+            "historia": "Como investigador quiero corregir la heurística y ver por qué se asignó una severidad.",
+            "prioridad": "Media",
+            "sp": 3,
+            "tareas": [
+                "Implementar: Mostrar el criterio de severidad y permitir cambiar la heurística asignada.",
+                "Probar la tarea T1 con al menos 3 participantes y registrar el resultado en el dashboard."
+            ],
+            "criterios": [
+                "Dado que el usuario está en «Resultados», cuando usa la función afectada, entonces el problema P-06 ya no se reproduce.",
+                "La tarea T1 alcanza al menos 80 % de éxito en la revalidación.",
+                "El cambio cumple los criterios de contraste y foco visible de WCAG 2.2 AA."
+            ],
+            "id": "HU-09",
+            "estado": "Por hacer",
+            "responsable": ""
+        },
+        {
+            "hallazgo": "P-07",
+            "titulo": "Botones de exportación con jerga técnica, poco visibles y sin opción de PDF",
+            "historia": "Como investigador quiero exportar en formatos conocidos para compartir los resultados.",
+            "prioridad": "Media",
+            "sp": 3,
+            "tareas": [
+                "Implementar: Renombrar (p. ej. «Descargar para GitHub») y sumar exportación a PDF.",
+                "Probar la tarea T3 con al menos 3 participantes y registrar el resultado en el dashboard."
+            ],
+            "criterios": [
+                "Dado que el usuario está en «Resultados», cuando usa la función afectada, entonces el problema P-07 ya no se reproduce.",
+                "La tarea T3 alcanza al menos 80 % de éxito en la revalidación.",
+                "El cambio cumple los criterios de contraste y foco visible de WCAG 2.2 AA."
+            ],
+            "id": "HU-10",
+            "estado": "Por hacer",
+            "responsable": ""
+        },
+        {
+            "hallazgo": "P-09",
+            "titulo": "El mensaje de error tiene contraste bajo y aparece lejos del campo",
+            "historia": "Como usuario quiero ver el error junto al campo con buen contraste para corregirlo rápido.",
+            "prioridad": "Media",
+            "sp": 3,
+            "tareas": [
+                "Implementar: Aumentar el contraste y mostrar el error debajo del campo.",
+                "Verificar con WAVE y navegación por teclado (WCAG 2.2 AA).",
+                "Probar la tarea T1 con al menos 3 participantes y registrar el resultado en el dashboard."
+            ],
+            "criterios": [
+                "Dado que el usuario está en «Pantalla principal», cuando usa la función afectada, entonces el problema P-09 ya no se reproduce.",
+                "La tarea T1 alcanza al menos 80 % de éxito en la revalidación.",
+                "El cambio cumple los criterios de contraste y foco visible de WCAG 2.2 AA."
+            ],
+            "id": "HU-11",
+            "estado": "Por hacer",
+            "responsable": ""
+        },
+        {
+            "hallazgo": "O-11",
+            "titulo": "La página tarda mucho en cargar",
+            "historia": "Como investigador quiero que se resuelva: La página tarda mucho en cargar",
+            "prioridad": "Media",
+            "sp": 3,
+            "tareas": [
+                "Implementar: Resolver la observación «La página tarda mucho en cargar»",
+                "Probar la tarea afectada con al menos 3 participantes y registrar el resultado en el dashboard."
+            ],
+            "criterios": [
+                "Dado que el usuario está en «Observación de sesión», cuando usa la función afectada, entonces el problema O-11 ya no se reproduce.",
+                "La tarea afectada alcanza al menos 80 % de éxito en la revalidación.",
+                "El cambio cumple los criterios de contraste y foco visible de WCAG 2.2 AA."
+            ],
+            "id": "HU-12",
+            "estado": "Por hacer",
+            "responsable": ""
+        }
+    ]
+}

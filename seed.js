@@ -1,5 +1,5 @@
 // Datos de línea base: diagnóstico real de la versión inicial (Sprint 1).
-// Fuente: Diagnostico_Matriz_de_Problemas_S1.xlsx. Participantes anonimizados.
+// Fuente: docs/diagnostico/Diagnostico_Matriz_de_Problemas_S1.xlsx. Participantes anonimizados.
 const R = (n, p, t, d, s, e, r, q, c) => ({ id: 'E' + String(n).padStart(3, '0'), nombre: 'Diagnóstico versión inicial', participante: p,
   codigoTarea: t, tarea: d, tiempo: s, errores: e, resultado: r, satisfaccion: q, notas: c, fase: 'inicial', fecha: 'Sprint 1', origen: 'diagnostico' });
 const T1 = 'Generar historias a partir de 3 observaciones', T2 = 'Editar título y un criterio de aceptación', T3 = 'Descargar el resultado en Markdown';

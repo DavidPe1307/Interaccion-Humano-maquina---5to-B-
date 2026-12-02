@@ -23,10 +23,11 @@ Node.js 20 sin dependencias externas · **Frontend:** HTML/CSS/JS (SPA responsiv
 Opción 1, local (requiere Node 20+):
 
 ```bash
-git clone <url-del-repo>
-cd <carpeta>
+git clone https://github.com/DavidPe1307/Interaccion-Humano-maquina---5to-B-.git
+cd Interaccion-Humano-maquina---5to-B-
 git checkout proyecto/main
 node server.js          # abre http://localhost:3000
+npm test                # 27 pruebas del servicio de IA
 ```
 
 Opción 2, Docker:
@@ -37,6 +38,38 @@ docker compose up --build
 ```
 
 Sin `GEMINI_API_KEY` la IA usa un análisis por reglas (clasificación y priorización por severidad y desempeño de la tarea). Con la clave, Gemini redacta el resumen y las historias.
+
+## Entrega final (enlaces)
+
+| Recurso | Enlace |
+|---|---|
+| Repositorio | https://github.com/DavidPe1307/Interaccion-Humano-maquina---5to-B- (rama `proyecto/main`, etiqueta `v2.0-final`) |
+| Prototipo final (Figma) | https://www.figma.com/make/44QMAGtvYyb9djOGZS9qJj/Usability-Test-Dashboard-2.0 |
+| Aplicativo | Ejecución local (ver «Ejecutar») · desplegado: [opcional] |
+| Informe técnico final | `evidence/Informe_Final_Usability_Test_Dashboard_2.0.pdf` |
+
+## Documentación de la entrega
+
+| Carpeta | Contenido |
+|---|---|
+| `docs/diagnostico/` | Diagnóstico de la versión inicial (matriz de problemas, heurísticas, WAVE) |
+| `docs/diseno/` | Wireframes Lo-Fi, user flow, guía de estilo, verificación y decisiones IHC |
+| `docs/sprints/` | Sprint Backlog de los 6 sprints |
+| `scrum/` | Product Backlog, reviews y retrospectivas |
+| `evaluation/` | Protocolo, consentimiento, resultados, SUS, accesibilidad y comparativa |
+| `ai/` | Integración de IA: servicio, prompt, manejo de errores y exportaciones de ejemplo |
+| `evidence/` | Matriz de trazabilidad y capturas |
+| `test/` | 27 pruebas automáticas del servicio de IA (`npm test`) |
+
+## Demostración (flujo de la defensa)
+
+1. **Dashboard:** revisar la línea base (9 registros, éxito 89 %) y filtrar por fase o tarea.
+2. **Registrar prueba:** registrar un intento con fase *Final*.
+3. **Asistente IA:** escribir observaciones (una por línea) → *Generar Sprint Backlog con IA*.
+4. Editar el título y un criterio de la primera historia; descartar y deshacer.
+5. Exportar en **Markdown** y **PDF**.
+6. **Hallazgos y trazabilidad:** mostrar un hallazgo con su mejora y validación.
+7. **SUS y comparación:** puntaje SUS y tabla inicial vs. final.
 
 ## Módulos
 
@@ -59,11 +92,19 @@ server.js           API HTTP y generación de PDF (sin dependencias)
 seed.js             línea base del diagnóstico (Sprint 1)
 public/index.html   interfaz
 data/               db.json (se crea solo, no se versiona)
+test/               pruebas automáticas del servicio de IA
 docs/
   arquitectura.md   componentes, flujo de datos e IA
+  colaboracion.md   integrantes, usuarios de GitHub y aportes
+  diagnostico/      diagnóstico de la versión inicial
+  diseno/           wireframes, user flow, guía de estilo
   evaluacion/       guion de revalidación
   sprints/          objetivo y tareas de cada sprint
   planificacion/    Excel de planificación de sprints
+scrum/              Product Backlog, reviews y retrospectivas
+evaluation/         protocolo, resultados, SUS, accesibilidad, comparativa
+ai/                 integración de IA y exportaciones de ejemplo
+evidence/           trazabilidad y capturas
 .github/            plantilla de PR y automatizaciones
 ```
 
